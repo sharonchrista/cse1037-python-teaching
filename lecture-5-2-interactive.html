@@ -51,7 +51,7 @@ const traceData=[
 ['Start','(not yet run)',0,'The file is about to open.'],
 ['f.read(4)','Asha',4,'First four characters are consumed.'],
 ['repr(f.readline())',"'"+',19,88\\n'+"'",11,'Reads the rest of the first line, including the newline.'],
-['f.readlines()', "['Ravi,18,92\\\\n']",22,'Returns remaining lines as a list; cursor reaches EOF.'],
+['f.readlines()', "['Ravi,18,92\\n']",22,'Returns remaining lines as a list; cursor reaches EOF.'],
 ['f.tell()', '22',22,'ASCII input makes the cursor position equal 22 bytes.']
 ];let traceIndex=0;function traceRender(){let x=traceData[traceIndex];set('traceStatement',x[0]);set('traceResult',x[1]);set('tracePosition',x[2]);set('traceExplanation',x[3]);$('tracePrev').disabled=traceIndex===0;$('traceNext').disabled=traceIndex===traceData.length-1}
 $('tracePrev').onclick=()=>{traceIndex--;traceRender()};$('traceNext').onclick=()=>{traceIndex++;traceRender()};$('traceReset').onclick=()=>{traceIndex=0;traceRender()};traceRender();
