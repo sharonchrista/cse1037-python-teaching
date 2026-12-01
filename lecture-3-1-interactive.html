@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 3.1 Interactive · CSE1037</title><link rel="stylesheet" href="assets/site.css">
+<style>
+:root{color-scheme:light}body{font-family:Inter,system-ui,sans-serif;background:#f4f7fb;color:#1c2842;margin:0}main{max-width:1080px;margin:auto;padding:24px}
+header{background:#14213d;color:white;padding:20px 4vw}header a{color:#ffd57a}h1{font-size:clamp(1.6rem,4vw,2.7rem);margin:.3em 0}h2{margin-top:0}
+.card{background:white;padding:22px;border-radius:15px;margin:20px 0;border:1px solid #dce4f0;box-shadow:0 2px 10px #17233308}
+button,select,input,textarea{font:inherit;border:1px solid #aab8cd;border-radius:7px;padding:10px}button{cursor:pointer;background:#142d57;color:white;border:0;margin:3px}
+button:disabled{opacity:.4;cursor:default}button.secondary{background:#e5ebf5;color:#14213d}
+input{max-width:220px}label{display:inline-grid;gap:4px;margin:7px 9px 7px 0;font-size:.9rem}
+pre,code,textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#14213d;color:#e8eefb;padding:16px;border-radius:9px;overflow:auto}
+.tiles{display:flex;gap:5px;flex-wrap:wrap;margin:18px 0}.tile{width:55px;text-align:center}.tile small{display:block;color:#64748b}.tile strong{display:block;padding:13px 2px;background:#e6ecf5;border:1px solid #b8c7da;border-radius:7px}
+.tile.on strong{background:#bbf7d0;border-color:#15803d;color:#166534}.explain{background:#edf4ff;border-left:4px solid #3975ce;padding:12px;border-radius:4px}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.output{min-height:30px}
+textarea{box-sizing:border-box;width:100%;min-height:130px;background:#111e34;color:#e2edff}
+@media(prefers-reduced-motion:no-preference){.tile strong{transition:background .2s,transform .2s}.tile.on strong{transform:translateY(-3px)}}
+</style></head><body><header><a href="module-3.html#l1">← Back to Module 3 slides</a><h1>Lecture 3.1 · Interactive Python Strings</h1><p>CSE1037 · Strings, indexing, slicing, immutability and palindrome · Teacher + student practice</p></header>
+<main><section class="card"><h2>1. Why use data structures?</h2><p>A single variable stores a single value; a sequence stores many related values. A string is an ordered sequence of characters.</p><pre>sensor_1 = "A"
+sensor_2 = "B"
+sensor_3 = "C"
+sensor_codes = "ABC"</pre><p class="explain">The individual character positions in <code>sensor_codes</code> can be accessed through indices. Strings themselves are immutable.</p></section>
+<section class="card"><h2>2. Indexing and negative indexing</h2><label>Text <input id="word" value="PYTHON" maxlength="30"></label><label>Index <input id="idx" type="number" value="2"></label><div id="indexTiles" class="tiles" aria-live="polite"></div><pre id="indexCode"></pre><p class="explain" id="indexExplain"></p></section>
+<section class="card"><h2>3. Slicing visualizer</h2><p>Try <code>s[1:4]</code>, <code>s[::2]</code> and <code>s[::-1]</code>. Stop is exclusive.</p><label>Start <input id="start" type="number" value="1"></label><label>Stop <input id="stop" type="number" value="4"></label><label>Step <input id="step" type="number" value="1"></label><div class="flex"><button id="normal">Normal slice</button><button id="alternate" class="secondary">Every second character</button><button id="reverse" class="secondary">Reverse string</button></div><div id="sliceTiles" class="tiles" aria-live="polite"></div><pre id="sliceCode"></pre><p class="explain" id="sliceExplain"></p></section>
+<section class="card"><h2>4. String immutability</h2><pre>word = "PYTHON"
+word[0] = "J"  # TypeError!</pre><p>Python cannot replace a character inside an existing string. Instead, construct a new string:</p><pre>word = "J" + word[1:]  # "JYTHON"</pre><p class="explain">Assignment can rebind a variable to another string object; it does not mutate the original string.</p></section>
+<section class="card"><h2>5. Palindrome execution, one comparison at a time</h2><label>Input <input id="palText" value="madam" maxlength="40"></label><div class="flex"><button id="prev">← Previous</button><button id="next">Next comparison →</button><button id="reset" class="secondary">Reset</button></div><div id="palTiles" class="tiles" aria-live="polite"></div><p id="palExplain" class="explain"></p><pre>text = input("Enter text: ")
+print(text == text[::-1])</pre><p>Extension: normalize case and spaces before comparing using <code>"".join(text.lower().split())</code>.</p></section>
+<section class="card"><h2>6. Run editable Python code</h2><p>This console runs Python in your browser via Pyodide. It loads the interpreter on first use. Stop recreates the isolated worker.</p><textarea id="code" spellcheck="false">s = "PYTHON"
+print("First:", s[0])
+print("Reverse:", s[::-1])
+print("Middle:", s[1:4])</textarea><div class="flex"><button id="run">Run Python</button><button id="stop" class="secondary">Stop / Reset</button><span id="status" role="status">Ready</span></div><pre id="out" class="output" aria-live="polite">Output appears here.</pre></section>
+<section class="card"><h2>7. Predict the output</h2><pre>s = "ENGINEERING"
+print(s[-3:])
+print(s[::3])</pre><button id="reveal">Reveal answer</button><pre id="answer" hidden>ING
+EIEN</pre><p class="explain">Explain each selected index before revealing the result. Then modify the expression in the Python console.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), all=(...ids)=>ids.forEach(id=>$(id).addEventListener('input',render));
+function makeTiles(el,s,highlight){el.replaceChildren();[...s].forEach((ch,i)=>{const tile=document.createElement('div');tile.className='tile'+(highlight.includes(i)?' on':'');const pos=document.createElement('small');pos.textContent=i+' / '+(i-s.length);const val=document.createElement('strong');val.textContent=ch===' '?'␣':ch;tile.append(pos,val);el.append(tile)})}
+function sliceIndices(n,a,b,k){let z=[];if(!k)return z;let start=a===''?(k>0?0:n-1):Number(a),end=b===''?(k>0?n:-1):Number(b);if(a!==''&&start<0)start+=n;if(b!==''&&end<0)end+=n;if(k>0){start=Math.max(0,Math.min(n,start));end=Math.max(0,Math.min(n,end));for(let i=start;i<end;i+=k)z.push(i)}else{start=Math.max(-1,Math.min(n-1,start));end=Math.max(-1,Math.min(n-1,end));for(let i=start;i>end;i+=k)z.push(i)}return z}
+function render(){let s=$('word').value,i=Number($('idx').value),j=i<0?i+s.length:i;makeTiles($('indexTiles'),s,[j]);$('indexCode').textContent='s = '+JSON.stringify(s)+'\\nprint(s['+i+'])';$('indexExplain').textContent=j>=0&&j<s.length?'Character at index '+i+' is '+JSON.stringify(s[j]):'IndexError: string index out of range';let a=$('start').value,b=$('stop').value,k=Number($('step').value),ids=sliceIndices(s.length,a,b,k);makeTiles($('sliceTiles'),s,ids);let result=ids.map(i=>s[i]).join('');$('sliceCode').textContent='s['+a+':'+b+':'+(k===1?'':k)+'] → '+(k===0?'ValueError: slice step cannot be zero':JSON.stringify(result));$('sliceExplain').textContent='Selected positions: '+(ids.length?ids.join(', '):'none')+'; the stop boundary is excluded.'}
+$('normal').onclick=()=>{setSlice('1','4','1')};$('alternate').onclick=()=>{setSlice('','','2')};$('reverse').onclick=()=>{setSlice('','','-1')};
+function setSlice(a,b,k){$('start').value=a;$('stop').value=b;$('step').value=k;render()}
+all('word','idx','start','stop','step');render();
+let palStep=0;function renderPal(){const s=$('palText').value,n=s.length,m=Math.floor(n/2),hits=palStep<m?[palStep,n-1-palStep]:[];makeTiles($('palTiles'),s,hits);let prefix=[...Array(Math.min(palStep,m)).keys()].every(i=>s[i]===s[n-1-i]);$('palExplain').textContent=palStep===0?'Press Next to compare the outermost pair.':!prefix?'A mismatch has been found; this input is not a palindrome.':palStep>=m?'All pairs match. This input is a palindrome.':'The compared characters match. Continue inward.';$('prev').disabled=palStep===0;$('next').disabled=palStep>=m||!prefix}
+$('palText').oninput=()=>{palStep=0;renderPal()};$('next').onclick=()=>{palStep++;renderPal()};$('prev').onclick=()=>{palStep=Math.max(0,palStep-1);renderPal()};$('reset').onclick=()=>{palStep=0;renderPal()};renderPal();
+$('reveal').onclick=()=>{$('answer').hidden=!$('answer').hidden};
+let worker=null;function endWorker(){if(worker){worker.terminate();worker=null}$('status').textContent='Stopped';$('run').disabled=false} $('stop').onclick=endWorker;
+$('run').onclick=()=>{endWorker();$('status').textContent='Loading Python / running…';$('out').textContent='';$('run').disabled=true;worker=new Worker('assets/python-worker.js');worker.onmessage=e=>{const m=e.data;if(m.kind==='output')$('out').textContent+=m.text;if(m.kind==='error'){$('out').textContent+=m.text;endWorker()}if(m.kind==='done'){$('status').textContent='Completed';$('run').disabled=false}};worker.onerror=e=>{$('out').textContent+='Worker error: '+e.message;endWorker()};worker.postMessage({code:$('code').value})};
+</script></body></html>
