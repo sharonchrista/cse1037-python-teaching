@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab programs · CSE1037 Python</title>
+<meta name="description" content="Lecture slides, live code examples and lab programs for CSE1037 Programming in Python, Modules 3 to 6.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23F2B544'%3Epy%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/site.css">
+</head><body class="page-labs">
+<header class="top"><a class="brand" href="index.html"><span class="logo">py</span><span>CSE1037 <b>Python</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))">☰</button>
+<nav><a href="index.html">Home</a><a href="module-3.html">Module 3</a><a href="module-4.html">Module 4</a><a href="module-5.html">Module 5</a><a href="module-6.html">Module 6</a><a href="labs.html" aria-current=page>Labs</a><a href="index.html#downloads">Downloads</a></nav></header>
+<main><section class="hero small"><div class="wrap"><p class="kicker">Lab programs</p><h1>Every lab session in one place</h1>
+<p class="lead">Each lab covers syllabus programs, done in pairs in 15 minutes. The unique twist earns the originality marks (20% of each experiment).</p></div></section>
+<section class="wrap labs-mod"><h2>Module 3 · Data Structures in Python</h2><div class="lab-grid"><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l1-lab">
+<p class="pill">Lab 21 · Pairs · 15 min</p>
+<h2>Check if a string is a palindrome</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Read a word from the user. Print whether it reads the same forwards and backwards.</p>
+<p style="margin-top:20px"><b>Test with:</b> madam, level, python, 12321</p>
+<p style="margin-top:20px"><b>Unique twist:</b> ignore case and spaces so "Nurses run" counts.</p>
+</div>
+<div>
+<div class="code" data-code='word = input("Enter a word: ")
+if word == word[::-1]:
+    print("Palindrome")
+else:
+    print("Not a palindrome")'><p>word = input("Enter a word: ")<br/>if word == word[::-1]:<br/>    print("Palindrome")<br/>else:<br/>    print("Not a palindrome")</p></div>
+<div class="tip"><p><b>Exit check:</b> what does "PYTHON"[1:4] print?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.1</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 21 · Pairs · 15 min</p><h3>Check if a string is a palindrome</h3>
+<a class="btn small" href="module-3.html#l1-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l2-lab">
+<p class="pill">Lab 22 · Pairs · 15 min</p>
+<h2>Count vowels, consonants, digits, spaces</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Read a line of text. Print how many vowels, consonants, digits and spaces it has.</p>
+<p style="margin-top:20px"><b>Test with:</b> "Room 204 has 3 PCs"<br/>Expected: 3 vowels, 7 consonants, 4 digits, 4 spaces</p>
+<p style="margin-top:20px"><b>Unique twist:</b> also count special characters.</p>
+</div>
+<div class="code" data-code='s = input("Enter text: ")
+v = c = d = sp = 0
+for ch in s:
+    if ch.lower() in "aeiou":
+        v += 1
+    elif ch.isalpha():
+        c += 1
+    elif ch.isdigit():
+        d += 1
+    elif ch == " ":
+        sp += 1
+print(v, c, d, sp)'><p>s = input("Enter text: ")<br/>v = c = d = sp = 0<br/>for ch in s:<br/>    if ch.lower() in "aeiou":<br/>        v += 1<br/>    elif ch.isalpha():<br/>        c += 1<br/>    elif ch.isdigit():<br/>        d += 1<br/>    elif ch == " ":<br/>        sp += 1<br/>print(v, c, d, sp)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.2</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 22 · Pairs · 15 min</p><h3>Count vowels, consonants, digits, spaces</h3>
+<a class="btn small" href="module-3.html#l2-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l3-lab">
+<p class="pill">Lab 27 · Pairs · 15 min</p>
+<h2>Remove duplicate elements from a list</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Given marks = [72, 85, 72, 90, 85, 60], build a new list with each value once, keeping the original order.</p>
+<p style="margin-top:20px"><b>Expected:</b> [72, 85, 90, 60]</p>
+<p style="margin-top:20px"><b>Unique twist:</b> read the marks from input().split() and also print how many duplicates were removed.</p>
+</div>
+<div>
+<div class="code" data-code="marks = [72, 85, 72, 90, 85, 60]
+unique = []
+for m in marks:
+    if m not in unique:
+        unique.append(m)
+print(unique)"><p>marks = [72, 85, 72, 90, 85, 60]<br/>unique = []<br/>for m in marks:<br/>    if m not in unique:<br/>        unique.append(m)<br/>print(unique)</p></div>
+<div class="tip"><p><b>Exit check:</b> after a = [3, 1, 2] and a.sort(), what is a? And what is a.sort()?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.3</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 27 · Pairs · 15 min</p><h3>Remove duplicate elements from a list</h3>
+<a class="btn small" href="module-3.html#l3-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l4-lab">
+<p class="pill">Lab 29 · Pairs · 15 min</p>
+<h2>Attendance check with set operations</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Two attendance lists of roll numbers, Monday and Tuesday. Print who came on both days, on any day, and only on Monday.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> add a full class set and print who was absent on both days.</p>
+</div>
+<div>
+<div class="code" data-code='mon = {101, 102, 104, 107}
+tue = {102, 103, 104, 108}
+print("Both days:", mon &amp; tue)
+print("Any day:", mon | tue)
+print("Only Monday:", mon - tue)'><p>mon = {101, 102, 104, 107}<br/>tue = {102, 103, 104, 108}<br/>print("Both days:", mon &amp; tue)<br/>print("Any day:", mon | tue)<br/>print("Only Monday:", mon - tue)</p></div>
+<div class="tip"><p><b>Exit check:</b> what is the type of x after x = {}? And after x = (7)?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.4</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 29 · Pairs · 15 min</p><h3>Attendance check with set operations</h3>
+<a class="btn small" href="module-3.html#l4-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l5-lab">
+<p class="pill">Labs 25 and 28 · Pairs · 15 min</p>
+<h2>Student records and the class topper</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Store 5 students with their marks in a dictionary. Display every record, then print the topper.</p>
+<p style="margin-top:20px"><b>Lab 28 twist:</b> make each value a dictionary with name, age and marks, e.g. {"age": 19, "marks": 88}.</p>
+</div>
+<div class="code" data-code='marks = {"Asha": 88, "Ravi": 92,
+         "Meena": 79, "Kiran": 85,
+         "Dev": 90}
+for name, m in marks.items():
+    print(name, m)
+
+topper = max(marks, key=marks.get)
+print("Topper:", topper, marks[topper])'><p>marks = {"Asha": 88, "Ravi": 92,<br/>         "Meena": 79, "Kiran": 85,<br/>         "Dev": 90}<br/>for name, m in marks.items():<br/>    print(name, m)<br/><br/>topper = max(marks, key=marks.get)<br/>print("Topper:", topper, marks[topper])</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.5</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 25 and 28 · Pairs · 15 min</p><h3>Student records and the class topper</h3>
+<a class="btn small" href="module-3.html#l5-lab">Open in slides</a></div>
+</article></div></section><section class="wrap labs-mod"><h2>Module 4 · Functions and Modules</h2><div class="lab-grid"><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l1-lab">
+<p class="pill">Labs 31 and 37 · Pairs · 15 min</p>
+<h2>Factorial and vowel count as functions</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Write factorial(n) that returns n! using a loop. Call it for 0, 5 and 10.</p>
+<p style="margin-top:20px"><b>Lab 37:</b> write count_vowels(text) that returns the number of vowels. count_vowels("Amity University") gives 6.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> nCr = n! / (r! (n-r)!) using your factorial.</p>
+</div>
+<div>
+<div class="code" data-code="def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result = result * i
+    return result
+
+print(factorial(5))"><p>def factorial(n):<br/>    result = 1<br/>    for i in range(2, n + 1):<br/>        result = result * i<br/>    return result<br/><br/>print(factorial(5))</p></div>
+<div class="tip"><p><b>Exit check:</b> what does a function with no return statement give back?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.1</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 31 and 37 · Pairs · 15 min</p><h3>Factorial and vowel count as functions</h3>
+<a class="btn small" href="module-4.html#l1-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l2-lab">
+<p class="pill">Lab 33 · Pairs · 15 min</p>
+<h2>GCD of two numbers with a function</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Write gcd(a, b) that returns the greatest common divisor using Euclid’s method. Test gcd(48, 18), which should be 6.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> add lcm(a, b) = a * b // gcd(a, b). Two gears with 12 and 18 teeth: after how many teeth do the marks line up again?</p>
+</div>
+<div>
+<div class="code" data-code="def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(gcd(48, 18))"><p>def gcd(a, b):<br/>    while b != 0:<br/>        a, b = b, a % b<br/>    return a<br/><br/>print(gcd(48, 18))</p></div>
+<div class="tip"><p><b>Exit check:</b> x = 5; def f(): x = 10; after calling f(), what is x?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.2</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 33 · Pairs · 15 min</p><h3>GCD of two numbers with a function</h3>
+<a class="btn small" href="module-4.html#l2-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l3-lab">
+<p class="pill">Lab 32 · Pairs · 15 min</p>
+<h2>Fibonacci series up to n terms</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Read n from the user. Print the first n Fibonacci terms using the recursive fib(n).</p>
+<p style="margin-top:20px"><b>Test:</b> n = 10 prints 0 1 1 2 3 5 8 13 21 34</p>
+<p style="margin-top:20px"><b>Unique twist:</b> add a global counter to count how many times fib is called for n = 20.</p>
+</div>
+<div>
+<div class="code" data-code='def fib(n):
+    if n &lt;= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+n = int(input("How many terms? "))
+for i in range(n):
+    print(fib(i), end=" ")'><p>def fib(n):<br/>    if n &lt;= 1:<br/>        return n<br/>    return fib(n - 1) + fib(n - 2)<br/><br/>n = int(input("How many terms? "))<br/>for i in range(n):<br/>    print(fib(i), end=" ")</p></div>
+<div class="tip"><p><b>Exit check:</b> what happens if a recursive function has no base case?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.3</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 32 · Pairs · 15 min</p><h3>Fibonacci series up to n terms</h3>
+<a class="btn small" href="module-4.html#l3-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l4-lab">
+<p class="pill">Lab 36 · Pairs · 15 min</p>
+<h2>Random password generator</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Write make_password(length=10) that builds a password from letters, digits and symbols with random.choice. Print one default and one 16-character password.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> guarantee at least one digit and one symbol, then shuffle.</p>
+<p style="margin-top:20px"><b>Exit check:</b> name three ways to import sqrt.</p>
+</div>
+<div class="code" data-code='import random
+import string
+def make_password(length=10):
+    chars = string.ascii_letters
+    chars += string.digits + "!@#$%"
+    pwd = ""
+    for i in range(length):
+        pwd += random.choice(chars)
+    return pwd
+print(make_password())
+print(make_password(16))'><p>import random<br/>import string<br/>def make_password(length=10):<br/>    chars = string.ascii_letters<br/>    chars += string.digits + "!@#$%"<br/>    pwd = ""<br/>    for i in range(length):<br/>        pwd += random.choice(chars)<br/>    return pwd<br/>print(make_password())<br/>print(make_password(16))</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.4</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 36 · Pairs · 15 min</p><h3>Random password generator</h3>
+<a class="btn small" href="module-4.html#l4-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l5-lab">
+<p class="pill">Labs 34 and 40 · Pairs · 15 min</p>
+<h2>Build engg_utils.py, your own toolbox module</h2>
+<div class="row">
+<div class="card"><h3>1. Write the module</h3><p>Put at least four functions in engg_utils.py: c_to_f, gcd, is_armstrong and days_until(date).</p></div>
+<div class="card"><h3>2. Use it</h3><p>In main.py, import engg_utils and print all Armstrong numbers up to 1000 and the days left to your next exam.</p></div>
+<div class="card"><h3>3. Make it yours</h3><p>Add one function from your branch: power, stress, gear ratio or resistor colour code.</p></div>
+</div>
+<div class="tip"><p><b>Exit check:</b> which line imports only gcd from your module?</p></div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.5</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 34 and 40 · Pairs · 15 min</p><h3>Build engg_utils.py, your own toolbox module</h3>
+<a class="btn small" href="module-4.html#l5-lab">Open in slides</a></div>
+</article></div></section><section class="wrap labs-mod"><h2>Module 5 · File Handling and Exceptions</h2><div class="lab-grid"><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l1-lab">
+<p class="pill">Labs 41 and 42 · Pairs · 15 min</p>
+<h2>Write student details, then read them back</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Ask for 3 students’ name, age and marks with input(). Write each as one line name,age,marks to students.txt. Then open it again and print its contents.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> add a header line and today’s date at the top using datetime.</p>
+</div>
+<div>
+<div class="code" data-code='with open("students.txt", "w") as f:
+    for i in range(3):
+        name = input("Name: ")
+        age = input("Age: ")
+        marks = input("Marks: ")
+        f.write(f"{name},{age},{marks}\n")
+with open("students.txt") as f:
+    print(f.read())'><p>with open("students.txt", "w") as f:<br/>    for i in range(3):<br/>        name = input("Name: ")<br/>        age = input("Age: ")<br/>        marks = input("Marks: ")<br/>        f.write(f"{name},{age},{marks}\n")<br/>with open("students.txt") as f:<br/>    print(f.read())</p></div>
+<div class="tip"><p><b>Exit check:</b> which mode wipes a file as soon as it opens?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.1</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 41 and 42 · Pairs · 15 min</p><h3>Write student details, then read them back</h3>
+<a class="btn small" href="module-5.html#l1-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l2-lab">
+<p class="pill">Lab 46 · Pairs · 15 min</p>
+<h2>Copy one file into another</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Copy every line of report.txt into backup.txt. Then open backup.txt and print it to check.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> number each line in the copy, or copy it in upper case.</p>
+</div>
+<div>
+<div class="code" data-code='with open("report.txt") as src:
+    with open("backup.txt", "w") as dst:
+        for line in src:
+            dst.write(line)
+print("Copy done")'><p>with open("report.txt") as src:<br/>    with open("backup.txt", "w") as dst:<br/>        for line in src:<br/>            dst.write(line)<br/>print("Copy done")</p></div>
+<div class="tip"><p><b>Exit check:</b> after f.read(4) on "Asha,19,88", what does f.readline() return?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.2</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 46 · Pairs · 15 min</p><h3>Copy one file into another</h3>
+<a class="btn small" href="module-5.html#l2-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l3-lab">
+<p class="pill">Lab 47 · Pairs · 15 min</p>
+<h2>Read a CSV file and display student records</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Create students.csv in Excel or a text editor with columns name, roll, marks and at least 5 rows. Read it with DictReader and print a neat table.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> print the class average and the topper at the end.</p>
+</div>
+<div>
+<div class="code" data-code="import csv
+with open(&quot;students.csv&quot;) as f:
+    for row in csv.DictReader(f):
+        print(f&quot;{row['roll']:&lt;8}&quot;
+              f&quot;{row['name']:&lt;10}&quot;
+              f&quot;{row['marks']:&gt;5}&quot;)"><p>import csv<br/>with open("students.csv") as f:<br/>    for row in csv.DictReader(f):<br/>        print(f"{row['roll']:&lt;8}"<br/>              f"{row['name']:&lt;10}"<br/>              f"{row['marks']:&gt;5}")</p></div>
+<div class="tip"><p><b>Exit check:</b> why do we pass newline="" when writing a CSV file?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.3</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Lab 47 · Pairs · 15 min</p><h3>Read a CSV file and display student records</h3>
+<a class="btn small" href="module-5.html#l3-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l4-lab">
+<p class="pill">Labs 45 and 49 · Pairs · 15 min</p>
+<h2>A calculator that cannot crash</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Keep asking for two numbers and an operator (+ − * /) until the user types q. Handle ValueError, ZeroDivisionError and unknown operators with clear messages.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> "Break my program": swap laptops with another pair and try to crash theirs.</p>
+<p style="margin-top:20px"><b>Exit check:</b> how is a SyntaxError different from an exception?</p>
+</div>
+<div>
+<div class="code" data-code='while True:
+    op = input("Operator (q to quit): ")
+    if op == "q":
+        break
+    try:
+        a = float(input("a: "))
+        b = float(input("b: "))
+        # your code: compute and print
+    except ValueError:
+        print("Numbers only, please")'><p>while True:<br/>    op = input("Operator (q to quit): ")<br/>    if op == "q":<br/>        break<br/>    try:<br/>        a = float(input("a: "))<br/>        b = float(input("b: "))<br/>        <span class="c"># your code: compute and print</span><br/>    except ValueError:<br/>        print("Numbers only, please")</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.4</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 45 and 49 · Pairs · 15 min</p><h3>A calculator that cannot crash</h3>
+<a class="btn small" href="module-5.html#l4-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l5-lab">
+<p class="pill">Labs 48 and 50 · Pairs · 15 min</p>
+<h2>A robust inventory report</h2>
+<div class="row">
+<div class="card"><h3>1. Read</h3><p>Read inventory.csv with DictReader. If the file is missing, print a clear message instead of crashing.</p></div>
+<div class="card"><h3>2. Validate</h3><p>Raise ValueError when qty or price is negative. Skip bad rows and log each one to errors.log.</p></div>
+<div class="card"><h3>3. Report</h3><p>Print total stock value and items to reorder. In finally, print "Report finished".</p></div>
+</div>
+<div class="tip"><p><b>Test file:</b> add a row with qty -5 and one with price "abc" to prove your program survives both. <b>Exit check:</b> when does an else block run?</p></div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.5</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 48 and 50 · Pairs · 15 min</p><h3>A robust inventory report</h3>
+<a class="btn small" href="module-5.html#l5-lab">Open in slides</a></div>
+</article></div></section><section class="wrap labs-mod"><h2>Module 6 · NumPy and Matplotlib</h2><div class="lab-grid"><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l1-lab">
+<p class="pill">Labs 51 and 56 · Pairs · 15 min</p>
+<h2>Element-wise arithmetic and filtering</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Create two arrays of 4 numbers. Print their element-wise sum and product. Then make an array of 10 numbers and print only the even ones.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> use your own lab readings (voltage and current) and print power P = V × I for each.</p>
+</div>
+<div>
+<div class="code" data-code="import numpy as np
+a = np.array([1, 2, 3, 4])
+b = np.array([10, 20, 30, 40])
+print(a + b)
+print(a * b)"><p>import numpy as np<br/>a = np.array([1, 2, 3, 4])<br/>b = np.array([10, 20, 30, 40])<br/>print(a + b)<br/>print(a * b)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>[11 22 33 44]<br/>[ 10  40  90 160]</p></div></div>
+<div class="tip"><p><b>Exit check:</b> what does np.linspace(0, 10, 3) give?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.1</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 51 and 56 · Pairs · 15 min</p><h3>Element-wise arithmetic and filtering</h3>
+<a class="btn small" href="module-6.html#l1-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l2-lab">
+<p class="pill">Labs 52 and 57 · Pairs · 15 min</p>
+<h2>Statistics and dot product</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Store 8 readings in an array and print the mean, median and standard deviation. Then make two arrays of 3 numbers and print their dot product.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> use a real dataset of your own (cricket scores, daily step counts, phone battery %) and say in one sentence whether mean or median describes it better.</p>
+</div>
+<div>
+<div class="code" data-code="data = np.array([45, 52, 48, 50,
+                 47, 95, 49, 51])
+print(data.mean(), np.median(data))
+print(round(data.std(), 2))
+print(np.dot([1, 2, 3], [4, 5, 6]))"><p>data = np.array([45, 52, 48, 50,<br/>                 47, 95, 49, 51])<br/>print(data.mean(), np.median(data))<br/>print(round(data.std(), 2))<br/>print(np.dot([1, 2, 3], [4, 5, 6]))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>54.625 49.5<br/>15.4<br/>32</p></div></div>
+<div class="tip"><p><b>Exit check:</b> which is the safer summary if one reading is a glitch, mean or median?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.2</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 52 and 57 · Pairs · 15 min</p><h3>Statistics and dot product</h3>
+<a class="btn small" href="module-6.html#l2-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l3-lab">
+<p class="pill">Labs 53 and 59 · Pairs · 15 min</p>
+<h2>y = x² and 12 months of sales</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Plot y = x² for x from -10 to 10. Then plot a company's sales for 12 months as a line chart with markers, a title, axis labels and a grid, and save it as sales.png.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> use the months as x labels (Jan to Dec) and mark the best month with plt.annotate or a different colour marker.</p>
+</div>
+<div>
+<div class="code" data-code='months = ["Jan", "Feb", "Mar", "Apr",
+          "May", "Jun", "Jul", "Aug",
+          "Sep", "Oct", "Nov", "Dec"]
+sales = np.array([120, 135, 150, 145,
+    160, 180, 175, 190, 210, 205, 230, 250])
+plt.plot(months, sales, marker="o")
+plt.savefig("sales.png", dpi=150)'><p>months = ["Jan", "Feb", "Mar", "Apr",<br/>          "May", "Jun", "Jul", "Aug",<br/>          "Sep", "Oct", "Nov", "Dec"]<br/>sales = np.array([120, 135, 150, 145,<br/>    160, 180, 175, 190, 210, 205, 230, 250])<br/>plt.plot(months, sales, marker="o")<br/>plt.savefig("sales.png", dpi=150)</p></div>
+<div class="tip"><p><b>Exit check:</b> why can the saved image be blank if you call show() first?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.3</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 53 and 59 · Pairs · 15 min</p><h3>y = x² and 12 months of sales</h3>
+<a class="btn small" href="module-6.html#l3-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l4-lab">
+<p class="pill">Labs 54, 55, 58 and 60 · Groups of four · 15 min</p>
+<h2>One chart each, then explain it to your group</h2>
+<div class="row">
+<div class="card"><h3>54 · Bar</h3><p>Marks of 5 students, axis from 0 to 100.</p></div>
+<div class="card"><h3>55 · Histogram</h3><p>50 random numbers from 1 to 100, 10 bins.</p></div>
+<div class="card"><h3>58 · Scatter</h3><p>Student age against test score, with labels.</p></div>
+<div class="card"><h3>60 · Pie</h3><p>Your own monthly expenses, with percentages.</p></div>
+</div>
+<div class="tip"><p><b>Every chart:</b> title, axis labels, savefig as PNG. <b>Unique twist:</b> use your own data, not the slide's. <b>Exit check:</b> which chart shows how values are spread?</p></div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.4</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Labs 54, 55, 58 and 60 · Groups of four · 15 min</p><h3>One chart each, then explain it to your group</h3>
+<a class="btn small" href="module-6.html#l4-lab">Open in slides</a></div>
+</article><article class="lab">
+<div class="mini"><div class="mini-in deck"><section class="alt" id="l5-lab">
+<p class="pill">Case study lab · Groups of three · 15 min</p>
+<h2>Your own data, one chart, one insight</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Pick one dataset: class marks, monthly phone data use, or ages and spending of 10 people you know. Compute mean, median and std with NumPy, draw the most suitable chart and save it.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> write one sentence of insight under the chart, starting with "The data shows that ...".</p>
+</div>
+<div>
+<div class="code" data-code='data = np.array([...])  # your data
+print(data.mean(), np.median(data),
+      data.std())
+plt.hist(data)  # or bar, plot, scatter
+plt.title("...")
+plt.savefig("insight.png", dpi=150)'><p>data = np.array([...])  <span class="c"># your data</span><br/>print(data.mean(), np.median(data),<br/>      data.std())<br/>plt.hist(data)  <span class="c"># or bar, plot, scatter</span><br/>plt.title("...")<br/>plt.savefig("insight.png", dpi=150)</p></div>
+<div class="tip"><p><b>Exit check:</b> name the chart you would use to compare five products' sales.</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.5</p><p class="pg"></p></div>
+
+</section></div></div>
+<div class="lab-meta"><p class="kicker">Case study lab · Groups of three · 15 min</p><h3>Your own data, one chart, one insight</h3>
+<a class="btn small" href="module-6.html#l5-lab">Open in slides</a></div>
+</article></div></section></main>
+<footer class="site-foot"><p>CSE1037 Programming in Python · Amity University · Modules 3 to 6</p></footer>
+<script src="assets/site.js"></script><script src="assets/mini.js"></script>
+</body></html>

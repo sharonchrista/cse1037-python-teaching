@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Functions and Modules · CSE1037</title>
+<meta name="description" content="Lecture slides, live code examples and lab programs for CSE1037 Programming in Python, Modules 3 to 6.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23F2B544'%3Epy%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/site.css">
+</head><body class="page-m4">
+<header class="top"><a class="brand" href="index.html"><span class="logo">py</span><span>CSE1037 <b>Python</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))">☰</button>
+<nav><a href="index.html">Home</a><a href="module-3.html">Module 3</a><a href="module-4.html" aria-current=page>Module 4</a><a href="module-5.html">Module 5</a><a href="module-6.html">Module 6</a><a href="labs.html">Labs</a><a href="index.html#downloads">Downloads</a></nav></header>
+<main class="present">
+<div class="bar wrap-wide">
+<div class="bar-title"><p class="kicker">Module 4</p><h1>Functions and Modules</h1></div>
+<div class="bar-ctrl">
+<label class="sr" for="jump">Jump to lecture</label>
+<select id="jump"><option value="cover">Overview</option><option value="l1">4.1 Defining and calling functions</option><option value="l2">4.2 Arguments, return values and scope</option><option value="l3">4.3 Recursive functions</option><option value="l4">4.4 Modules: math, random and your own</option><option value="l5">4.5 datetime, Armstrong numbers and your own module</option></select>
+<a class="btn small" href="downloads/CSE1037_Module4_Functions_and_Modules.pptx" download>PowerPoint</a>
+</div></div>
+<div class="stage-wrap wrap-wide"><div class="stage" id="stage" tabindex="0" aria-label="Slides" aria-roledescription="slide deck">
+<div class="slide deck" data-i="0" hidden><section class="dark" id="cover">
+<p class="eyebrow">CSE1037 · Programming in Python</p>
+<p class="num">Module 4</p>
+<h1>Functions and Modules</h1>
+<p class="sub" style="margin-top:40px">def · return · scope · recursion · math · random · datetime<br/>5 lectures · 5 contact hours</p>
+<div class="foot"><p>Amity University · Engineering</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="1" hidden><section id="roadmap">
+<p class="eyebrow">Module roadmap</p>
+<h2>Five lectures, one big idea: write it once, use it everywhere</h2>
+<div class="row" style="gap:24px">
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 1</p><h3>Functions</h3><p>def, call, return.</p><p style="margin-top:16px;font-size:24px">Labs 31, 37</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 2</p><h3>Arguments, scope</h3><p>Defaults, local, global.</p><p style="margin-top:16px;font-size:24px">Lab 33</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 3</p><h3>Recursion</h3><p>Base case, call stack.</p><p style="margin-top:16px;font-size:24px">Labs 32, 39</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 4</p><h3>Modules</h3><p>math, random, your own.</p><p style="margin-top:16px;font-size:24px">Labs 35, 36, 38</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 5</p><h3>datetime</h3><p>Dates, Armstrong, wrap-up.</p><p style="margin-top:16px;font-size:24px">Labs 34, 40</p></div>
+</div>
+<div class="tip"><p><b>Tool tip:</b> from Lecture 4.4 use VS Code or two files in Jupyter, so modules are real .py files on disk.</p></div>
+<div class="foot"><p>CSE1037 · Module 4 · Overview</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="2" hidden><section class="dark lec" id="l1">
+<p class="num">4.1</p>
+<h2>Defining and calling functions</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Explain why we package code into functions</li>
+<li>Define a function with def, parameters and return</li>
+<li>Tell the difference between print and return</li>
+<li>Distinguish built-in from user-defined functions</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="3" hidden><section id="l1-why">
+<p class="eyebrow">Lecture 4.1 · Why functions</p>
+<h2>Name a piece of logic, then reuse it</h2>
+<div class="cols">
+<div class="txt">
+<p>A <b>function</b> is a named block of code that takes inputs, does one job and gives back a result.</p>
+<p>Write once, test once, call many times. Fix a bug in one place.</p>
+</div>
+<div>
+<div class="code" data-code='def rect_area(length, width):
+    return length * width
+
+print(rect_area(4, 3))
+print(rect_area(2.5, 10))
+total = rect_area(4, 3) + rect_area(5, 2)
+print("Total floor area:", total)'><p>def rect_area(length, width):<br/>    return length * width<br/><br/>print(rect_area(4, 3))<br/>print(rect_area(2.5, 10))<br/>total = rect_area(4, 3) + rect_area(5, 2)<br/>print("Total floor area:", total)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>12<br/>25.0<br/>Total floor area: 22</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="4" hidden><section id="l1-def">
+<p class="eyebrow">Lecture 4.1 · Anatomy of a function</p>
+<h2>def, name, parameters, body, return</h2>
+<div class="cols">
+<div class="txt">
+<p><b>def</b> starts the definition; the line ends with a <b>colon</b>.</p>
+<p><b>Parameters</b> are the input names; <b>arguments</b> are the values you pass.</p>
+<p>The <b>docstring</b> says what it does. <b>return</b> sends the answer back.</p>
+</div>
+<div>
+<div class="code" data-code="def voltage(current, resistance):
+    &quot;&quot;&quot;Return V = I * R (Ohm's law).&quot;&quot;&quot;
+    v = current * resistance
+    return v
+
+print(voltage(0.5, 220))
+v1 = voltage(2, 10)
+print(v1 + 5)"><p>def voltage(current, resistance):<br/>    """Return V = I * R (Ohm's law)."""<br/>    v = current * resistance<br/>    return v<br/><br/>print(voltage(0.5, 220))<br/>v1 = voltage(2, 10)<br/>print(v1 + 5)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>110.0<br/>25</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="5" hidden><section id="l1-return">
+<p class="eyebrow">Lecture 4.1 · print vs return</p>
+<h2>print shows a value; return hands it back</h2>
+<div class="cols">
+<div class="txt">
+<p>A function without <b>return</b> gives back <b>None</b>.</p>
+<p>Use <b>return</b> when the caller needs the result for more work. Keep <b>print</b> for the final display.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>12.56636<br/>None 12.56636</p></div></div>
+</div>
+<div class="code" data-code="def area_print(r):
+    print(3.14159 * r * r)
+
+def area_return(r):
+    return 3.14159 * r * r
+
+a = area_print(2)
+b = area_return(2)
+print(a, b)"><p>def area_print(r):<br/>    print(3.14159 * r * r)<br/><br/>def area_return(r):<br/>    return 3.14159 * r * r<br/><br/>a = area_print(2)<br/>b = area_return(2)<br/>print(a, b)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="6" hidden><section id="l1-builtin">
+<p class="eyebrow">Lecture 4.1 · Types of functions</p>
+<h2>Built-in, user-defined and recursive</h2>
+<div class="row">
+<div class="card"><h3>Built-in</h3><p>Ready in every Python program, no import needed.</p><p style="margin-top:20px"><b>print, input, len, max, min, sum, abs, round, type, sorted</b></p></div>
+<div class="card"><h3>User-defined</h3><p>Written by you with def, for your own problem.</p><p style="margin-top:20px"><b>rect_area, voltage, c_to_f, gcd</b></p></div>
+<div class="card"><h3>Recursive</h3><p>A user-defined function that calls itself on a smaller problem.</p><p style="margin-top:20px"><b>factorial, Fibonacci, sum of digits</b> (Lecture 4.3)</p></div>
+</div>
+<div class="tip"><p><b>Library functions</b> live in modules you import, such as math.sqrt and random.randint (Lecture 4.4).</p></div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="7" hidden><section class="alt" id="l1-lab">
+<p class="pill">Labs 31 and 37 · Pairs · 15 min</p>
+<h2>Factorial and vowel count as functions</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Write factorial(n) that returns n! using a loop. Call it for 0, 5 and 10.</p>
+<p style="margin-top:20px"><b>Lab 37:</b> write count_vowels(text) that returns the number of vowels. count_vowels("Amity University") gives 6.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> nCr = n! / (r! (n-r)!) using your factorial.</p>
+</div>
+<div>
+<div class="code" data-code="def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result = result * i
+    return result
+
+print(factorial(5))"><p>def factorial(n):<br/>    result = 1<br/>    for i in range(2, n + 1):<br/>        result = result * i<br/>    return result<br/><br/>print(factorial(5))</p></div>
+<div class="tip"><p><b>Exit check:</b> what does a function with no return statement give back?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="8" hidden><section class="dark lec" id="l2">
+<p class="num">4.2</p>
+<h2>Arguments, return values and scope</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Use default and keyword arguments</li>
+<li>Return several values at once as a tuple</li>
+<li>Explain local and global variables</li>
+<li>Use the global keyword, and know when not to</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="9" hidden><section id="l2-args">
+<p class="eyebrow">Lecture 4.2 · Default and keyword arguments</p>
+<h2>Give parameters sensible defaults</h2>
+<div class="cols">
+<div class="txt">
+<p><b>Default</b>: <b>decimals=1</b> is used when the caller leaves it out.</p>
+<p><b>Keyword</b>: name the argument, <b>c=100</b>, and order no longer matters.</p>
+<p>Defaults go after the required parameters.</p>
+</div>
+<div>
+<div class="code" data-code="def c_to_f(c, decimals=1):
+    return round(c * 9 / 5 + 32, decimals)
+
+print(c_to_f(37))
+print(c_to_f(37.77, 2))
+print(c_to_f(decimals=0, c=100))"><p>def c_to_f(c, decimals=1):<br/>    return round(c * 9 / 5 + 32, decimals)<br/><br/>print(c_to_f(37))<br/>print(c_to_f(37.77, 2))<br/>print(c_to_f(decimals=0, c=100))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>98.6<br/>99.99<br/>212.0</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="10" hidden><section id="l2-multi">
+<p class="eyebrow">Lecture 4.2 · Returning several values</p>
+<h2>Return a tuple, unpack it at the call</h2>
+<div class="cols">
+<div class="txt">
+<p><b>return a, b, c</b> packs the values into one tuple.</p>
+<p>The caller unpacks them into names, as in Lecture 3.4.</p>
+</div>
+<div>
+<div class="code" data-code='def stats(values):
+    """Return min, max and average."""
+    avg = sum(values) / len(values)
+    return min(values), max(values), avg
+
+lo, hi, avg = stats([12, 18, 15, 11])
+print(lo, hi, avg)
+print(stats([2, 4]))'><p>def stats(values):<br/>    """Return min, max and average."""<br/>    avg = sum(values) / len(values)<br/>    return min(values), max(values), avg<br/><br/>lo, hi, avg = stats([12, 18, 15, 11])<br/>print(lo, hi, avg)<br/>print(stats([2, 4]))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>11 18 14.0<br/>(2, 4, 3.0)</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="11" hidden><section id="l2-scope">
+<p class="eyebrow">Lecture 4.2 · Scope of variables</p>
+<h2>Local variables live only inside their function</h2>
+<div class="cols">
+<div class="txt">
+<p><b>Global</b>: made outside any function; every function can read it.</p>
+<p><b>Local</b>: made inside a function; it disappears when the function returns.</p>
+</div>
+<div>
+<div class="code" data-code="rate = 0.18          # global
+
+def gst(amount):
+    tax = amount * rate  # local
+    return tax
+
+print(gst(1000))
+print(tax)"><p>rate = 0.18          <span class="c"># global</span><br/><br/>def gst(amount):<br/>    tax = amount * rate  <span class="c"># local</span><br/>    return tax<br/><br/>print(gst(1000))<br/>print(tax)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>180.0<br/>NameError: name 'tax' is not defined</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="12" hidden><section id="l2-global">
+<p class="eyebrow">Lecture 4.2 · The global keyword</p>
+<h2>To change a global inside a function, declare it</h2>
+<div class="cols">
+<div class="txt">
+<p>Assigning to a name inside a function makes it local, unless you write <b>global name</b> first.</p>
+<p>Without it: <b>UnboundLocalError</b>.</p>
+<p class="key">Use sparingly: return values are clearer.</p>
+</div>
+<div>
+<div class="code" data-code='count = 0
+
+def log_reading():
+    global count
+    count = count + 1
+
+log_reading()
+log_reading()
+print("Readings logged:", count)'><p>count = 0<br/><br/>def log_reading():<br/>    global count<br/>    count = count + 1<br/><br/>log_reading()<br/>log_reading()<br/>print("Readings logged:", count)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Readings logged: 2</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="13" hidden><section class="alt" id="l2-lab">
+<p class="pill">Lab 33 · Pairs · 15 min</p>
+<h2>GCD of two numbers with a function</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Write gcd(a, b) that returns the greatest common divisor using Euclid’s method. Test gcd(48, 18), which should be 6.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> add lcm(a, b) = a * b // gcd(a, b). Two gears with 12 and 18 teeth: after how many teeth do the marks line up again?</p>
+</div>
+<div>
+<div class="code" data-code="def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(gcd(48, 18))"><p>def gcd(a, b):<br/>    while b != 0:<br/>        a, b = b, a % b<br/>    return a<br/><br/>print(gcd(48, 18))</p></div>
+<div class="tip"><p><b>Exit check:</b> x = 5; def f(): x = 10; after calling f(), what is x?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="14" hidden><section class="dark lec" id="l3">
+<p class="num">4.3</p>
+<h2>Recursive functions</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Write a function that calls itself with a base case</li>
+<li>Trace recursive calls on the call stack</li>
+<li>Generate the Fibonacci series recursively</li>
+<li>Choose between recursion and a loop</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="15" hidden><section id="l3-idea">
+<p class="eyebrow">Lecture 4.3 · Recursion</p>
+<h2>A function that calls itself on a smaller problem</h2>
+<div class="cols">
+<div class="txt">
+<p>Every recursive function needs two parts:</p>
+<p><b>Base case</b>: a small input answered directly, which stops the calls.</p>
+<p><b>Recursive case</b>: solve a smaller version and build on it.</p>
+</div>
+<div>
+<div class="code" data-code="def fact(n):
+    if n == 0:
+        return 1            # base case
+    return n * fact(n - 1)  # recursive
+
+print(fact(5))
+print(fact(4))"><p>def fact(n):<br/>    if n == 0:<br/>        return 1            <span class="c"># base case</span><br/>    return n * fact(n - 1)  <span class="c"># recursive</span><br/><br/>print(fact(5))<br/>print(fact(4))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>120<br/>24</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="16" hidden><section id="l3-trace">
+<p class="eyebrow">Lecture 4.3 · Tracing the call stack</p>
+<h2>Calls go down, answers come back up</h2>
+<div style="display:flex; flex-direction:column; gap:16px">
+<div class="row" style="align-items:center"><div class="card" style="flex:none; width:640px; padding:16px 32px"><p style="font-family:'JetBrains Mono', monospace; color:#14213D">fact(4) = 4 * fact(3)</p></div><p class="fragment" data-fragment-index="5" style="font-family:'JetBrains Mono', monospace; color:#A9530A; font-weight:600">= 4 * 6 = 24</p></div>
+<div class="row" style="align-items:center; margin-left:80px"><div class="card" style="flex:none; width:640px; padding:16px 32px"><p style="font-family:'JetBrains Mono', monospace; color:#14213D">fact(3) = 3 * fact(2)</p></div><p class="fragment" data-fragment-index="4" style="font-family:'JetBrains Mono', monospace; color:#A9530A; font-weight:600">= 3 * 2 = 6</p></div>
+<div class="row" style="align-items:center; margin-left:160px"><div class="card" style="flex:none; width:640px; padding:16px 32px"><p style="font-family:'JetBrains Mono', monospace; color:#14213D">fact(2) = 2 * fact(1)</p></div><p class="fragment" data-fragment-index="3" style="font-family:'JetBrains Mono', monospace; color:#A9530A; font-weight:600">= 2 * 1 = 2</p></div>
+<div class="row" style="align-items:center; margin-left:240px"><div class="card" style="flex:none; width:640px; padding:16px 32px"><p style="font-family:'JetBrains Mono', monospace; color:#14213D">fact(1) = 1 * fact(0)</p></div><p class="fragment" data-fragment-index="2" style="font-family:'JetBrains Mono', monospace; color:#A9530A; font-weight:600">= 1 * 1 = 1</p></div>
+<div class="row" style="align-items:center; margin-left:320px"><div class="card" style="flex:none; width:640px; padding:16px 32px; background:#F2B544; border-color:#F2B544"><p style="font-family:'JetBrains Mono', monospace; color:#14213D; font-weight:600">fact(0) = 1  base case</p></div></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="17" hidden><section id="l3-fib">
+<p class="eyebrow">Lecture 4.3 · Case study: Fibonacci</p>
+<h2>Two recursive calls: the Fibonacci series</h2>
+<div class="cols">
+<div class="txt">
+<p>fib(0) = 0, fib(1) = 1, and every later term is the sum of the two before it.</p>
+<p>Elegant but slow: fib(30) makes about 2.7 million calls. A loop is far faster.</p>
+</div>
+<div>
+<div class="code" data-code='def fib(n):
+    if n &lt;= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+for i in range(8):
+    print(fib(i), end=" ")'><p>def fib(n):<br/>    if n &lt;= 1:<br/>        return n<br/>    return fib(n - 1) + fib(n - 2)<br/><br/>for i in range(8):<br/>    print(fib(i), end=" ")</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>0 1 1 2 3 5 8 13</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="18" hidden><section id="l3-digits">
+<p class="eyebrow">Lecture 4.3 · Lab 39</p>
+<h2>Sum of digits, the recursive way</h2>
+<div class="cols">
+<div class="txt">
+<p><b>n % 10</b> gives the last digit.<br/><b>n // 10</b> drops it.</p>
+<p>Base case: a single digit is its own sum.</p>
+</div>
+<div>
+<div class="code" data-code="def sum_digits(n):
+    if n &lt; 10:
+        return n
+    return n % 10 + sum_digits(n // 10)
+
+print(sum_digits(2024))
+print(sum_digits(98765))"><p>def sum_digits(n):<br/>    if n &lt; 10:<br/>        return n<br/>    return n % 10 + sum_digits(n // 10)<br/><br/>print(sum_digits(2024))<br/>print(sum_digits(98765))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>8<br/>35</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="19" hidden><section class="alt" id="l3-lab">
+<p class="pill">Lab 32 · Pairs · 15 min</p>
+<h2>Fibonacci series up to n terms</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Read n from the user. Print the first n Fibonacci terms using the recursive fib(n).</p>
+<p style="margin-top:20px"><b>Test:</b> n = 10 prints 0 1 1 2 3 5 8 13 21 34</p>
+<p style="margin-top:20px"><b>Unique twist:</b> add a global counter to count how many times fib is called for n = 20.</p>
+</div>
+<div>
+<div class="code" data-code='def fib(n):
+    if n &lt;= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+n = int(input("How many terms? "))
+for i in range(n):
+    print(fib(i), end=" ")'><p>def fib(n):<br/>    if n &lt;= 1:<br/>        return n<br/>    return fib(n - 1) + fib(n - 2)<br/><br/>n = int(input("How many terms? "))<br/>for i in range(n):<br/>    print(fib(i), end=" ")</p></div>
+<div class="tip"><p><b>Exit check:</b> what happens if a recursive function has no base case?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="20" hidden><section class="dark lec" id="l4">
+<p class="num">4.4</p>
+<h2>Modules: math, random and your own</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Import a module in three different ways</li>
+<li>Use math for roots, powers, logs and constants</li>
+<li>Use random for numbers, choices and shuffling</li>
+<li>Create your own module and import it</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="21" hidden><section id="l4-import">
+<p class="eyebrow">Lecture 4.4 · Importing modules</p>
+<h2>A module is a .py file of ready-made functions</h2>
+<div class="cols">
+<div class="txt">
+<p><b>import math</b>: use as math.sqrt()</p>
+<p><b>from math import pi</b>: use pi directly</p>
+<p><b>import math as m</b>: a short alias</p>
+<p>Avoid <b>from math import *</b>: you cannot tell where names came from.</p>
+</div>
+<div>
+<div class="code" data-code="import math
+print(math.sqrt(144))
+from math import pi, pow
+print(round(pi, 4), pow(2, 10))
+import math as m
+print(m.floor(7.8), m.ceil(7.2))"><p>import math<br/>print(math.sqrt(144))<br/>from math import pi, pow<br/>print(round(pi, 4), pow(2, 10))<br/>import math as m<br/>print(m.floor(7.8), m.ceil(7.2))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>12.0<br/>3.1416 1024.0<br/>7 8</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="22" hidden><section id="l4-math">
+<p class="eyebrow">Lecture 4.4 · Lab 35: the math module</p>
+<h2>Square roots, powers and logs for engineers</h2>
+<div class="cols">
+<div class="txt">
+<p><b>sqrt, pow, log, log10, exp, sin, cos, radians, pi, e</b></p>
+<p>Amplifier gain in decibels is 20 · log10(Vout / Vin).</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>31.622776601683793<br/>1000000.0<br/>3.0 6.907755278982137<br/>Amplifier gain = 40.0 dB</p></div></div>
+</div>
+<div class="code" data-code='import math
+x = 1000
+print(math.sqrt(x))
+print(math.pow(x, 2))
+print(math.log10(x), math.log(x))
+gain = 20 * math.log10(50 / 0.5)
+print(f"Amplifier gain = {gain:.1f} dB")'><p>import math<br/>x = 1000<br/>print(math.sqrt(x))<br/>print(math.pow(x, 2))<br/>print(math.log10(x), math.log(x))<br/>gain = 20 * math.log10(50 / 0.5)<br/>print(f"Amplifier gain = {gain:.1f} dB")</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="23" hidden><section id="l4-random">
+<p class="eyebrow">Lecture 4.4 · The random module</p>
+<h2>Random numbers for simulations and games</h2>
+<div class="cols">
+<div class="txt">
+<p><b>randint(a, b)</b> whole number from a to b<br/><b>uniform(a, b)</b> decimal in a range<br/><b>choice(seq)</b> one item<br/><b>shuffle(list)</b> reorder in place</p>
+<p><b>seed(n)</b> makes the "random" sequence repeatable.</p>
+</div>
+<div>
+<div class="code" data-code='import random
+random.seed(7)
+print(random.randint(1, 6))
+print(random.choice(["R", "L", "C"]))
+deck = [1, 2, 3, 4, 5]
+random.shuffle(deck)
+print(deck)'><p>import random<br/>random.seed(7)<br/>print(random.randint(1, 6))<br/>print(random.choice(["R", "L", "C"]))<br/>deck = [1, 2, 3, 4, 5]<br/>random.shuffle(deck)<br/>print(deck)</p></div>
+<div class="fragment"><p class="lbl">Output with seed 7</p><div class="out"><p>3<br/>R<br/>[2, 3, 5, 1, 4]</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="24" hidden><section id="l4-custom">
+<p class="eyebrow">Lecture 4.4 · Lab 38: your own module</p>
+<h2>Save functions in a file, then import that file</h2>
+<div class="cols even">
+<div>
+<p class="lbl" style="margin-top:0">File 1: calc.py</p>
+<div class="code" data-code="def add(a, b):
+    return a + b
+
+def sub(a, b):
+    return a - b
+
+def mul(a, b):
+    return a * b
+
+def div(a, b):
+    return a / b"><p>def add(a, b):<br/>    return a + b<br/><br/>def sub(a, b):<br/>    return a - b<br/><br/>def mul(a, b):<br/>    return a * b<br/><br/>def div(a, b):<br/>    return a / b</p></div>
+</div>
+<div>
+<p class="lbl" style="margin-top:0">File 2: main.py, same folder</p>
+<div class="code" data-code="import calc
+print(calc.add(8, 2), calc.div(8, 2))
+
+from calc import mul
+print(mul(3, 4))"><p>import calc<br/>print(calc.add(8, 2), calc.div(8, 2))<br/><br/>from calc import mul<br/>print(mul(3, 4))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>10 4.0<br/>12</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="25" hidden><section class="alt" id="l4-lab">
+<p class="pill">Lab 36 · Pairs · 15 min</p>
+<h2>Random password generator</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Write make_password(length=10) that builds a password from letters, digits and symbols with random.choice. Print one default and one 16-character password.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> guarantee at least one digit and one symbol, then shuffle.</p>
+<p style="margin-top:20px"><b>Exit check:</b> name three ways to import sqrt.</p>
+</div>
+<div class="code" data-code='import random
+import string
+def make_password(length=10):
+    chars = string.ascii_letters
+    chars += string.digits + "!@#$%"
+    pwd = ""
+    for i in range(length):
+        pwd += random.choice(chars)
+    return pwd
+print(make_password())
+print(make_password(16))'><p>import random<br/>import string<br/>def make_password(length=10):<br/>    chars = string.ascii_letters<br/>    chars += string.digits + "!@#$%"<br/>    pwd = ""<br/>    for i in range(length):<br/>        pwd += random.choice(chars)<br/>    return pwd<br/>print(make_password())<br/>print(make_password(16))</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="26" hidden><section class="dark lec" id="l5">
+<p class="num">4.5</p>
+<h2>datetime, Armstrong numbers and your own module</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Show the current date, time and weekday</li>
+<li>Do date arithmetic with timedelta</li>
+<li>Combine loops, strings and functions (Armstrong numbers)</li>
+<li>Organise a project's functions into one module</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="27" hidden><section id="l5-datetime">
+<p class="eyebrow">Lecture 4.5 · Lab 40: the datetime module</p>
+<h2>Current date, time and weekday</h2>
+<div class="cols">
+<div class="txt">
+<p><b>strftime</b> formats a date as text:</p>
+<p><b>%d %m %Y</b> day, month, year<br/><b>%H:%M</b> hours and minutes<br/><b>%A</b> weekday name<br/><b>%B</b> month name</p>
+</div>
+<div>
+<div class="code" data-code='from datetime import datetime
+now = datetime.now()
+print(now)
+print(now.strftime("%d-%m-%Y %H:%M"))
+print(now.strftime("%A"))
+print(now.year, now.month, now.day)'><p>from datetime import datetime<br/>now = datetime.now()<br/>print(now)<br/>print(now.strftime("%d-%m-%Y %H:%M"))<br/>print(now.strftime("%A"))<br/>print(now.year, now.month, now.day)</p></div>
+<div class="fragment"><p class="lbl">Sample output on 1 Dec 2026, 10:15</p><div class="out"><p>2026-12-01 10:15:42.318205<br/>01-12-2026 10:15<br/>Tuesday<br/>2026 12 1</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="28" hidden><section id="l5-delta">
+<p class="eyebrow">Lecture 4.5 · Date arithmetic</p>
+<h2>Subtract dates, add days with timedelta</h2>
+<div class="cols">
+<div class="txt">
+<p><b>date(y, m, d)</b> makes a fixed date.</p>
+<p>date − date gives a <b>timedelta</b>; its <b>.days</b> is a number.</p>
+<p>date + timedelta(days=30) moves forward.</p>
+</div>
+<div>
+<div class="code" data-code='from datetime import date, timedelta
+exam = date(2026, 12, 15)
+today = date(2026, 12, 1)
+left = exam - today
+print(left.days, "days to the exam")
+print(today + timedelta(days=30))
+print(exam.strftime("%A"))'><p>from datetime import date, timedelta<br/>exam = date(2026, 12, 15)<br/>today = date(2026, 12, 1)<br/>left = exam - today<br/>print(left.days, "days to the exam")<br/>print(today + timedelta(days=30))<br/>print(exam.strftime("%A"))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>14 days to the exam<br/>2026-12-31<br/>Tuesday</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="29" hidden><section id="l5-armstrong">
+<p class="eyebrow">Lecture 4.5 · Lab 34</p>
+<h2>Armstrong numbers: a function you can reuse</h2>
+<div class="cols">
+<div class="txt">
+<p>153 = 1³ + 5³ + 3³. Each digit is raised to the number of digits.</p>
+<p>Wrap the test in a function returning True or False, then loop over any range.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>True False<br/>153 370 371 407</p></div></div>
+</div>
+<div class="code" data-code='def is_armstrong(n):
+    digits = str(n)
+    power = len(digits)
+    total = 0
+    for d in digits:
+        total += int(d) ** power
+    return total == n
+
+print(is_armstrong(153), is_armstrong(154))
+for n in range(100, 1000):
+    if is_armstrong(n):
+        print(n, end=" ")'><p>def is_armstrong(n):<br/>    digits = str(n)<br/>    power = len(digits)<br/>    total = 0<br/>    for d in digits:<br/>        total += int(d) ** power<br/>    return total == n<br/><br/>print(is_armstrong(153), is_armstrong(154))<br/>for n in range(100, 1000):<br/>    if is_armstrong(n):<br/>        print(n, end=" ")</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="30" hidden><section id="l5-module">
+<p class="eyebrow">Lecture 4.5 · Mini project, step 2</p>
+<h2>Move your lab-data code into a module</h2>
+<div class="cols even">
+<div>
+<p class="lbl" style="margin-top:0">labdata.py</p>
+<div class="code" data-code="def average(readings):
+    return sum(readings) / len(readings)
+
+def topper(marks):
+    return max(marks, key=marks.get)"><p>def average(readings):<br/>    return sum(readings) / len(readings)<br/><br/>def topper(marks):<br/>    return max(marks, key=marks.get)</p></div>
+</div>
+<div>
+<p class="lbl" style="margin-top:0">main.py</p>
+<div class="code" data-code='import labdata
+r = [12.1, 12.4, 11.9]
+print(round(labdata.average(r), 2))
+m = {"Asha": 88, "Ravi": 92}
+print(labdata.topper(m))'><p>import labdata<br/>r = [12.1, 12.4, 11.9]<br/>print(round(labdata.average(r), 2))<br/>m = {"Asha": 88, "Ravi": 92}<br/>print(labdata.topper(m))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>12.13<br/>Ravi</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="31" hidden><section class="alt" id="l5-lab">
+<p class="pill">Labs 34 and 40 · Pairs · 15 min</p>
+<h2>Build engg_utils.py, your own toolbox module</h2>
+<div class="row">
+<div class="card"><h3>1. Write the module</h3><p>Put at least four functions in engg_utils.py: c_to_f, gcd, is_armstrong and days_until(date).</p></div>
+<div class="card"><h3>2. Use it</h3><p>In main.py, import engg_utils and print all Armstrong numbers up to 1000 and the days left to your next exam.</p></div>
+<div class="card"><h3>3. Make it yours</h3><p>Add one function from your branch: power, stress, gear ratio or resistor colour code.</p></div>
+</div>
+<div class="tip"><p><b>Exit check:</b> which line imports only gcd from your module?</p></div>
+<div class="foot"><p>CSE1037 · Module 4 · Lecture 4.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="32" hidden><section class="dark" id="wrap">
+<p class="eyebrow">Module 4 wrap-up</p>
+<h2>Five errors to recognise on sight</h2>
+<table style="color:#F7F5EF">
+<tr><th style="width:34%">You see</th><th style="width:33%">It usually means</th><th>Fix</th></tr>
+<tr><td>None printed unexpectedly</td><td>the function printed but did not return</td><td>add return</td></tr>
+<tr><td>TypeError: missing 1 required positional argument</td><td>too few arguments in the call</td><td>pass every parameter, or give a default</td></tr>
+<tr><td>NameError for a variable</td><td>it was local to another function</td><td>return it, or pass it in</td></tr>
+<tr><td>UnboundLocalError</td><td>assigning to a global inside a function</td><td>global name, or return the value</td></tr>
+<tr><td>RecursionError</td><td>no base case, or it is never reached</td><td>check the base case</td></tr>
+</table>
+<p class="sub" style="margin-top:48px">Next: Module 5, File Handling and Exception Handling</p>
+<div class="foot"><p>CSE1037 · Module 4 · Wrap-up</p><p class="pg"></p></div>
+
+</section></div>
+</div></div>
+<div class="ctrl wrap-wide">
+<button class="btn" id="prev">← Back</button>
+<span id="count" aria-live="polite"></span>
+<button class="btn primary" id="next">Next →</button>
+<span class="spacer"></span>
+<button class="btn ghost" id="notesBtn" aria-pressed="false">Teacher notes</button>
+<button class="btn ghost" id="fsBtn">Full screen</button>
+</div>
+<div class="progress wrap-wide"><div id="bar"></div></div>
+<aside class="notes wrap-wide" id="notes" hidden><h2>Teacher notes</h2><p id="notesText"></p></aside>
+</main>
+<script id="deck-data" type="application/json">[{"id": "cover", "notes": "Module 3 taught students how to store data. Module 4 teaches them how to organise code: write a piece of logic once, give it a name, and reuse it anywhere. Open by asking how many times they wrote the factorial loop in Module 2 labs. The lab programs for this module are syllabus programs 31 to 40. Outcome mapping: CO2 (design modular programs) and CO4 (reusable, scalable programs)."}, {"id": "roadmap", "notes": "Show the plan. Lab numbers match the syllabus list of programs. The PBL thread continues: in Lecture 4.5 students move their Module 3 lab-data code into a module of functions. Remind them that importing their own module needs the .py file in the same folder as the program that imports it."}, {"id": "l1", "notes": "Warm-up (5 min): on the board, write the area of three rooms computed with three separate lines of code. Ask: \"What if the formula changes, or we have 50 rooms?\" Students will suggest a loop; then ask what if the rooms are in different parts of the program. That is the case for functions. Timing: why (7 min), def and call (10 min), print vs return (10 min), built-in vs user-defined (8 min), lab 31 in pairs (15 min), exit check (5 min)."}, {"id": "l1-why", "notes": "Civil and mechanical students relate to floor area; ECE students can think of a power function P = V x I. Point out that defining the function prints nothing: Python only remembers it. The body runs each time we CALL it with real values. Because rect_area returns a number, we can use the call inside a bigger expression, like adding two areas. Ask: what would rect_area(4) do? (TypeError: missing 1 required positional argument). Students already use functions every day: print, len, input, max."}, {"id": "l1-def", "notes": "Label each part on the board: keyword def, function name (lowercase with underscores, a verb or a quantity), parameters in brackets, colon, indented body, return. current and resistance are parameters; 0.5 and 220 are arguments. The docstring appears when students type help(voltage) or hover in VS Code; encourage one in every lab function. Common errors to demonstrate: forgetting the colon (SyntaxError), not indenting the body (IndentationError), calling before defining (NameError)."}, {"id": "l1-return", "notes": "This is the most common beginner confusion in this module, so slow down. Ask the class to predict the output before revealing. area_print(2) prints 12.56636 straight away (first line), but gives back nothing, so a is None. area_return(2) prints nothing by itself; its value goes into b. Test: \"Can you compute twice the area with area_print?\" No, None * 2 is a TypeError. Rule of thumb for labs: functions calculate and return; the main program prints."}, {"id": "l1-builtin", "notes": "The syllabus asks for \"built-in vs user-defined, recursive functions\". Quick activity: call out a function name and students shout \"built-in\" or \"ours\": len (built-in), rect_area (ours), abs (built-in), voltage (ours). Show dir(__builtins__) in Jupyter to reveal there are about 150 built-ins. Warn students never to name their own variable list, max, sum or input, because it hides the built-in: after sum = 10, calling sum([1, 2]) fails with TypeError."}, {"id": "l1-lab", "notes": "Hide the solution for 8 minutes. Expected: factorial(0) = 1, factorial(5) = 120, factorial(10) = 3628800. Ask why the loop starts at 2 (multiplying by 1 changes nothing) and why factorial(0) still works (the loop runs zero times, result stays 1). For lab 37, students can reuse the vowel loop from Lecture 3.2 inside a function. nCr twist: nCr(5, 2) = 10; probability and combinatorics students will appreciate this. Exit check answer: None."}, {"id": "l2", "notes": "Warm-up (5 min): exit-check recap, \"a function with no return gives back None\". Then ask: \"Most temperatures need 1 decimal place, but sometimes we need 2. Do we write two functions?\" That leads to default arguments. Timing: arguments (10 min), multiple return values (8 min), local vs global (10 min), global keyword (7 min), lab 33 gcd in pairs (15 min), exit check (5 min)."}, {"id": "l2-args", "notes": "Temperature conversion is syllabus program 4 from Module 1, now packaged as a reusable function. Positional arguments are matched by position; keyword arguments by name. The third call passes them out of order, which only works because they are named. print itself uses keyword arguments: print(\"a\", \"b\", sep=\"-\", end=\"!\"). Ask: is def f(a=1, b) allowed? (No, SyntaxError: a parameter without a default cannot follow one with a default.) Note round(x, 0) returns a float, 212.0."}, {"id": "l2-multi", "notes": "Imagine stress readings from a strain gauge test: we want the lowest, highest and mean in one call. Connect back to tuples: printing stats([2, 4]) directly shows the brackets, proving the function returned ONE tuple. Ask: what happens with lo, hi = stats([1, 2])? (ValueError: too many values to unpack.) The avg variable inside the function and the avg outside are different variables; that is exactly the topic of the next slide."}, {"id": "l2-scope", "notes": "Draw two boxes on the board: the big \"global\" box holding rate and gst, and a small box inside for one call of gst holding amount and tax. When the call ends, the small box is wiped. So print(tax) outside fails with NameError. Reading a global (rate) inside a function is fine. Parameters are local too: amount does not exist outside. Good practice: pass values in as parameters and return results, rather than relying on globals. Local variables in different functions can share a name without clashing."}, {"id": "l2-global", "notes": "Demonstrate the error first: remove the global line and run. Python sees count = count + 1 inside the function, decides count is local, and then finds it has no value yet: UnboundLocalError. Add global count and it works. A counter of logged sensor readings is a reasonable use. Then show the cleaner alternative: def log_reading(count): return count + 1, called as count = log_reading(count). In exams, students are often asked to predict outputs with global and local variables of the same name; give one such example as the exit check."}, {"id": "l2-lab", "notes": "Trace Euclid on the board: (48, 18) becomes (18, 12), then (12, 6), then (6, 0), so the answer is 6. The line a, b = b, a % b is tuple unpacking again. Gear twist answer: lcm(12, 18) = 36 teeth. Mechanical students will like it. A slower method for weaker pairs: loop i from min(a, b) down to 1 and return the first i that divides both. Exit check answer: x is still 5, because the x inside f is local."}, {"id": "l3", "notes": "Warm-up (5 min): show nested Russian dolls, or ask: \"5! = 5 x 4!. What is 4!?\" Keep asking until 0! = 1, then point out we just solved a problem by solving a smaller version of the same problem. That is recursion. Timing: idea and factorial (10 min), call stack trace (10 min), Fibonacci (8 min), sum of digits (7 min), lab 32 in pairs (15 min), exit check (5 min). Trace tables on the board work better than any explanation here."}, {"id": "l3-idea", "notes": "Read the definition aloud as maths: n! = n x (n-1)!, and 0! = 1. The code is almost the same sentence. This is syllabus program 31 again, but recursive, so students can compare with Lecture 4.1's loop version. Demonstrate what happens without the base case: comment out the if, run fact(5), and show RecursionError: maximum recursion depth exceeded. Also fact(-1) never reaches 0; a safer base case is if n <= 1. Next slide traces fact(4) step by step."}, {"id": "l3-trace", "notes": "Walk down the staircase: each call waits for the one below it. At fact(0) the base case answers 1 with no further call. Then click four times to reveal the answers coming back up: 1, 2, 6, 24. Each waiting call is a frame on the \"call stack\"; Python allows about 1000 frames by default, which is why missing base cases end in RecursionError. Have students draw the same staircase for fact(3) on paper as a 2-minute check. For visual learners, pythontutor.com animates exactly this."}, {"id": "l3-fib", "notes": "This is the syllabus case study \"function for Fibonacci\" and lab 32. Draw the call tree for fib(4) on the board: fib(4) calls fib(3) and fib(2); fib(3) calls fib(2) and fib(1)... Students will spot fib(2) computed twice. That repetition is why recursion here is slow: fib(30) makes 2,692,537 calls. Try fib(32) live and let them feel the wait, then show the loop version from Module 2 runs instantly. Engineering message: recursion is a tool for problems that are naturally recursive (trees, folders, divide and conquer), not always the fastest choice."}, {"id": "l3-digits", "notes": "Students wrote sum of digits with a while loop in Module 2 (program 19), so they can compare. Trace sum_digits(2024): 4 + sum_digits(202) = 4 + 2 + sum_digits(20) = 4 + 2 + 0 + sum_digits(2) = 4 + 2 + 0 + 2 = 8. Ask them to write the recursive count of digits next: return 1 + count_digits(n // 10), base case 1 for n < 10. Another quick one: power(x, n) = x * power(x, n - 1), base case power(x, 0) = 1."}, {"id": "l3-lab", "notes": "The twist combines this hour with the global keyword from Lecture 4.2: calls = 0 at top, global calls; calls += 1 inside fib. Printing the first 20 terms one by one makes 35,400 calls in total, and fib(20) alone makes 21,891: a striking number that sets up the speed discussion. Fast pairs can also write the recursive sum of digits (lab 39) with their own roll number. Exit check answer: it keeps calling itself until Python stops it with RecursionError."}, {"id": "l4", "notes": "Warm-up (5 min): \"We wrote rect_area, c_to_f and gcd in different notebooks. How do we use all of them in a new program without copy-paste?\" Answer: put them in a .py file, a module, and import it. Python ships hundreds of modules already (the standard library). Timing: import styles (8 min), math (8 min), random (8 min), custom module (11 min), password lab (15 min), exit check (5 min). Use VS Code or two files for the custom module part."}, {"id": "l4-import", "notes": "Three styles, same module. The dotted style math.sqrt is the clearest for beginners, so recommend it for labs. Show help(math) or dir(math) to list everything inside. math.pow always returns a float (1024.0), unlike 2 ** 10. floor rounds down, ceil rounds up: civil students use ceil for \"number of bags of cement needed\". Common error: naming your own file math.py or random.py, which then hides the real module; tell students to avoid module names for their files."}, {"id": "l4-math", "notes": "Lab 35 asks for square root, power and log; the decibel example shows why engineers care: an output of 50 V from 0.5 V in is a gain of 100, or 40 dB. math.log is the natural log (base e); log10 is base 10; math.log(x, 2) gives base 2. Trigonometry functions work in radians, so math.sin(math.radians(30)) gives 0.49999999999999994, a nice moment to discuss floating-point precision and why we round for display. Quick challenge: the hypotenuse of a 5 by 12 triangle with math.sqrt or math.hypot (13.0)."}, {"id": "l4-random", "notes": "Run it twice without the seed line so students see different answers each time; then add seed(7) and everyone in the room gets the same output. Engineers use random numbers for Monte Carlo simulation, testing with fake sensor noise and sampling. uniform(4.5, 5.5) could simulate a 5 V supply with noise. randint includes both ends (1 and 6), unlike range. Next: the password generator lab uses random.choice in a loop."}, {"id": "l4-custom", "notes": "Do this live in VS Code with two tabs: create calc.py, save it, then create main.py in the same folder and run main.py. The module name is the file name without .py. If students get ModuleNotFoundError, the files are in different folders, or the file was not saved. In Jupyter, use the %%writefile calc.py cell magic to create the module file. Later in the module they will build engg_utils.py with their own engineering functions; this is the PBL \"Lab Data Manager\" step 2."}, {"id": "l4-lab", "notes": "This is the syllabus case study \"random password generator\". string.ascii_letters is \"abc...zABC...Z\" and string.digits is \"0123456789\". Outputs differ every run, which is the point. Twist solution idea: pick one random digit and one random symbol first, fill the rest from chars, convert to a list, random.shuffle it, then \"\".join(list). Security note for curious students: the secrets module is the right choice for real passwords; random is fine for learning. Exit check answers: import math; from math import sqrt; import math as m."}, {"id": "l5", "notes": "Warm-up (5 min): \"How many days until the end-semester exam?\" Let students count on their phones, then promise a one-line Python answer. Timing: datetime (8 min), timedelta (7 min), Armstrong numbers (10 min), building a module (10 min), lab in pairs (15 min), module recap and exit check (5 min). This lecture closes Module 4, so leave time for the wrap-up slide."}, {"id": "l5-datetime", "notes": "This is syllabus program 40. Output changes every time it runs, so the sample is just an example. Explain the import: the module is datetime, and inside it is a class also called datetime, hence from datetime import datetime. Ask students to print today's date in the Indian style \"Tuesday, 01 December 2026\" with now.strftime(\"%A, %d %B %Y\"). Real use: timestamps on lab readings and log files, which they will do in Module 5."}, {"id": "l5-delta", "notes": "The exam date is a placeholder: replace it with your real exam date, and use date.today() instead of a fixed today for a live countdown. Students enjoy computing their age in days: (date.today() - date(2007, 5, 20)).days. Project-management link for engineers: deadlines, warranty expiry (purchase date + timedelta(days=365)), and maintenance schedules all use this arithmetic."}, {"id": "l5-armstrong", "notes": "This combines Module 3 strings (str(n) to get digits) with Module 4 functions. A function that returns True or False is called a predicate; naming it is_something makes the if statement read like English. Verify 370 on the board: 27 + 343 + 0 = 370. Ask students how to adapt it for 4-digit numbers: nothing changes, because power = len(digits). 1634 is a 4-digit Armstrong number. Alternative without strings: use n % 10 and n // 10 as in sum of digits."}, {"id": "l5-module", "notes": "This is step 2 of the suggested \"Lab Data Manager\" mini project. In Module 3 students stored readings in lists and dictionaries; now each operation becomes a function in labdata.py, and the main program just calls them. Benefits to point out: main.py reads like a story, each function can be tested alone, and a teammate can work on labdata.py at the same time. In Module 5 they will add save and load functions with files, and in Module 6 plotting."}, {"id": "l5-lab", "notes": "This lab pulls the module together and earns the 20% originality mark through step 3. days_until(target) can be: return (target - date.today()).days. Expect Armstrong output 1 2 3 4 5 6 7 8 9 153 370 371 407 if they start from 1, since every single digit is an Armstrong number; ask them why. Exit check answer: from engg_utils import gcd. Collect the module file as the digital report for this lab."}, {"id": "wrap", "notes": "Use this as the module recap: read each error and ask the class which program from this module would cause it. These five cover most of the questions students will ask during Module 4 labs. Suggested module quiz (10% component): five predict-the-output questions on return vs print, default arguments, local vs global, and recursion traces, plus five on math, random and datetime functions. Mini project check: every group should have a labdata.py module with at least three functions by now."}]</script>
+<footer class="site-foot"><p>CSE1037 Programming in Python · Amity University · Modules 3 to 6</p></footer>
+<script src="assets/site.js"></script><script src="assets/present.js"></script>
+</body></html>

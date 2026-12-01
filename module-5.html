@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: File Handling and Exceptions · CSE1037</title>
+<meta name="description" content="Lecture slides, live code examples and lab programs for CSE1037 Programming in Python, Modules 3 to 6.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23F2B544'%3Epy%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/site.css">
+</head><body class="page-m5">
+<header class="top"><a class="brand" href="index.html"><span class="logo">py</span><span>CSE1037 <b>Python</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))">☰</button>
+<nav><a href="index.html">Home</a><a href="module-3.html">Module 3</a><a href="module-4.html">Module 4</a><a href="module-5.html" aria-current=page>Module 5</a><a href="module-6.html">Module 6</a><a href="labs.html">Labs</a><a href="index.html#downloads">Downloads</a></nav></header>
+<main class="present">
+<div class="bar wrap-wide">
+<div class="bar-title"><p class="kicker">Module 5</p><h1>File Handling and Exceptions</h1></div>
+<div class="bar-ctrl">
+<label class="sr" for="jump">Jump to lecture</label>
+<select id="jump"><option value="cover">Overview</option><option value="l1">5.1 Opening, writing and reading files</option><option value="l2">5.2 File pointers, line by line, append and copy</option><option value="l3">5.3 CSV files with the csv module</option><option value="l4">5.4 Errors, exceptions and try-except</option><option value="l5">5.5 else, finally, raise and error logs</option></select>
+<a class="btn small" href="downloads/CSE1037_Module5_Files_and_Exceptions.pptx" download>PowerPoint</a>
+</div></div>
+<div class="stage-wrap wrap-wide"><div class="stage" id="stage" tabindex="0" aria-label="Slides" aria-roledescription="slide deck">
+<div class="slide deck" data-i="0" hidden><section class="dark" id="cover">
+<p class="eyebrow">CSE1037 · Programming in Python</p>
+<p class="num">Module 5</p>
+<h1>File Handling and Exception Handling</h1>
+<p class="sub" style="margin-top:40px">open · read · write · csv · try · except · finally · raise<br/>5 lectures · 5 contact hours</p>
+<div class="foot"><p>Amity University · Engineering</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="1" hidden><section id="roadmap">
+<p class="eyebrow">Module roadmap</p>
+<h2>Five lectures: make programs remember, and survive mistakes</h2>
+<div class="row" style="gap:24px">
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 1</p><h3>Files</h3><p>open, modes, with, write, read.</p><p style="margin-top:16px;font-size:24px">Labs 41, 42</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 2</p><h3>Pointers</h3><p>readline, append, count, copy.</p><p style="margin-top:16px;font-size:24px">Labs 43, 44, 46</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 3</p><h3>CSV</h3><p>csv module, inventory.</p><p style="margin-top:16px;font-size:24px">Lab 47</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 4</p><h3>Exceptions</h3><p>try, except, many errors.</p><p style="margin-top:16px;font-size:24px">Labs 45, 49</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 5</p><h3>Robust code</h3><p>else, finally, raise, logs.</p><p style="margin-top:16px;font-size:24px">Labs 48, 50</p></div>
+</div>
+<div class="tip"><p><b>Setup:</b> run file programs from a known folder (VS Code or Jupyter), so students can see the files appear.</p></div>
+<div class="foot"><p>CSE1037 · Module 5 · Overview</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="2" hidden><section class="dark lec" id="l1">
+<p class="num">5.1</p>
+<h2>Opening, writing and reading files</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Explain why programs need files</li>
+<li>Open a file in read, write or append mode</li>
+<li>Use with so files always close</li>
+<li>Write text to a file and read it back</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="3" hidden><section id="l1-why">
+<p class="eyebrow">Lecture 5.1 · Why files</p>
+<h2>Variables forget; files remember</h2>
+<div class="row">
+<div class="card"><h3>Memory (RAM)</h3><p>Fast, but wiped when the program ends. Lists and dictionaries live here.</p></div>
+<div class="card"><h3>Disk (files)</h3><p>Slower, but permanent. Text, CSV, logs and images live here.</p></div>
+<div class="card"><h3>Every file task</h3><p><b>1.</b> open the file<br/><b>2.</b> read or write<br/><b>3.</b> close it</p></div>
+</div>
+<div class="tip"><p><b>Engineering uses:</b> sensor logs, test results, machine settings, student records, error logs.</p></div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="4" hidden><section id="l1-open">
+<p class="eyebrow">Lecture 5.1 · open() and modes</p>
+<h2>The mode decides what you may do</h2>
+<div class="cols" style="grid-template-columns:6fr 6fr">
+<table>
+<tr><th style="width:22%">Mode</th><th>Meaning</th></tr>
+<tr><td>"r"</td><td>read (default); error if missing</td></tr>
+<tr><td>"w"</td><td>write; creates, or <b>wipes</b> existing</td></tr>
+<tr><td>"a"</td><td>append; adds at the end</td></tr>
+<tr><td>"r+"</td><td>read and write</td></tr>
+<tr><td>"x"</td><td>create; error if it exists</td></tr>
+</table>
+<div>
+<div class="code" data-code='f = open("notes.txt", "w")
+f.write("Python lab 5\n")
+f.close()
+
+f = open("notes.txt", "r")
+print(f.read())
+f.close()'><p>f = open("notes.txt", "w")<br/>f.write("Python lab 5\n")<br/>f.close()<br/><br/>f = open("notes.txt", "r")<br/>print(f.read())<br/>f.close()</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Python lab 5</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="5" hidden><section id="l1-with">
+<p class="eyebrow">Lecture 5.1 · The with statement</p>
+<h2>with opens the file and always closes it</h2>
+<div class="cols">
+<div class="txt">
+<p>The file is open only inside the indented block.</p>
+<p>It closes automatically, even if an error happens.</p>
+<p class="key">Use with for every file from now on.</p>
+</div>
+<div>
+<div class="code" data-code='with open("students.txt", "w") as f:
+    f.write("Asha,19,88\n")
+    f.write("Ravi,18,92\n")
+
+print("Saved. Closed?", f.closed)'><p>with open("students.txt", "w") as f:<br/>    f.write("Asha,19,88\n")<br/>    f.write("Ravi,18,92\n")<br/><br/>print("Saved. Closed?", f.closed)</p></div>
+<div class="fragment"><p class="lbl">Output, and students.txt</p><div class="out"><p>Saved. Closed? True</p></div><div class="out" style="margin-top:12px"><p>Asha,19,88<br/>Ravi,18,92</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="6" hidden><section id="l1-read">
+<p class="eyebrow">Lecture 5.1 · Reading a file</p>
+<h2>read() returns the whole file as one string</h2>
+<div class="cols">
+<div class="txt">
+<p>Mode "r" is the default, so open("students.txt") is enough.</p>
+<p>The string includes the <b>\n</b> newline characters: that is why the output has a blank last line.</p>
+</div>
+<div>
+<div class="code" data-code='with open("students.txt") as f:
+    data = f.read()
+
+print(data)
+print(type(data), len(data))'><p>with open("students.txt") as f:<br/>    data = f.read()<br/><br/>print(data)<br/>print(type(data), len(data))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Asha,19,88<br/>Ravi,18,92<br/><br/>&lt;class 'str'&gt; 22</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="7" hidden><section class="alt" id="l1-lab">
+<p class="pill">Labs 41 and 42 · Pairs · 15 min</p>
+<h2>Write student details, then read them back</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Ask for 3 students’ name, age and marks with input(). Write each as one line name,age,marks to students.txt. Then open it again and print its contents.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> add a header line and today’s date at the top using datetime.</p>
+</div>
+<div>
+<div class="code" data-code='with open("students.txt", "w") as f:
+    for i in range(3):
+        name = input("Name: ")
+        age = input("Age: ")
+        marks = input("Marks: ")
+        f.write(f"{name},{age},{marks}\n")
+with open("students.txt") as f:
+    print(f.read())'><p>with open("students.txt", "w") as f:<br/>    for i in range(3):<br/>        name = input("Name: ")<br/>        age = input("Age: ")<br/>        marks = input("Marks: ")<br/>        f.write(f"{name},{age},{marks}\n")<br/>with open("students.txt") as f:<br/>    print(f.read())</p></div>
+<div class="tip"><p><b>Exit check:</b> which mode wipes a file as soon as it opens?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="8" hidden><section class="dark lec" id="l2">
+<p class="num">5.2</p>
+<h2>File pointers, line by line, append and copy</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Explain the file pointer with read(n), readline() and readlines()</li>
+<li>Process a file one line at a time</li>
+<li>Append records without losing old ones</li>
+<li>Count lines, words and characters, and copy a file</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="9" hidden><section id="l2-pointer">
+<p class="eyebrow">Lecture 5.2 · File pointers</p>
+<h2>Each read moves a cursor through the file</h2>
+<div class="cols">
+<div class="txt">
+<p><b>read(n)</b> next n characters<br/><b>readline()</b> rest of the current line<br/><b>readlines()</b> all remaining lines as a list<br/><b>tell()</b> where the cursor is now</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Asha<br/>',19,88\n'<br/>['Ravi,18,92\n']<br/>22</p></div></div>
+</div>
+<div class="code" data-code='with open("students.txt") as f:
+    print(f.read(4))
+    print(repr(f.readline()))
+    print(f.readlines())
+    print(f.tell())'><p>with open("students.txt") as f:<br/>    print(f.read(4))<br/>    print(repr(f.readline()))<br/>    print(f.readlines())<br/>    print(f.tell())</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="10" hidden><section id="l2-loop">
+<p class="eyebrow">Lecture 5.2 · Reading line by line</p>
+<h2>Loop over the file, split each record</h2>
+<div class="cols">
+<div class="txt">
+<p><b>for line in f</b> reads one line at a time: works for huge files.</p>
+<p><b>strip()</b> removes the newline, <b>split(",")</b> separates the fields, <b>int()</b> converts marks.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Asha  88<br/>Ravi  92<br/>Total: 180</p></div></div>
+</div>
+<div class="code" data-code='total = 0
+with open("students.txt") as f:
+    for line in f:
+        rec = line.strip().split(",")
+        name, age, marks = rec
+        print(f"{name:&lt;6}{marks}")
+        total += int(marks)
+print("Total:", total)'><p>total = 0<br/>with open("students.txt") as f:<br/>    for line in f:<br/>        rec = line.strip().split(",")<br/>        name, age, marks = rec<br/>        print(f"{name:&lt;6}{marks}")<br/>        total += int(marks)<br/>print("Total:", total)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="11" hidden><section id="l2-append">
+<p class="eyebrow">Lecture 5.2 · Lab 44: append mode</p>
+<h2>"a" adds to the end and keeps what is there</h2>
+<div class="cols">
+<div class="txt">
+<p>Use <b>"a"</b> for logs and growing records.</p>
+<p>The file is created if it does not exist yet.</p>
+<p class="key">"w" replaces. "a" adds.</p>
+</div>
+<div>
+<div class="code" data-code='with open("students.txt", "a") as f:
+    f.write("Meena,19,79\n")
+
+with open("students.txt") as f:
+    print(len(f.readlines()), "records")'><p>with open("students.txt", "a") as f:<br/>    f.write("Meena,19,79\n")<br/><br/>with open("students.txt") as f:<br/>    print(len(f.readlines()), "records")</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>3 records</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="12" hidden><section id="l2-count">
+<p class="eyebrow">Lecture 5.2 · Lab 43</p>
+<h2>Count lines, words and characters in a file</h2>
+<div class="cols">
+<div class="txt">
+<p class="lbl" style="margin-top:0">report.txt</p>
+<div class="out"><p>Python is simple.<br/>Python is powerful.<br/>Engineers love it.</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>3 lines, 9 words, 57 chars</p></div></div>
+</div>
+<div class="code" data-code='lines = words = chars = 0
+with open("report.txt") as f:
+    for line in f:
+        lines += 1
+        words += len(line.split())
+        chars += len(line)
+print(lines, "lines,", words, "words,",
+      chars, "chars")'><p>lines = words = chars = 0<br/>with open("report.txt") as f:<br/>    for line in f:<br/>        lines += 1<br/>        words += len(line.split())<br/>        chars += len(line)<br/>print(lines, "lines,", words, "words,",<br/>      chars, "chars")</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="13" hidden><section class="alt" id="l2-lab">
+<p class="pill">Lab 46 · Pairs · 15 min</p>
+<h2>Copy one file into another</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Copy every line of report.txt into backup.txt. Then open backup.txt and print it to check.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> number each line in the copy, or copy it in upper case.</p>
+</div>
+<div>
+<div class="code" data-code='with open("report.txt") as src:
+    with open("backup.txt", "w") as dst:
+        for line in src:
+            dst.write(line)
+print("Copy done")'><p>with open("report.txt") as src:<br/>    with open("backup.txt", "w") as dst:<br/>        for line in src:<br/>            dst.write(line)<br/>print("Copy done")</p></div>
+<div class="tip"><p><b>Exit check:</b> after f.read(4) on "Asha,19,88", what does f.readline() return?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="14" hidden><section class="dark lec" id="l3">
+<p class="num">5.3</p>
+<h2>CSV files with the csv module</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Describe the CSV format and where it is used</li>
+<li>Write rows with csv.writer</li>
+<li>Read rows with csv.reader and skip the header</li>
+<li>Read named columns with csv.DictReader</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="15" hidden><section id="l3-what">
+<p class="eyebrow">Lecture 5.3 · The CSV format</p>
+<h2>Comma-separated values: a table saved as text</h2>
+<div class="cols">
+<div class="txt">
+<p>First line: the <b>header</b> with column names.</p>
+<p>Each later line: one <b>row</b>, fields separated by commas.</p>
+<p>Excel, Google Sheets, lab instruments and databases all read and write CSV.</p>
+</div>
+<div>
+<p class="lbl" style="margin-top:0">inventory.csv in a text editor</p>
+<div class="code" data-code="item,price,qty
+Multimeter,1450,12
+Solder kit,650,30
+Breadboard,120,4"><p>item,price,qty<br/>Multimeter,1450,12<br/>Solder kit,650,30<br/>Breadboard,120,4</p></div>
+<p class="lbl">The same file in a spreadsheet</p>
+<table>
+<tr><th>item</th><th>price</th><th>qty</th></tr>
+<tr><td>Multimeter</td><td>1450</td><td>12</td></tr>
+<tr><td>Solder kit</td><td>650</td><td>30</td></tr>
+<tr><td>Breadboard</td><td>120</td><td>4</td></tr>
+</table>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="16" hidden><section id="l3-write">
+<p class="eyebrow">Lecture 5.3 · Writing CSV</p>
+<h2>csv.writer turns lists into rows</h2>
+<div class="cols">
+<div class="txt">
+<p><b>writerow(list)</b> writes one row; <b>writerows(list of lists)</b> writes many.</p>
+<p>Open with <b>newline=""</b> to avoid blank lines on Windows.</p>
+</div>
+<div class="code" data-code='import csv
+rows = [["item", "price", "qty"],
+        ["Multimeter", 1450, 12],
+        ["Solder kit", 650, 30],
+        ["Breadboard", 120, 4]]
+
+with open("inventory.csv", "w",
+          newline="") as f:
+    writer = csv.writer(f)
+    writer.writerows(rows)
+print("inventory.csv written")'><p>import csv<br/>rows = [["item", "price", "qty"],<br/>        ["Multimeter", 1450, 12],<br/>        ["Solder kit", 650, 30],<br/>        ["Breadboard", 120, 4]]<br/><br/>with open("inventory.csv", "w",<br/>          newline="") as f:<br/>    writer = csv.writer(f)<br/>    writer.writerows(rows)<br/>print("inventory.csv written")</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="17" hidden><section id="l3-read">
+<p class="eyebrow">Lecture 5.3 · Reading CSV</p>
+<h2>csv.reader gives each row as a list of strings</h2>
+<div class="cols">
+<div class="txt">
+<p><b>next(reader)</b> takes the header row out first.</p>
+<p>Every field is a <b>string</b>: convert with int() or float() before maths.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>['Multimeter', '1450', '12']<br/>['Solder kit', '650', '30']<br/>['Breadboard', '120', '4']</p></div></div>
+</div>
+<div class="code" data-code='import csv
+with open("inventory.csv") as f:
+    reader = csv.reader(f)
+    header = next(reader)
+    for row in reader:
+        print(row)'><p>import csv<br/>with open("inventory.csv") as f:<br/>    reader = csv.reader(f)<br/>    header = next(reader)<br/>    for row in reader:<br/>        print(row)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="18" hidden><section id="l3-dict">
+<p class="eyebrow">Lecture 5.3 · Case study: product inventory</p>
+<h2>DictReader: read columns by name</h2>
+<div class="cols">
+<div class="txt">
+<p>Each row becomes a dictionary keyed by the header: <b>row["qty"]</b>.</p>
+<p>Total the stock value and flag items to reorder.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Reorder: Breadboard<br/>Stock value: Rs 37380</p></div></div>
+</div>
+<div class="code" data-code='import csv
+total = 0
+with open("inventory.csv") as f:
+    for row in csv.DictReader(f):
+        qty = int(row["qty"])
+        total += int(row["price"]) * qty
+        if qty &lt; 10:
+            print("Reorder:", row["item"])
+print("Stock value: Rs", total)'><p>import csv<br/>total = 0<br/>with open("inventory.csv") as f:<br/>    for row in csv.DictReader(f):<br/>        qty = int(row["qty"])<br/>        total += int(row["price"]) * qty<br/>        if qty &lt; 10:<br/>            print("Reorder:", row["item"])<br/>print("Stock value: Rs", total)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="19" hidden><section class="alt" id="l3-lab">
+<p class="pill">Lab 47 · Pairs · 15 min</p>
+<h2>Read a CSV file and display student records</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Create students.csv in Excel or a text editor with columns name, roll, marks and at least 5 rows. Read it with DictReader and print a neat table.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> print the class average and the topper at the end.</p>
+</div>
+<div>
+<div class="code" data-code="import csv
+with open(&quot;students.csv&quot;) as f:
+    for row in csv.DictReader(f):
+        print(f&quot;{row['roll']:&lt;8}&quot;
+              f&quot;{row['name']:&lt;10}&quot;
+              f&quot;{row['marks']:&gt;5}&quot;)"><p>import csv<br/>with open("students.csv") as f:<br/>    for row in csv.DictReader(f):<br/>        print(f"{row['roll']:&lt;8}"<br/>              f"{row['name']:&lt;10}"<br/>              f"{row['marks']:&gt;5}")</p></div>
+<div class="tip"><p><b>Exit check:</b> why do we pass newline="" when writing a CSV file?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="20" hidden><section class="dark lec" id="l4">
+<p class="num">5.4</p>
+<h2>Errors, exceptions and try-except</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Tell syntax errors from exceptions</li>
+<li>Name the common exceptions and what causes them</li>
+<li>Catch an exception with try-except</li>
+<li>Handle several kinds of exception separately</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="21" hidden><section id="l4-errors">
+<p class="eyebrow">Lecture 5.4 · Errors vs exceptions</p>
+<h2>Syntax errors stop the start; exceptions stop the run</h2>
+<table>
+<tr><th style="width:28%">Name</th><th style="width:36%">Example that causes it</th><th>Meaning</th></tr>
+<tr><td>SyntaxError</td><td>if x == 5 (no colon)</td><td>code is not valid Python; nothing runs</td></tr>
+<tr><td>ZeroDivisionError</td><td>10 / 0</td><td>division by zero</td></tr>
+<tr><td>ValueError</td><td>int("abc")</td><td>right type, wrong value</td></tr>
+<tr><td>TypeError</td><td>"5" + 5</td><td>wrong type for the operation</td></tr>
+<tr><td>IndexError</td><td>[1, 2][5]</td><td>position does not exist</td></tr>
+<tr><td>KeyError</td><td>d["brand"]</td><td>dictionary key does not exist</td></tr>
+<tr><td>FileNotFoundError</td><td>open("missing.txt")</td><td>no such file</td></tr>
+</table>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="22" hidden><section id="l4-try">
+<p class="eyebrow">Lecture 5.4 · Lab 45: try-except</p>
+<h2>Try the risky code; handle the failure</h2>
+<div class="cols">
+<div class="txt">
+<p>Code in <b>try</b> runs normally until an exception happens.</p>
+<p>Python then jumps to the matching <b>except</b>, and the program carries on.</p>
+</div>
+<div>
+<div class="code" data-code='a = 10
+b = 0
+try:
+    print(a / b)
+    print("This line is skipped")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+print("Program continues")'><p>a = 10<br/>b = 0<br/>try:<br/>    print(a / b)<br/>    print("This line is skipped")<br/>except ZeroDivisionError:<br/>    print("Cannot divide by zero")<br/>print("Program continues")</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Cannot divide by zero<br/>Program continues</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="23" hidden><section id="l4-multi">
+<p class="eyebrow">Lecture 5.4 · Multiple exceptions</p>
+<h2>One try, several except blocks</h2>
+<div class="cols">
+<div class="txt">
+<p>Python checks each <b>except</b> in order and runs the first that matches.</p>
+<table style="margin-top:8px">
+<tr><th>Input</th><th>Output</th></tr>
+<tr><td>8 and 2</td><td>Result: 4.0</td></tr>
+<tr><td>abc</td><td>Please type whole numbers</td></tr>
+<tr><td>5 and 0</td><td>Denominator cannot be 0</td></tr>
+</table>
+</div>
+<div class="code" data-code='try:
+    x = int(input("Numerator: "))
+    y = int(input("Denominator: "))
+    print("Result:", x / y)
+except ValueError:
+    print("Please type whole numbers")
+except ZeroDivisionError:
+    print("Denominator cannot be 0")'><p>try:<br/>    x = int(input("Numerator: "))<br/>    y = int(input("Denominator: "))<br/>    print("Result:", x / y)<br/>except ValueError:<br/>    print("Please type whole numbers")<br/>except ZeroDivisionError:<br/>    print("Denominator cannot be 0")</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="24" hidden><section id="l4-file">
+<p class="eyebrow">Lecture 5.4 · Lab 49: missing files</p>
+<h2>Handle a missing file instead of crashing</h2>
+<div class="cols">
+<div class="txt">
+<p>Files go missing: wrong folder, typo in the name, first run of a program.</p>
+<p>Catch <b>FileNotFoundError</b> and recover, for example by creating an empty file.</p>
+</div>
+<div>
+<div class="code" data-code='filename = "marks.txt"
+try:
+    with open(filename) as f:
+        print(f.read())
+except FileNotFoundError:
+    print(filename, "not found, creating it")
+    open(filename, "w").close()'><p>filename = "marks.txt"<br/>try:<br/>    with open(filename) as f:<br/>        print(f.read())<br/>except FileNotFoundError:<br/>    print(filename, "not found, creating it")<br/>    open(filename, "w").close()</p></div>
+<div class="fragment"><p class="lbl">Output on the first run</p><div class="out"><p>marks.txt not found, creating it</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="25" hidden><section class="alt" id="l4-lab">
+<p class="pill">Labs 45 and 49 · Pairs · 15 min</p>
+<h2>A calculator that cannot crash</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Keep asking for two numbers and an operator (+ − * /) until the user types q. Handle ValueError, ZeroDivisionError and unknown operators with clear messages.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> "Break my program": swap laptops with another pair and try to crash theirs.</p>
+<p style="margin-top:20px"><b>Exit check:</b> how is a SyntaxError different from an exception?</p>
+</div>
+<div>
+<div class="code" data-code='while True:
+    op = input("Operator (q to quit): ")
+    if op == "q":
+        break
+    try:
+        a = float(input("a: "))
+        b = float(input("b: "))
+        # your code: compute and print
+    except ValueError:
+        print("Numbers only, please")'><p>while True:<br/>    op = input("Operator (q to quit): ")<br/>    if op == "q":<br/>        break<br/>    try:<br/>        a = float(input("a: "))<br/>        b = float(input("b: "))<br/>        <span class="c"># your code: compute and print</span><br/>    except ValueError:<br/>        print("Numbers only, please")</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="26" hidden><section class="dark lec" id="l5">
+<p class="num">5.5</p>
+<h2>else, finally, raise and error logs</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Use else and finally with try-except</li>
+<li>Raise your own exception for invalid data</li>
+<li>Log exceptions to a file with a timestamp</li>
+<li>Save and load data safely in a project</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="27" hidden><section id="l5-else">
+<p class="eyebrow">Lecture 5.5 · else and finally</p>
+<h2>Four blocks, each with its own moment</h2>
+<div class="cols">
+<div class="txt">
+<table>
+<tr><th style="width:34%">Block</th><th>Runs when</th></tr>
+<tr><td>try</td><td>always, first</td></tr>
+<tr><td>except</td><td>only if an error happened</td></tr>
+<tr><td>else</td><td>only if no error happened</td></tr>
+<tr><td>finally</td><td>always, last, even after an error</td></tr>
+</table>
+<div class="fragment"><p class="lbl">Output when students.txt exists</p><div class="out"><p>Read 34 characters<br/>Done checking file</p></div></div>
+</div>
+<div class="code" data-code='try:
+    f = open("students.txt")
+except FileNotFoundError:
+    print("File missing")
+else:
+    data = f.read()
+    f.close()
+    print("Read", len(data), "characters")
+finally:
+    print("Done checking file")'><p>try:<br/>    f = open("students.txt")<br/>except FileNotFoundError:<br/>    print("File missing")<br/>else:<br/>    data = f.read()<br/>    f.close()<br/>    print("Read", len(data), "characters")<br/>finally:<br/>    print("Done checking file")</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="28" hidden><section id="l5-raise">
+<p class="eyebrow">Lecture 5.5 · Lab 48: raise</p>
+<h2>Raise your own exception for invalid data</h2>
+<div class="cols">
+<div class="txt">
+<p><b>raise ValueError("message")</b> stops the function and reports the problem to the caller, which handles it with try-except.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Eligible<br/>Error: Age below 18</p></div></div>
+</div>
+<div class="code" data-code='def check_age(age):
+    if age &lt; 18:
+        raise ValueError("Age below 18")
+    return "Eligible"
+
+try:
+    print(check_age(21))
+    print(check_age(16))
+except ValueError as e:
+    print("Error:", e)'><p>def check_age(age):<br/>    if age &lt; 18:<br/>        raise ValueError("Age below 18")<br/>    return "Eligible"<br/><br/>try:<br/>    print(check_age(21))<br/>    print(check_age(16))<br/>except ValueError as e:<br/>    print("Error:", e)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="29" hidden><section id="l5-log">
+<p class="eyebrow">Lecture 5.5 · Lab 50: an error log</p>
+<h2>Log every exception with a timestamp</h2>
+<div class="code" data-code='from datetime import datetime
+def log_error(err):
+    with open("errors.log", "a") as log:
+        log.write(f"{datetime.now():%d-%m %H:%M} {type(err).__name__}: {err}\n")
+for value in ["42", "abc", "0"]:
+    try:
+        print(100 / int(value))
+    except (ValueError, ZeroDivisionError) as e:
+        log_error(e)'><p>from datetime import datetime<br/>def log_error(err):<br/>    with open("errors.log", "a") as log:<br/>        log.write(f"{datetime.now():%d-%m %H:%M} {type(err).__name__}: {err}\n")<br/>for value in ["42", "abc", "0"]:<br/>    try:<br/>        print(100 / int(value))<br/>    except (ValueError, ZeroDivisionError) as e:<br/>        log_error(e)</p></div>
+<div class="fragment"><p class="lbl">errors.log after one run (screen shows 2.380952380952381)</p><div class="out"><p>01-12 10:15 ValueError: invalid literal for int() with base 10: 'abc'<br/>01-12 10:15 ZeroDivisionError: division by zero</p></div></div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="30" hidden><section id="l5-save">
+<p class="eyebrow">Lecture 5.5 · Case study: writing student marks to a file</p>
+<h2>Mini project step 3: save and load safely</h2>
+<div class="cols even">
+<div>
+<p class="lbl" style="margin-top:0">In labdata.py</p>
+<div class="code" data-code='import csv
+
+def save(fn, marks):
+    with open(fn, "w", newline="") as f:
+        w = csv.writer(f)
+        for name, m in marks.items():
+            w.writerow([name, m])'><p>import csv<br/><br/>def save(fn, marks):<br/>    with open(fn, "w", newline="") as f:<br/>        w = csv.writer(f)<br/>        for name, m in marks.items():<br/>            w.writerow([name, m])</p></div>
+</div>
+<div>
+<p class="lbl" style="margin-top:0">Also in labdata.py</p>
+<div class="code" data-code='def load(fn):
+    marks = {}
+    try:
+        with open(fn) as f:
+            for n, m in csv.reader(f):
+                marks[n] = int(m)
+    except FileNotFoundError:
+        print("No saved data yet")
+    return marks'><p>def load(fn):<br/>    marks = {}<br/>    try:<br/>        with open(fn) as f:<br/>            for n, m in csv.reader(f):<br/>                marks[n] = int(m)<br/>    except FileNotFoundError:<br/>        print("No saved data yet")<br/>    return marks</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="31" hidden><section class="alt" id="l5-lab">
+<p class="pill">Labs 48 and 50 · Pairs · 15 min</p>
+<h2>A robust inventory report</h2>
+<div class="row">
+<div class="card"><h3>1. Read</h3><p>Read inventory.csv with DictReader. If the file is missing, print a clear message instead of crashing.</p></div>
+<div class="card"><h3>2. Validate</h3><p>Raise ValueError when qty or price is negative. Skip bad rows and log each one to errors.log.</p></div>
+<div class="card"><h3>3. Report</h3><p>Print total stock value and items to reorder. In finally, print "Report finished".</p></div>
+</div>
+<div class="tip"><p><b>Test file:</b> add a row with qty -5 and one with price "abc" to prove your program survives both. <b>Exit check:</b> when does an else block run?</p></div>
+<div class="foot"><p>CSE1037 · Module 5 · Lecture 5.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="32" hidden><section class="dark" id="wrap">
+<p class="eyebrow">Module 5 wrap-up</p>
+<h2>The robust file pattern</h2>
+<div class="cols" style="grid-template-columns:7fr 5fr">
+<div class="code" data-code='try:
+    with open("data.csv") as f:
+        rows = list(csv.reader(f))
+except FileNotFoundError:
+    rows = []
+    print("Starting fresh")
+else:
+    print(len(rows), "rows loaded")
+finally:
+    print("Load step finished")'><p>try:<br/>    with open("data.csv") as f:<br/>        rows = list(csv.reader(f))<br/>except FileNotFoundError:<br/>    rows = []<br/>    print("Starting fresh")<br/>else:<br/>    print(len(rows), "rows loaded")<br/>finally:<br/>    print("Load step finished")</p></div>
+<ul>
+<li>with closes files for you</li>
+<li>"w" wipes, "a" adds</li>
+<li>Everything read is a string</li>
+<li>Catch named exceptions only</li>
+<li>raise for your own rules</li>
+</ul>
+</div>
+<p class="sub" style="margin-top:40px">Next: Module 6, NumPy and Matplotlib</p>
+<div class="foot"><p>CSE1037 · Module 5 · Wrap-up</p><p class="pg"></p></div>
+
+</section></div>
+</div></div>
+<div class="ctrl wrap-wide">
+<button class="btn" id="prev">← Back</button>
+<span id="count" aria-live="polite"></span>
+<button class="btn primary" id="next">Next →</button>
+<span class="spacer"></span>
+<button class="btn ghost" id="notesBtn" aria-pressed="false">Teacher notes</button>
+<button class="btn ghost" id="fsBtn">Full screen</button>
+</div>
+<div class="progress wrap-wide"><div id="bar"></div></div>
+<aside class="notes wrap-wide" id="notes" hidden><h2>Teacher notes</h2><p id="notesText"></p></aside>
+</main>
+<script id="deck-data" type="application/json">[{"id": "cover", "notes": "Two big ideas this module: programs should remember data after they close (files), and programs should not crash on bad input (exceptions). Open with a demo: run a Module 4 program, type \"abc\" where a number is expected, and let it crash. Ask: would you ship this to a client? Lab programs for this module are syllabus programs 41 to 50. Outcome mapping: CO2 (robust programs with file handling and exception management)."}, {"id": "roadmap", "notes": "Before Lecture 5.1, make sure students know where their program runs from: in Jupyter it is the notebook's folder; in VS Code it is the opened folder. Most \"file not found\" problems in this module are really \"wrong folder\" problems. Also check NumPy and Matplotlib are installed this week (pip install numpy matplotlib, or use Anaconda) so Module 6 starts smoothly."}, {"id": "l1", "notes": "Warm-up (5 min): run a program that stores marks in a dictionary, close it, run it again: the data is gone. Ask why. Variables live in RAM, which is cleared when the program ends; files live on disk. Timing: why files (5 min), open and modes (10 min), with and write (10 min), read (10 min), labs 41 and 42 in pairs (15 min), exit check (5 min)."}, {"id": "l1-why", "notes": "Keep this short. The three steps (open, read or write, close) are the whole pattern for this lecture. Ask students for examples of files programs create: a data logger saving temperature every second, a CNC machine's program file, an exam result sheet, a game's save file. A text file is just characters; we start with text files and move to CSV (still text, with commas) in Lecture 5.3."}, {"id": "l1-open", "notes": "open(filename, mode) returns a file object. Stress \"w\": it empties an existing file the moment it opens, even before writing. Demonstrate with a copy of a file so nobody loses work. \\n is the newline character; write does not add one automatically, unlike print. Show the notes.txt file appearing in the file browser. Forgetting close() can leave data unwritten (it sits in a buffer), which motivates the with statement on the next slide. Add \"b\" for binary files such as images (\"rb\", \"wb\"), not needed this course."}, {"id": "l1-with", "notes": "This is the start of lab 41 (write student details). Each record is name, age and marks separated by commas, one per line: a tiny database that any program, even Excel, can read. f.closed is True after the block, proving with closed it for us. Ask: what if we run this twice? (Still two lines, because \"w\" wipes first.) What would \"a\" do? (Four lines.) f.write needs a string: f.write(88) is a TypeError, so convert numbers with str() or use an f-string."}, {"id": "l1-read", "notes": "This is lab 42 (read and display a file). Count the 22 characters with the class: each line has 10 visible characters plus one newline, 11 x 2 = 22. print adds its own newline after the data's last \\n, giving the blank line. read() is fine for small files; for big log files reading line by line is better (next lecture). Ask: what error do we get if the file name is misspelt? (FileNotFoundError, handled in Lecture 5.4.)"}, {"id": "l1-lab", "notes": "Students should open students.txt in a text editor after running, to see the file is real. Common bugs: forgetting \\n so all records join on one line; writing an int without converting. For the twist: from datetime import date, then f.write(f\"Records saved on {date.today()}\\n\") before the loop. Exit check answer: \"w\"."}, {"id": "l2", "notes": "Warm-up (5 min): exit-check recap (\"w\" wipes). Then: \"A data logger file has a million lines. Do we read it all into memory at once?\" That motivates reading line by line. Timing: pointer methods (10 min), looping over lines (8 min), append (7 min), counting (10 min), copy-file lab (15 min), exit check (5 min). Keep students.txt from last lecture; all examples use it."}, {"id": "l2-pointer", "notes": "Think of a cursor like the blinking text cursor in an editor. read(4) reads \"Asha\" and leaves the cursor after the a. readline() then reads only the REST of that line, \",19,88\" plus the newline; repr shows the hidden \\n. readlines() returns everything left as a list of lines. tell() reports position 22, the end of the file. Ask: what would one more f.read() return? (An empty string, because the cursor is at the end.) f.seek(0) moves the cursor back to the start. Draw the file as a row of characters with an arrow moving along."}, {"id": "l2-loop", "notes": "This pattern (strip, split, unpack, convert) is the most reused piece of code in the module; it combines Module 3 strings and lists. Ask: why is int(marks) needed? (Everything read from a text file is a string.) What if a line is blank? (Unpacking fails with ValueError; we will handle that with try-except in Lecture 5.4.) The same loop reads real lab data: replace name, age, marks with time, voltage, current."}, {"id": "l2-append", "notes": "Run it twice and ask why the count becomes 4: append adds every time it runs. Then change \"a\" to \"w\" and run: 1 record, and Asha and Ravi are gone. This contrast is worth 2 minutes of class time because students make this mistake in projects. Real example: a temperature logger opens its file in \"a\" mode once a minute and writes one new line with a timestamp."}, {"id": "l2-count", "notes": "This is the Linux wc command written in Python. 57 characters includes the three newline characters (18 + 20 + 19). Ask: how would you count characters without newlines or spaces? (len(line.strip()) or len(line.replace(\" \", \"\").strip())). How would you find the longest line? Students can test with any .txt file, such as their lab report. Line breaks inside the print call are allowed because the bracket is still open."}, {"id": "l2-lab", "notes": "Two files open at once: one to read, one to write. Students can also write both on one line: with open(\"report.txt\") as src, open(\"backup.txt\", \"w\") as dst:. Line-number twist: use enumerate(src, 1) or a counter, then dst.write(f\"{n}: {line}\"). Fast pairs: do lab 43's counts on backup.txt to prove the copy is identical. Exit check answer: \",19,88\" followed by a newline."}, {"id": "l3", "notes": "Warm-up (5 min): open a small spreadsheet in Excel or Google Sheets, then \"Save as CSV\" and open the result in Notepad. Students see that a spreadsheet is just text with commas. Timing: CSV format (5 min), writing (10 min), reading (10 min), DictReader inventory case study (10 min), lab 47 in pairs (15 min), exit check (5 min)."}, {"id": "l3-what", "notes": "This file is the syllabus case study \"reading product inventory from a CSV file\"; it uses the same products as the Module 3 dictionary. Why use the csv module instead of split(\",\")? Because real CSV fields can contain commas inside quotes, like \"Resistor, 220 ohm\", which a plain split breaks. The csv module handles that correctly. Oscilloscopes and data loggers in your labs export CSV, so this skill carries straight into lab work and Module 6."}, {"id": "l3-write", "notes": "The data is a nested list, exactly like the marks table in Lecture 3.3: the first inner list is the header. Numbers are converted to text automatically when written. After running, open inventory.csv in Excel to show it opens as a table: students find this very satisfying. Without newline=\"\" on Windows, every row is followed by a blank line; it is harmless on Linux and Mac but always include it. To add rows later, open in \"a\" mode and call writerow."}, {"id": "l3-read", "notes": "Point out the quotes around '1450' in the output: numbers come back as text. Ask: what would row[1] * row[2] do? (TypeError: can't multiply sequence by non-int of type 'str'.) next(reader) reads one row and moves on, so the loop starts from the first data row; print(header) shows ['item', 'price', 'qty']. Using row[1] by position works, but if someone adds a column the positions change, which is why DictReader (next slide) is safer."}, {"id": "l3-dict", "notes": "This joins Module 3 dictionaries with files. Stock value: 1450 x 12 + 650 x 30 + 120 x 4 = 17400 + 19500 + 480 = 37380. The reorder rule (qty under 10) is a real inventory idea; ask students to change the threshold or print the reorder list sorted by quantity. DictReader is also more readable for anyone checking your code: row[\"price\"] says what it is, row[1] does not. Writing with names uses csv.DictWriter with fieldnames=[...] and writeheader()."}, {"id": "l3-lab", "notes": "Making the CSV in Excel and reading it in Python is the point: students see two programs sharing data. Inside the f-string, use single quotes for the keys because the f-string itself uses double quotes. Three f-strings next to each other inside print join into one string. Twist: collect marks in a list as you loop, then sum(marks) / len(marks), and track the best row. Exit check answer: to stop blank lines between rows on Windows."}, {"id": "l4", "notes": "Warm-up (5 min): run a calculator program and ask students to break it. They will type letters, zero, and empty input. List every crash message on the board; that list becomes today's syllabus. Timing: errors vs exceptions (8 min), try-except (10 min), multiple except (10 min), FileNotFoundError (7 min), safe calculator lab (15 min), exit check (5 min)."}, {"id": "l4-errors", "notes": "A syntax error is found before the program starts, like a spelling mistake in a sentence; it must be fixed in the code. An exception happens while the program runs, often because of data or the outside world (user input, missing files, a zero in a measurement). Exceptions can be caught and handled; syntax errors cannot. Students have already met every one of these in Modules 3 and 4: ask them to recall where. Read a full traceback together: the last line names the exception, and the line above shows where it happened."}, {"id": "l4-try", "notes": "This is the syllabus case study \"handling division by zero gracefully\" and lab 45. Run it first without try-except to show the crash, then with it. Ask: why is the second print inside try skipped? (Once an exception happens, the rest of the try block is abandoned.) Change b to 2 and run: the except block is skipped entirely. Engineering example: computing efficiency = output / input when an instrument reads 0 input power. Always name the exception: a bare except: also hides typos and real bugs."}, {"id": "l4-multi", "notes": "Run three times with the inputs in the table and let students predict each output. Different problems get different, helpful messages. Two exceptions can share one handler: except (ValueError, ZeroDivisionError) as e: print(\"Error:\", e). The as e part gives the exception object, whose text is Python's own message. Order matters when exceptions are related: put specific ones first and the general Exception last, if you use it at all."}, {"id": "l4-file", "notes": "Lab 49 asks for handling ValueError and FileNotFoundError together. Run twice: the first run creates the file, the second prints its (empty) contents. Ask students to combine this with the previous slide: read marks from the file and convert with int(), catching ValueError for bad lines. A common pattern in real programs: try to load saved settings; if the file is missing, start with defaults. The mini project uses exactly this in Lecture 5.5."}, {"id": "l4-lab", "notes": "The starter code is deliberately incomplete: pairs add the if-elif chain for the four operators, a ZeroDivisionError handler, and an else branch that prints \"Unknown operator\". The swap-and-break twist is fun and makes the 20% originality mark easy to judge: count how many inputs each program survives. Exit check answer: a syntax error stops the program before it runs and must be fixed in the code; an exception happens while running and can be caught."}, {"id": "l5", "notes": "Warm-up (5 min): \"Python raised ZeroDivisionError for us. Can WE raise an error when an age is negative or a voltage is above the rated value?\" Yes, with raise. Timing: else and finally (10 min), raise (8 min), error log (8 min), safe save and load (9 min), lab in pairs (15 min), module wrap-up and exit check (5 min)."}, {"id": "l5-else", "notes": "Keep only the risky line (open) inside try; the work that depends on its success goes in else. That keeps except from accidentally catching errors from other lines. finally is for clean-up that must happen whatever went wrong: closing files, turning off a motor, disconnecting from a device. Rename the file to something missing and run again: output becomes \"File missing\" then \"Done checking file\". 34 characters is the three records after the append in Lecture 5.2."}, {"id": "l5-raise", "notes": "This is lab 48 (raise an exception if age is under 18), the syllabus \"raising exceptions using raise\". Python itself cannot know an age of 16 is invalid for, say, a driving licence; our rule can. Separation of jobs: check_age only detects the problem, the main program decides what to show the user. Notice check_age(21) printed before the error: lines before the exception still ran. Engineering versions for practice: raise ValueError if a resistance is negative, or if a measured voltage exceeds the rated 230 V. e holds the message we wrote, so printing it gives a clear reason."}, {"id": "l5-log", "notes": "This brings the module together: append mode, an f-string with a date format, a function, and a tuple of exceptions in one except. type(err).__name__ gives the exception's class name. The program keeps running after each bad value, and the problems are recorded for an engineer to read later: this is how real machines and servers keep logs. The timestamp in the sample is from a run at 10:15 on 1 December; students will see their own time. Python also has a logging module that does this professionally; mention it for curious students."}, {"id": "l5-save", "notes": "This is the syllabus case study \"writing student marks to a file\", built into the PBL Lab Data Manager. The main program becomes: data = labdata.load(\"marks.csv\"); data[\"Asha\"] = 88; labdata.save(\"marks.csv\", data). The first run prints \"No saved data yet\" and starts empty; every later run continues where the last one stopped. That is persistence plus robustness, the two goals of this module. Extension: catch ValueError inside the loop to skip a corrupted line instead of losing the whole file."}, {"id": "l5-lab", "notes": "This lab combines the whole module: CSV reading (Lecture 5.3), FileNotFoundError and ValueError (5.4), raise, finally and logging (5.5). The bad test rows are important: \"abc\" makes int() raise ValueError on its own, and -5 is caught by the student's own raise. Good submissions show errors.log with two entries. Exit check answer: only when the try block finished without any exception."}, {"id": "wrap", "notes": "Recap with the pattern every later program in the course will use to load data. Ask students to explain each block in one sentence. Five rules on the right are the module in a nutshell; turn them into the module quiz (10% component): predict outputs for file modes, which except runs, and when else and finally run. Mini project check: labdata.py should now have save and load. Before Module 6, confirm NumPy and Matplotlib are installed on every lab machine."}]</script>
+<footer class="site-foot"><p>CSE1037 Programming in Python · Amity University · Modules 3 to 6</p></footer>
+<script src="assets/site.js"></script><script src="assets/present.js"></script>
+</body></html>

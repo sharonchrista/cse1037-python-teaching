@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Data Structures in Python · CSE1037</title>
+<meta name="description" content="Lecture slides, live code examples and lab programs for CSE1037 Programming in Python, Modules 3 to 6.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23F2B544'%3Epy%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/site.css">
+</head><body class="page-m3">
+<header class="top"><a class="brand" href="index.html"><span class="logo">py</span><span>CSE1037 <b>Python</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))">☰</button>
+<nav><a href="index.html">Home</a><a href="module-3.html" aria-current=page>Module 3</a><a href="module-4.html">Module 4</a><a href="module-5.html">Module 5</a><a href="module-6.html">Module 6</a><a href="labs.html">Labs</a><a href="index.html#downloads">Downloads</a></nav></header>
+<main class="present">
+<div class="bar wrap-wide">
+<div class="bar-title"><p class="kicker">Module 3</p><h1>Data Structures in Python</h1></div>
+<div class="bar-ctrl">
+<label class="sr" for="jump">Jump to lecture</label>
+<select id="jump"><option value="cover">Overview</option><option value="l1">3.1 Why data structures? Strings, indexing and slicing</option><option value="l2">3.2 String methods, formatting and text processing</option><option value="l3">3.3 Lists: the everyday container</option><option value="l4">3.4 Tuples for fixed data, sets for unique data</option><option value="l5">3.5 Dictionaries: data with labels</option></select>
+<a class="btn small" href="downloads/CSE1037_Module3_Data_Structures.pptx" download>PowerPoint</a>
+</div></div>
+<div class="stage-wrap wrap-wide"><div class="stage" id="stage" tabindex="0" aria-label="Slides" aria-roledescription="slide deck">
+<div class="slide deck" data-i="0" hidden><section class="dark" id="cover">
+<p class="eyebrow">CSE1037 · Programming in Python</p>
+<p class="num">Module 3</p>
+<h1>Data Structures in Python</h1>
+<p class="sub" style="margin-top:40px">Strings · Lists · Tuples · Sets · Dictionaries<br/>5 lectures · 5 contact hours</p>
+<div class="foot"><p>Amity University · Engineering</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="1" hidden><section id="roadmap">
+<p class="eyebrow">Module roadmap</p>
+<h2>Five lectures, one big idea: pick the right container</h2>
+<div class="row" style="gap:24px">
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 1</p><h3>Strings I</h3><p>Why data structures. Create, index, slice.</p><p style="margin-top:16px;font-size:24px">Lab 21</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 2</p><h3>Strings II</h3><p>Methods, split, join, f-strings.</p><p style="margin-top:16px;font-size:24px">Lab 22</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 3</p><h3>Lists</h3><p>Mutability, methods, nested lists.</p><p style="margin-top:16px;font-size:24px">Labs 23, 24, 27</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 4</p><h3>Tuples, sets</h3><p>Fixed data, unique data.</p><p style="margin-top:16px;font-size:24px">Lab 29</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 5</p><h3>Dictionaries</h3><p>Key-value records.</p><p style="margin-top:16px;font-size:24px">Labs 25, 26, 28, 30</p></div>
+</div>
+<div class="tip"><p><b>Every lecture:</b> warm-up (5 min) · concepts with live code (35 min) · lab program in pairs (15 min) · exit check (5 min)</p></div>
+<div class="foot"><p>CSE1037 · Module 3 · Overview</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="2" hidden><section class="dark lec" id="l1">
+<p class="num">3.1</p>
+<h2>Why data structures? Strings, indexing and slicing</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Explain why programs need data structures</li>
+<li>Create strings with single, double and triple quotes</li>
+<li>Read any character with positive and negative indexing</li>
+<li>Cut out part of a string with slicing</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="3" hidden><section id="l1-why">
+<p class="eyebrow">Lecture 3.1 · Why data structures</p>
+<h2>One name, many values</h2>
+<div class="cols">
+<div class="txt">
+<p>A <b>data structure</b> organises many values under one name, so we can store, search, sort and update them with a loop.</p>
+<p>Python has four built-in containers plus strings:</p>
+<p class="key">str · list · tuple · set · dict</p>
+</div>
+<div>
+<div class="code" data-code="# Without a data structure
+t1 = 31.2
+t2 = 30.8
+t3 = 32.5
+# ... t24 = ?
+
+# With a list
+temps = [31.2, 30.8, 32.5, 33.0]
+print(max(temps), len(temps))"><p><span class="c"># Without a data structure</span><br/>t1 = 31.2<br/>t2 = 30.8<br/>t3 = 32.5<br/><span class="c"># ... t24 = ?</span><br/><br/><span class="c"># With a list</span><br/>temps = [31.2, 30.8, 32.5, 33.0]<br/>print(max(temps), len(temps))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>33.0 4</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="4" hidden><section id="l1-create">
+<p class="eyebrow">Lecture 3.1 · Strings</p>
+<h2>A string is a sequence of characters</h2>
+<div class="cols">
+<div class="txt">
+<p>Create with <b>'single'</b>, <b>"double"</b> or <b>"""triple"""</b> quotes. Triple quotes span lines.</p>
+<p>Strings are <b>immutable</b>: once made, a character cannot be changed. You build a new string instead.</p>
+</div>
+<div>
+<div class="code" data-code="branch = 'ECE'
+college = &quot;Amity University&quot;
+address = &quot;&quot;&quot;Sector 125,
+Noida&quot;&quot;&quot;
+print(len(college))
+
+branch[0] = 'M'  # try it!"><p>branch = 'ECE'<br/>college = "Amity University"<br/>address = """Sector 125,<br/>Noida"""<br/>print(len(college))<br/><br/>branch[0] = 'M'  <span class="c"># try it!</span></p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>16<br/>TypeError: 'str' object does not<br/>support item assignment</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="5" hidden><section id="l1-index">
+<p class="eyebrow">Lecture 3.1 · Indexing</p>
+<h2>Every character has two addresses</h2>
+<div class="ruler">
+<div class="rc"><p class="ix">0</p><p class="ch">P</p><p class="nx">-6</p></div>
+<div class="rc"><p class="ix">1</p><p class="ch">Y</p><p class="nx">-5</p></div>
+<div class="rc"><p class="ix">2</p><p class="ch">T</p><p class="nx">-4</p></div>
+<div class="rc"><p class="ix">3</p><p class="ch">H</p><p class="nx">-3</p></div>
+<div class="rc"><p class="ix">4</p><p class="ch">O</p><p class="nx">-2</p></div>
+<div class="rc"><p class="ix">5</p><p class="ch">N</p><p class="nx">-1</p></div>
+</div>
+<div class="cols even" style="margin-top:48px">
+<div class="code" data-code='s = "PYTHON"
+print(s[0], s[3], s[-1])
+print(s[6])'><p>s = "PYTHON"<br/>print(s[0], s[3], s[-1])<br/>print(s[6])</p></div>
+<div class="fragment"><div class="out"><p>P H N<br/>IndexError: string index out of range</p></div></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="6" hidden><section id="l1-slice">
+<p class="eyebrow">Lecture 3.1 · Slicing</p>
+<h2>s[start : stop : step]</h2>
+<div class="cols">
+<div class="txt">
+<p><b>start</b> is included, <b>stop</b> is not. A step of <b>-1</b> walks backwards, so <b>s[::-1]</b> reverses.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>ENG<br/>2024<br/>R12<br/>EG22-1<br/>21R-4202-GNE</p></div></div>
+</div>
+<div class="code" data-code='code = "ENG-2024-R12"
+print(code[0:3])   # dept
+print(code[4:8])   # year
+print(code[-3:])   # roll
+print(code[::2])
+print(code[::-1])'><p>code = "ENG-2024-R12"<br/>print(code[0:3])   <span class="c"># dept</span><br/>print(code[4:8])   <span class="c"># year</span><br/>print(code[-3:])   <span class="c"># roll</span><br/>print(code[::2])<br/>print(code[::-1])</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="7" hidden><section class="alt" id="l1-lab">
+<p class="pill">Lab 21 · Pairs · 15 min</p>
+<h2>Check if a string is a palindrome</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Read a word from the user. Print whether it reads the same forwards and backwards.</p>
+<p style="margin-top:20px"><b>Test with:</b> madam, level, python, 12321</p>
+<p style="margin-top:20px"><b>Unique twist:</b> ignore case and spaces so "Nurses run" counts.</p>
+</div>
+<div>
+<div class="code" data-code='word = input("Enter a word: ")
+if word == word[::-1]:
+    print("Palindrome")
+else:
+    print("Not a palindrome")'><p>word = input("Enter a word: ")<br/>if word == word[::-1]:<br/>    print("Palindrome")<br/>else:<br/>    print("Not a palindrome")</p></div>
+<div class="tip"><p><b>Exit check:</b> what does "PYTHON"[1:4] print?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="8" hidden><section class="dark lec" id="l2">
+<p class="num">3.2</p>
+<h2>String methods, formatting and text processing</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Use len, find, replace, upper, lower and strip</li>
+<li>Break text apart with split and glue it with join</li>
+<li>Format numbers neatly with f-strings</li>
+<li>Clean and analyse real text input</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="9" hidden><section id="l2-methods">
+<p class="eyebrow">Lecture 3.2 · String functions</p>
+<h2>Methods return a new string; the original stays the same</h2>
+<table>
+<tr><th style="width:42%">Call (s = "Ohm's Law")</th><th style="width:30%">Result</th><th>What it does</th></tr>
+<tr><td>len(s)</td><td>9</td><td>number of characters</td></tr>
+<tr><td>s.upper() / s.lower()</td><td>OHM'S LAW / ohm's law</td><td>change case</td></tr>
+<tr><td>s.find("Law")</td><td>6</td><td>index of first match</td></tr>
+<tr><td>s.find("Volt")</td><td>-1</td><td>-1 means not found</td></tr>
+<tr><td>s.replace("Law", "Rule")</td><td>Ohm's Rule</td><td>swap text</td></tr>
+<tr><td>s.startswith("Ohm")</td><td>True</td><td>check the beginning</td></tr>
+<tr><td>"  220 V ".strip()</td><td>220 V</td><td>remove outer spaces</td></tr>
+<tr><td>s.count("a")</td><td>1</td><td>count matches</td></tr>
+</table>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="10" hidden><section id="l2-split">
+<p class="eyebrow">Lecture 3.2 · split and join</p>
+<h2>Turn a line of sensor data into numbers</h2>
+<div class="cols">
+<div class="txt">
+<p><b>split(sep)</b> breaks a string into a list; <b>sep.join(list)</b> glues it back. Pieces are text: use <b>float()</b> before maths.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>['23.5', '24.1',<br/> '22.8', '25.0']<br/>Average: 23.85<br/>23.5 | 24.1 | 22.8 | 25.0</p></div></div>
+</div>
+<div class="code" data-code='line = "23.5,24.1,22.8,25.0"
+parts = line.split(",")
+print(parts)
+total = 0
+for p in parts:
+    total = total + float(p)
+print("Average:", total / len(parts))
+print(" | ".join(parts))'><p>line = "23.5,24.1,22.8,25.0"<br/>parts = line.split(",")<br/>print(parts)<br/>total = 0<br/>for p in parts:<br/>    total = total + float(p)<br/>print("Average:", total / len(parts))<br/>print(" | ".join(parts))</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="11" hidden><section id="l2-format">
+<p class="eyebrow">Lecture 3.2 · String formatting</p>
+<h2>f-strings make readable reports</h2>
+<div class="cols">
+<div class="txt">
+<p>Put <b>f</b> before the quotes and any expression inside <b>{ }</b>.</p>
+<p><b>:.2f</b> two decimals<br/><b>:&gt;6</b> right-align in 6 spaces<br/><b>:&lt;6</b> left-align in 6 spaces</p>
+<p>Older style: <b>"{:.1f}".format(x)</b></p>
+</div>
+<div>
+<div class="code" data-code='name, r, i = "R1", 220, 0.0456
+v = r * i
+print(f"{name}: V = {v:.2f} volts")
+print(f"{name:&lt;6}|{r:&gt;6}|{i:&gt;8.3f}")
+print("I = {:.1f} mA".format(i * 1000))'><p>name, r, i = "R1", 220, 0.0456<br/>v = r * i<br/>print(f"{name}: V = {v:.2f} volts")<br/>print(f"{name:&lt;6}|{r:&gt;6}|{i:&gt;8.3f}")<br/>print("I = {:.1f} mA".format(i * 1000))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>R1: V = 10.03 volts<br/>R1    |   220|   0.046<br/>I = 45.6 mA</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="12" hidden><section id="l2-clean">
+<p class="eyebrow">Lecture 3.2 · Text processing</p>
+<h2>Clean messy input before you use it</h2>
+<div class="cols">
+<div class="txt">
+<p>Chain methods: <b>strip()</b> then <b>title()</b>. Count words with <b>len(text.split())</b>.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Resistor<br/>Capacitor<br/>Inductor<br/>7 words<br/>2 x Python</p></div></div>
+</div>
+<div class="code" data-code='raw = " resistor, CAPACITOR ,inductor "
+for item in raw.split(","):
+    print(item.strip().title())
+
+text = "Python is easy and Python is fun"
+print(len(text.split()), "words")
+print(text.count("Python"), "x Python")'><p>raw = " resistor, CAPACITOR ,inductor "<br/>for item in raw.split(","):<br/>    print(item.strip().title())<br/><br/>text = "Python is easy and Python is fun"<br/>print(len(text.split()), "words")<br/>print(text.count("Python"), "x Python")</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="13" hidden><section class="alt" id="l2-lab">
+<p class="pill">Lab 22 · Pairs · 15 min</p>
+<h2>Count vowels, consonants, digits, spaces</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Read a line of text. Print how many vowels, consonants, digits and spaces it has.</p>
+<p style="margin-top:20px"><b>Test with:</b> "Room 204 has 3 PCs"<br/>Expected: 3 vowels, 7 consonants, 4 digits, 4 spaces</p>
+<p style="margin-top:20px"><b>Unique twist:</b> also count special characters.</p>
+</div>
+<div class="code" data-code='s = input("Enter text: ")
+v = c = d = sp = 0
+for ch in s:
+    if ch.lower() in "aeiou":
+        v += 1
+    elif ch.isalpha():
+        c += 1
+    elif ch.isdigit():
+        d += 1
+    elif ch == " ":
+        sp += 1
+print(v, c, d, sp)'><p>s = input("Enter text: ")<br/>v = c = d = sp = 0<br/>for ch in s:<br/>    if ch.lower() in "aeiou":<br/>        v += 1<br/>    elif ch.isalpha():<br/>        c += 1<br/>    elif ch.isdigit():<br/>        d += 1<br/>    elif ch == " ":<br/>        sp += 1<br/>print(v, c, d, sp)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="14" hidden><section class="dark lec" id="l3">
+<p class="num">3.3</p>
+<h2>Lists: the everyday container</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Create, index and slice a list, and change items in place</li>
+<li>Use append, insert, remove, sort and reverse</li>
+<li>Loop over a list to find max, min and a reversed copy</li>
+<li>Store a table of marks as a nested list</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="15" hidden><section id="l3-basics">
+<p class="eyebrow">Lecture 3.3 · Lists</p>
+<h2>Lists are ordered and mutable</h2>
+<div class="cols">
+<div class="txt">
+<p>Square brackets, items separated by commas. Items can be any type.</p>
+<p>Indexing and slicing work exactly as for strings.</p>
+<p class="key">Unlike a string, you can change an item in place.</p>
+</div>
+<div>
+<div class="code" data-code="readings = [12.5, 13.1, 12.9, 14.2]
+print(readings[0], readings[-1])
+print(readings[1:3])
+readings[2] = 13.0  # allowed!
+print(readings)
+print(len(readings), sum(readings))"><p>readings = [12.5, 13.1, 12.9, 14.2]<br/>print(readings[0], readings[-1])<br/>print(readings[1:3])<br/>readings[2] = 13.0  <span class="c"># allowed!</span><br/>print(readings)<br/>print(len(readings), sum(readings))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>12.5 14.2<br/>[13.1, 12.9]<br/>[12.5, 13.1, 13.0, 14.2]<br/>4 52.8</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="16" hidden><section id="l3-methods">
+<p class="eyebrow">Lecture 3.3 · List methods</p>
+<h2>Add, remove and reorder items</h2>
+<div class="cols">
+<div class="txt">
+<p><b>append(x)</b> add to the end · <b>insert(i, x)</b> add at index i · <b>remove(x)</b> delete first x · <b>pop()</b> remove and return the last · <b>sort(), reverse()</b> reorder in place</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>['screw', 'bolt', 'washer']<br/>['bolt', 'screw', 'washer']<br/>['washer', 'screw', 'bolt']</p></div></div>
+</div>
+<div class="code" data-code='parts = ["bolt", "nut"]
+parts.append("washer")
+parts.insert(0, "screw")
+parts.remove("nut")
+print(parts)
+parts.sort()
+print(parts)
+parts.reverse()
+print(parts)'><p>parts = ["bolt", "nut"]<br/>parts.append("washer")<br/>parts.insert(0, "screw")<br/>parts.remove("nut")<br/>print(parts)<br/>parts.sort()<br/>print(parts)<br/>parts.reverse()<br/>print(parts)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="17" hidden><section id="l3-loops">
+<p class="eyebrow">Lecture 3.3 · Labs 23 and 24</p>
+<h2>Reverse a list, find max and min, by hand</h2>
+<div class="cols">
+<div class="txt">
+<p>Build the logic with a loop first, then compare with the built-ins <b>max()</b>, <b>min()</b> and <b>[::-1]</b>.</p>
+<p>Interviews and exams often say "without using built-in functions".</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>[7, 1, 9, 4]<br/>9 1 9 1</p></div></div>
+</div>
+<div class="code" data-code="nums = [4, 9, 1, 7]
+rev = []
+for n in nums:
+    rev.insert(0, n)
+print(rev)
+
+big = small = nums[0]
+for n in nums:
+    if n &gt; big: big = n
+    if n &lt; small: small = n
+print(big, small, max(nums), min(nums))"><p>nums = [4, 9, 1, 7]<br/>rev = []<br/>for n in nums:<br/>    rev.insert(0, n)<br/>print(rev)<br/><br/>big = small = nums[0]<br/>for n in nums:<br/>    if n &gt; big: big = n<br/>    if n &lt; small: small = n<br/>print(big, small, max(nums), min(nums))</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="18" hidden><section id="l3-nested">
+<p class="eyebrow">Lecture 3.3 · Case study: student marks list</p>
+<h2>A nested list is a table: rows of lists</h2>
+<div class="cols">
+<div class="txt">
+<p>Each row is one student; each column is one subject.</p>
+<p><b>marks[row][col]</b> picks one cell.</p>
+<p>Loop over rows to get each student’s total and average.</p>
+</div>
+<div>
+<div class="code" data-code="marks = [[78, 85, 90],
+         [65, 70, 72],
+         [88, 92, 95]]
+print(marks[1][2])
+for row in marks:
+    print(sum(row), round(sum(row) / 3, 1))"><p>marks = [[78, 85, 90],<br/>         [65, 70, 72],<br/>         [88, 92, 95]]<br/>print(marks[1][2])<br/>for row in marks:<br/>    print(sum(row), round(sum(row) / 3, 1))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>72<br/>253 84.3<br/>207 69.0<br/>275 91.7</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="19" hidden><section class="alt" id="l3-lab">
+<p class="pill">Lab 27 · Pairs · 15 min</p>
+<h2>Remove duplicate elements from a list</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Given marks = [72, 85, 72, 90, 85, 60], build a new list with each value once, keeping the original order.</p>
+<p style="margin-top:20px"><b>Expected:</b> [72, 85, 90, 60]</p>
+<p style="margin-top:20px"><b>Unique twist:</b> read the marks from input().split() and also print how many duplicates were removed.</p>
+</div>
+<div>
+<div class="code" data-code="marks = [72, 85, 72, 90, 85, 60]
+unique = []
+for m in marks:
+    if m not in unique:
+        unique.append(m)
+print(unique)"><p>marks = [72, 85, 72, 90, 85, 60]<br/>unique = []<br/>for m in marks:<br/>    if m not in unique:<br/>        unique.append(m)<br/>print(unique)</p></div>
+<div class="tip"><p><b>Exit check:</b> after a = [3, 1, 2] and a.sort(), what is a? And what is a.sort()?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="20" hidden><section class="dark lec" id="l4">
+<p class="num">3.4</p>
+<h2>Tuples for fixed data, sets for unique data</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Create tuples, unpack them and explain immutability</li>
+<li>Use tuples for fixed records such as coordinates</li>
+<li>Remove duplicates and test membership with sets</li>
+<li>Apply union, intersection and difference</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="21" hidden><section id="l4-tuple">
+<p class="eyebrow">Lecture 3.4 · Case study: coordinates</p>
+<h2>A tuple is a list that cannot change</h2>
+<div class="cols">
+<div class="txt">
+<p>Round brackets: <b>(3, 4)</b>. Ordered and indexed like a list, but <b>immutable</b>.</p>
+<p>Use it for data that must stay fixed: a point, an RGB colour, a date.</p>
+<p><b>Unpacking</b> gives each item a name in one line.</p>
+</div>
+<div>
+<div class="code" data-code='A = (3, 4)
+B = (6, 8)
+x1, y1 = A    # unpacking
+x2, y2 = B
+d = ((x2 - x1)**2 + (y2 - y1)**2) ** 0.5
+print("Distance:", d)
+A[0] = 5'><p>A = (3, 4)<br/>B = (6, 8)<br/>x1, y1 = A    <span class="c"># unpacking</span><br/>x2, y2 = B<br/>d = ((x2 - x1)**2 + (y2 - y1)**2) ** 0.5<br/>print("Distance:", d)<br/>A[0] = 5</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Distance: 5.0<br/>TypeError: 'tuple' object does<br/>not support item assignment</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="22" hidden><section id="l4-tupleops">
+<p class="eyebrow">Lecture 3.4 · Tuple operations</p>
+<h2>Read-only operations all work</h2>
+<div class="cols">
+<div class="txt">
+<p><b>len, max, min, in</b>, indexing and slicing work as for lists.</p>
+<p>Only two methods: <b>count()</b> and <b>index()</b>.</p>
+<p>A one-item tuple needs a comma: <b>(5,)</b></p>
+</div>
+<div>
+<div class="code" data-code="rgb = (255, 128, 0)
+print(len(rgb), rgb[1], rgb[-1])
+print(rgb + (1,))
+print(rgb.count(0), rgb.index(128))
+print(type((5)), type((5,)))"><p>rgb = (255, 128, 0)<br/>print(len(rgb), rgb[1], rgb[-1])<br/>print(rgb + (1,))<br/>print(rgb.count(0), rgb.index(128))<br/>print(type((5)), type((5,)))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>3 128 0<br/>(255, 128, 0, 1)<br/>1 1<br/>&lt;class 'int'&gt; &lt;class 'tuple'&gt;</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="23" hidden><section id="l4-set">
+<p class="eyebrow">Lecture 3.4 · Case study: unique roll numbers</p>
+<h2>A set keeps each value once, in no fixed order</h2>
+<div class="cols">
+<div class="txt">
+<p>Curly brackets: <b>{101, 102}</b>, or <b>set(list)</b>.</p>
+<p>Duplicates vanish. There is no index, so <b>s[0]</b> is an error.</p>
+<p>Empty set: <b>set()</b>, because <b>{}</b> is an empty dictionary.</p>
+</div>
+<div>
+<div class="code" data-code="rolls = [101, 102, 101, 103, 102, 104]
+unique = set(rolls)
+print(unique, len(unique))
+unique.add(105)
+unique.add(101)   # already there
+print(sorted(unique))
+print(103 in unique)"><p>rolls = [101, 102, 101, 103, 102, 104]<br/>unique = set(rolls)<br/>print(unique, len(unique))<br/>unique.add(105)<br/>unique.add(101)   <span class="c"># already there</span><br/>print(sorted(unique))<br/>print(103 in unique)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>{104, 101, 102, 103} 4<br/>[101, 102, 103, 104, 105]<br/>True</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="24" hidden><section id="l4-setops">
+<p class="eyebrow">Lecture 3.4 · Set operations</p>
+<h2>Union, intersection and difference</h2>
+<div class="cols">
+<div style="position:relative; width:640px; height:440px">
+<x-shape kind="ellipse" style="position:absolute; left:0px; top:56px; width:384px; height:384px; background:#BFD3EA"></x-shape>
+<x-shape kind="ellipse" style="position:absolute; left:256px; top:56px; width:384px; height:384px; background:#F2B544; opacity:0.6"></x-shape>
+<p style="position:absolute; left:0px; top:0px; width:300px; font-weight:600">Python club</p>
+<p style="position:absolute; left:360px; top:0px; width:280px; text-align:right; font-weight:600">Robotics club</p>
+<p style="position:absolute; left:48px; top:200px; width:180px; font-size:28px">Asha<br/>Meena</p>
+<p style="position:absolute; left:270px; top:200px; width:100px; text-align:center; font-size:28px; font-weight:600">Ravi<br/>Kiran</p>
+<p style="position:absolute; left:470px; top:220px; width:120px; font-size:28px">Dev</p>
+</div>
+<div>
+<div class="code" data-code='py = {"Asha", "Ravi", "Meena", "Kiran"}
+robo = {"Ravi", "Kiran", "Dev"}
+print(sorted(py | robo))  # union
+print(sorted(py &amp; robo))  # both
+print(sorted(py - robo))  # only py
+print(sorted(py ^ robo))  # not both'><p>py = {"Asha", "Ravi", "Meena", "Kiran"}<br/>robo = {"Ravi", "Kiran", "Dev"}<br/>print(sorted(py | robo))  <span class="c"># union</span><br/>print(sorted(py &amp; robo))  <span class="c"># both</span><br/>print(sorted(py - robo))  <span class="c"># only py</span><br/>print(sorted(py ^ robo))  <span class="c"># not both</span></p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>['Asha', 'Dev', 'Kiran', 'Meena', 'Ravi']<br/>['Kiran', 'Ravi']<br/>['Asha', 'Meena']<br/>['Asha', 'Dev', 'Meena']</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="25" hidden><section class="alt" id="l4-lab">
+<p class="pill">Lab 29 · Pairs · 15 min</p>
+<h2>Attendance check with set operations</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Two attendance lists of roll numbers, Monday and Tuesday. Print who came on both days, on any day, and only on Monday.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> add a full class set and print who was absent on both days.</p>
+</div>
+<div>
+<div class="code" data-code='mon = {101, 102, 104, 107}
+tue = {102, 103, 104, 108}
+print("Both days:", mon &amp; tue)
+print("Any day:", mon | tue)
+print("Only Monday:", mon - tue)'><p>mon = {101, 102, 104, 107}<br/>tue = {102, 103, 104, 108}<br/>print("Both days:", mon &amp; tue)<br/>print("Any day:", mon | tue)<br/>print("Only Monday:", mon - tue)</p></div>
+<div class="tip"><p><b>Exit check:</b> what is the type of x after x = {}? And after x = (7)?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="26" hidden><section class="dark lec" id="l5">
+<p class="num">3.5</p>
+<h2>Dictionaries: data with labels</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Store key-value pairs and read them safely with get()</li>
+<li>Add, update and delete entries</li>
+<li>Loop with keys(), values() and items()</li>
+<li>Choose the right structure for a problem</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="27" hidden><section id="l5-dict">
+<p class="eyebrow">Lecture 3.5 · Case study: product details</p>
+<h2>Look values up by key, not by position</h2>
+<div class="cols">
+<div class="txt">
+<p><b>{key: value}</b> pairs. Keys are unique and must be unchangeable (str, int, tuple).</p>
+<p><b>d[key]</b> fails if the key is missing; <b>d.get(key, default)</b> never fails.</p>
+</div>
+<div>
+<div class="code" data-code='product = {"name": "Multimeter",
+           "price": 1450,
+           "stock": 12}
+print(product["price"])
+print(product.get("brand", "unknown"))
+print(product["brand"])'><p>product = {"name": "Multimeter",<br/>           "price": 1450,<br/>           "stock": 12}<br/>print(product["price"])<br/>print(product.get("brand", "unknown"))<br/>print(product["brand"])</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>1450<br/>unknown<br/>KeyError: 'brand'</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="28" hidden><section id="l5-update">
+<p class="eyebrow">Lecture 3.5 · Add, update, delete</p>
+<h2>Assigning to a key adds it or updates it</h2>
+<div class="code" data-code='product = {"name": "Multimeter", "price": 1450, "stock": 12}
+product["price"] = 1399     # key exists: update
+product["warranty"] = 2     # new key: add
+del product["stock"]        # remove a key
+print(product)
+print("price" in product, len(product))'><p>product = {"name": "Multimeter", "price": 1450, "stock": 12}<br/>product["price"] = 1399     <span class="c"># key exists: update</span><br/>product["warranty"] = 2     <span class="c"># new key: add</span><br/>del product["stock"]        <span class="c"># remove a key</span><br/>print(product)<br/>print("price" in product, len(product))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>{'name': 'Multimeter', 'price': 1399, 'warranty': 2}<br/>True 3</p></div></div>
+<div class="tip"><p><b>Also useful:</b> d.pop(key) removes and returns a value · d.update(other) merges two dictionaries</p></div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="29" hidden><section id="l5-methods">
+<p class="eyebrow">Lecture 3.5 · keys(), values(), items()</p>
+<h2>Loop over an inventory and total its value</h2>
+<div class="cols" style="grid-template-columns:7fr 5fr">
+<div class="code" data-code='inventory = {
+    "Multimeter": {"price": 1450, "qty": 12},
+    "Solder kit": {"price": 650, "qty": 30},
+    "Breadboard": {"price": 120, "qty": 75}
+}
+total = 0
+for item, info in inventory.items():
+    value = info["price"] * info["qty"]
+    print(f"{item:&lt;15}Rs {value}")
+    total += value
+print("Stock value: Rs", total)'><p>inventory = {<br/>    "Multimeter": {"price": 1450, "qty": 12},<br/>    "Solder kit": {"price": 650, "qty": 30},<br/>    "Breadboard": {"price": 120, "qty": 75}<br/>}<br/>total = 0<br/>for item, info in inventory.items():<br/>    value = info["price"] * info["qty"]<br/>    print(f"{item:&lt;15}Rs {value}")<br/>    total += value<br/>print("Stock value: Rs", total)</p></div>
+<div class="txt">
+<p><b>keys()</b> the labels<br/><b>values()</b> the data<br/><b>items()</b> (key, value) pairs</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Multimeter     Rs 17400<br/>Solder kit     Rs 19500<br/>Breadboard     Rs 9000<br/>Stock value: Rs 45900</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="30" hidden><section id="l5-freq">
+<p class="eyebrow">Lecture 3.5 · Labs 26 and 30</p>
+<h2>Count word frequency, then sort by count</h2>
+<div class="cols" style="grid-template-columns:7fr 5fr">
+<div class="code" data-code='text = "the motor and the gear and the shaft"
+freq = {}
+for w in text.split():
+    freq[w] = freq.get(w, 0) + 1
+
+top = sorted(freq, key=freq.get, reverse=True)
+for w in top:
+    print(w, freq[w])'><p>text = "the motor and the gear and the shaft"<br/>freq = {}<br/>for w in text.split():<br/>    freq[w] = freq.get(w, 0) + 1<br/><br/>top = sorted(freq, key=freq.get, reverse=True)<br/>for w in top:<br/>    print(w, freq[w])</p></div>
+<div class="txt">
+<p><b>freq.get(w, 0) + 1</b> starts a new word at 0, else adds 1.</p>
+<p><b>key=freq.get</b> sorts the keys by their values.</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>the 3<br/>and 2<br/>motor 1<br/>gear 1<br/>shaft 1</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="31" hidden><section class="alt" id="l5-lab">
+<p class="pill">Labs 25 and 28 · Pairs · 15 min</p>
+<h2>Student records and the class topper</h2>
+<div class="cols even">
+<div class="card">
+<h3>Task</h3>
+<p>Store 5 students with their marks in a dictionary. Display every record, then print the topper.</p>
+<p style="margin-top:20px"><b>Lab 28 twist:</b> make each value a dictionary with name, age and marks, e.g. {"age": 19, "marks": 88}.</p>
+</div>
+<div class="code" data-code='marks = {"Asha": 88, "Ravi": 92,
+         "Meena": 79, "Kiran": 85,
+         "Dev": 90}
+for name, m in marks.items():
+    print(name, m)
+
+topper = max(marks, key=marks.get)
+print("Topper:", topper, marks[topper])'><p>marks = {"Asha": 88, "Ravi": 92,<br/>         "Meena": 79, "Kiran": 85,<br/>         "Dev": 90}<br/>for name, m in marks.items():<br/>    print(name, m)<br/><br/>topper = max(marks, key=marks.get)<br/>print("Topper:", topper, marks[topper])</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 3 · Lecture 3.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="32" hidden><section class="dark" id="wrap">
+<p class="eyebrow">Module 3 wrap-up</p>
+<h2>Which structure should I use?</h2>
+<table style="color:#F7F5EF">
+<tr><th style="width:12%">Type</th><th style="width:16%">Looks like</th><th style="width:13%">Ordered</th><th style="width:13%">Mutable</th><th style="width:16%">Duplicates</th><th>Use it for</th></tr>
+<tr><td>str</td><td>"abc"</td><td>Yes</td><td>No</td><td>Yes</td><td>text, codes, messages</td></tr>
+<tr><td>list</td><td>[1, 2, 2]</td><td>Yes</td><td>Yes</td><td>Yes</td><td>a growing sequence of readings</td></tr>
+<tr><td>tuple</td><td>(3, 4)</td><td>Yes</td><td>No</td><td>Yes</td><td>fixed records, coordinates</td></tr>
+<tr><td>set</td><td>{101, 102}</td><td>No</td><td>Yes</td><td>No</td><td>unique items, fast membership</td></tr>
+<tr><td>dict</td><td>{"k": 1}</td><td>Yes</td><td>Yes</td><td>Keys: no</td><td>labelled records, lookups</td></tr>
+</table>
+<p class="sub" style="margin-top:48px">Next: Module 4, Functions and Modules</p>
+<div class="foot"><p>CSE1037 · Module 3 · Wrap-up</p><p class="pg"></p></div>
+
+</section></div>
+</div></div>
+<div class="ctrl wrap-wide">
+<button class="btn" id="prev">← Back</button>
+<span id="count" aria-live="polite"></span>
+<button class="btn primary" id="next">Next →</button>
+<span class="spacer"></span>
+<button class="btn ghost" id="notesBtn" aria-pressed="false">Teacher notes</button>
+<button class="btn ghost" id="fsBtn">Full screen</button>
+</div>
+<div class="progress wrap-wide"><div id="bar"></div></div>
+<aside class="notes wrap-wide" id="notes" hidden><h2>Teacher notes</h2><p id="notesText"></p></aside>
+</main>
+<script id="deck-data" type="application/json">[{"id": "cover", "notes": "Welcome back. Students have finished Modules 1 and 2: variables, operators, if-else and loops. This module answers one question: how do we store and work with MANY values at once? Ask the class: \"If you had marks of 60 students, would you make 60 variables?\" Let them laugh, then say that is what this module fixes. Each lecture ends with a lab program from the syllabus list (programs 21 to 30)."}, {"id": "roadmap", "notes": "Show this once at the start of the module and again in Lecture 3.5 as a recap. Point out that the lab numbers match the syllabus \"List of Programs\" so students can find them in their lab record. Explain the rhythm: you will type code live, ask them to predict outputs, and they will do one lab program in pairs every lecture. Outcome mapping: this module supports CO1 (apply data structures) and CO3 (data manipulation)."}, {"id": "l1", "notes": "Warm-up (5 min): write on the board \"Store the temperature reading of a sensor every hour for one day.\" Ask: how many variables? (24). For a year? (8,760). Let students feel the problem before you name the solution. Then read out the four objectives. Timing for this hour: why (8 min), creating strings (8 min), indexing (10 min), slicing (12 min), lab 21 palindrome in pairs (15 min), exit check (5 min)."}, {"id": "l1-why", "notes": "Live code this in Jupyter. Type the separate variables first and ask \"how do I find the highest temperature?\" Students will suggest a chain of if statements. Then show the list version: one line with max(). Before revealing the output (click), ask the class to predict it. Key message: a data structure lets one loop or one function work on all the data. Quick map: str = text, list = changeable sequence, tuple = fixed sequence, set = unique items, dict = labelled values (key: value). We start with strings because students already used them in Module 1."}, {"id": "l1-create", "notes": "Show all three ways of quoting. Ask why we need both single and double quotes: answer, so we can write \"It's working\" without escaping. Then deliberately run branch[0] = 'M' and read the TypeError aloud. This is the first \"error is a teacher\" moment: the message tells us exactly what is wrong. Fix it by making a new string: branch = 'M' + branch[1:] (preview of slicing). Note len counts spaces too: \"Amity University\" has 16 characters. Common mistake: mismatched quotes like 'ECE\" give a SyntaxError."}, {"id": "l1-index", "notes": "Draw this ruler on the board too; students will copy it. Blue numbers on top are positive indices starting at 0. Orange numbers below are negative indices counting from the end, so s[-1] is always the last character, no matter how long the string is. Ask: what is s[-6]? (P). What is s[6]? Let them predict, then show the IndexError. Engineering hook: in a part code like \"R220-5W\", the last character tells the wattage unit, and s[-1] gets it without knowing the length. Common mistake: thinking the first index is 1."}, {"id": "l1-slice", "notes": "Use an enrolment-style code so slicing has a purpose: extract department, year and roll. Rule to repeat: \"start is in, stop is out\". code[0:3] gives indices 0, 1, 2. Leaving out start means \"from the beginning\"; leaving out stop means \"to the end\". Ask students to predict code[::2] before revealing: it takes every second character E, G, 2, 2, -, 1 giving EG22-1. Then show code[::-1] reverses the string; this is the key to today's lab (palindrome). Slicing never raises IndexError: code[5:100] just stops at the end. Exit-check question for later: what is \"PYTHON\"[1:4]? Answer: YTH."}, {"id": "l1-lab", "notes": "Hide the solution code (or cover it) for the first 8 minutes; reveal it only for pairs who are stuck. Driver types, navigator checks, swap after the first version works. Stretch for fast pairs: solve it without slicing, using a loop that compares s[i] with s[-1 - i]. For the twist: word.lower().replace(\" \", \"\") before comparing; this previews Lecture 3.2. Exit check answer: YTH (indices 1, 2, 3). Collect exit answers on paper or by show of hands."}, {"id": "l2", "notes": "Warm-up (5 min): show the exit-check question from last class, \"PYTHON\"[1:4], and take answers (YTH). Then ask: \"A sensor sends us the text 23.5,24.1,22.8. How do we get the average?\" That question drives today. Timing: methods table (10 min), split and join (10 min), f-strings (8 min), text cleaning (7 min), lab 22 in pairs (15 min), exit check (5 min). Remind students that string methods never change the original string; they return a new one."}, {"id": "l2-methods", "notes": "Do not just read the table. Type each call in Jupyter and ask the class to predict the result first. Good questions: Why is find(\"Law\") 6 and not 7? (counting starts at 0: O-h-m-apostrophe-s-space is 0 to 5). What does find return when the text is missing? (-1, not an error; compare with s.index(\"Volt\"), which raises ValueError). After replace, print s again to prove the original is unchanged: strings are immutable, so we must write s = s.replace(...) to keep the change. s.count(\"a\") is case-sensitive: the capital L-a-w has one lowercase a. Mention len is a function, the rest are methods called with a dot."}, {"id": "l2-split", "notes": "This is the most useful string skill for engineers: data from sensors, serial ports and files arrives as text. Ask before running: what type is parts? (a list of strings, notice the quotes in the output; on screen the list prints on one line). What happens with total + p instead of float(p)? Try it and show the TypeError. split() with no argument splits on any whitespace, which is handy for sentences. join is called on the separator, which surprises students: \" | \".join(parts). Note: floating point sums can sometimes show tiny errors like 23.849999999; round(x, 2) or an f-string fixes the display (next slide)."}, {"id": "l2-format", "notes": "Students met f-strings briefly in Module 1; here we add format specifiers. Ohm's law V = I x R gives 10.032 volts, and :.2f rounds the display to 10.03 without changing the value. The second print builds a table row: left-align the name in 6 characters, right-align the resistance in 6, and the current in 8 with 3 decimals. Ask students to print three resistors in a neat table as a 2-minute challenge. Mention the first line uses multiple assignment (a tuple in disguise; we meet tuples in Lecture 3.4)."}, {"id": "l2-clean", "notes": "This is the text-processing application listed in the syllabus. Real input has extra spaces, mixed case and odd separators. Point out method chaining: item.strip() returns a string, so we can call .title() on it straight away. Ask: what would print without strip()? (leading spaces, and \" Capacitor \" would look misaligned). Quick extension: how many characters are in text without spaces? Answer: len(text.replace(\" \", \"\")). Connect to the lab: today we count vowels, consonants, digits and spaces by looping over the characters of a string."}, {"id": "l2-lab", "notes": "Keep the solution hidden for the first 8 minutes. New ideas here: looping over a string character by character, the in operator on a string, and isalpha and isdigit. Ask why we use ch.lower() (so capital vowels count too). Why must the vowel check come before isalpha? (vowels are also alphabetic; elif stops at the first true branch). Expected output for the test sentence: 3 7 4 4. Exit check (last 5 min): what does \"a,b,,c\".split(\",\") give? Answer: ['a', 'b', '', 'c'], four items, one empty."}, {"id": "l3", "notes": "Warm-up (5 min): ask \"Strings are immutable. What if we need a sequence we CAN change, like a growing log of readings?\" That is a list. Everything students learned about indexing and slicing strings works on lists too, so this lecture moves faster. Timing: basics and mutability (10 min), methods (10 min), loops for max, min and reverse (8 min), nested lists case study (7 min), lab in pairs (15 min), exit check (5 min)."}, {"id": "l3-basics", "notes": "Use a list of voltage or strain readings. Point back to Lecture 3.1: we got a TypeError changing branch[0]; here readings[2] = 13.0 works because lists are mutable. len, sum, max and min all work on lists of numbers. Quick question: what is readings[1:3]? Students who remember \"start in, stop out\" will answer items at index 1 and 2. A list can also mix types, for example [\"R1\", 220, True], but in practice keep one kind of data per list. Aliasing teaser for strong students: b = readings does not copy the list; changing b changes readings. Use readings.copy() for a real copy."}, {"id": "l3-methods", "notes": "A workshop parts bin makes this concrete. Trace it on the board step by step: [bolt, nut], then [bolt, nut, washer], then [screw, bolt, nut, washer], then remove nut. Ask for predictions before each print. Key gotcha: sort() and reverse() change the list and return None, so x = parts.sort() leaves x as None. If students need a sorted copy, use sorted(parts). remove raises ValueError if the item is missing; check with if \"nut\" in parts first. Strings sort alphabetically, numbers numerically."}, {"id": "l3-loops", "notes": "These two are syllabus programs 23 and 24. Trace the reverse loop on the board: rev becomes [4], then [9, 4], then [1, 9, 4], then [7, 1, 9, 4]. Inserting at index 0 pushes each new item to the front. For max and min, start with the first item, not 0: ask why (if all readings are negative, starting at 0 gives a wrong max). The last line proves our loop agrees with the built-ins. Another way to reverse by hand: loop i from len(nums) - 1 down to 0 with range(len(nums) - 1, -1, -1), which revises range from Module 2."}, {"id": "l3-nested", "notes": "This is the \"student marks list\" case study from the syllabus. Draw the 3 by 3 grid on the board with row and column numbers. marks[1][2] means row 1 (second student), column 2 (third subject) = 72. Engineers will meet the same idea as matrices in Module 6 with NumPy, where this becomes much easier. Challenge: print the average of each SUBJECT (column) instead. Hint: loop over column index j and add marks[i][j] for each row i. Answer: 77.0, 82.3, 85.7."}, {"id": "l3-lab", "notes": "Fast pairs can also do labs 23 and 24 from the previous slide with their own data. The not in operator is the key idea. Teaser for next class: list(set(marks)) also removes duplicates in one line, but it does not keep the order. Show sorted(set(marks)) gives [60, 72, 85, 90]. Exit check answers: a becomes [1, 2, 3]; a.sort() itself returns None."}, {"id": "l4", "notes": "Warm-up (5 min): ask \"Should the coordinates of a fixed survey point be changeable by accident?\" and \"How do we find which roll numbers appear in both the attendance lists?\" Those two questions introduce tuples and sets. Timing: tuple basics (10 min), tuple operations (8 min), sets (8 min), set operations (9 min), lab 29 in pairs (15 min), exit check (5 min)."}, {"id": "l4-tuple", "notes": "The syllabus case study is \"storing fixed information like coordinates\". Points A(3, 4) and B(6, 8) give the classic 3-4-5 triangle doubled, so the distance is 5.0: students can check it by hand. Unpacking x1, y1 = A is the same trick as swapping a, b = b, a from Module 1, which is really a tuple. The TypeError proves immutability: this is a feature, because a survey point or a calibration constant should not change by mistake. Tuples are also slightly faster and can be dictionary keys (Lecture 3.5), lists cannot."}, {"id": "l4-tupleops", "notes": "An RGB colour is a natural fixed triple; ECE and CSE students meet it in displays and image processing. rgb + (1,) does not change rgb: it builds a NEW tuple, just like string concatenation. Ask the class to predict the last line: (5) is just the number 5 in brackets, while (5,) is a tuple. This trips up many students in exams. If you really need to change a tuple, convert it: list(rgb), change the list, then tuple(...) back."}, {"id": "l4-set", "notes": "Case study from the syllabus: a register where some roll numbers were entered twice. set() removes duplicates instantly. Point at the first output line: the set printed 104 first. Sets do not keep order (the exact order you see can differ), which is why we use sorted() to display them neatly. Adding 101 again changes nothing. The in test on a set is very fast even for millions of items, which is why sets are used for membership checks such as \"is this ID allowed?\". Common mistake: writing s = {} for an empty set; type(s) shows dict."}, {"id": "l4-setops", "notes": "Draw the Venn diagram on the board first and ask students to shade each region before showing the code. | is union (in either club), & is intersection (in both), - is difference (in the first but not the second), ^ is symmetric difference (in exactly one). Word versions exist too: py.union(robo), py.intersection(robo), py.difference(robo). Ask: is py - robo the same as robo - py? (No: robo - py is just Dev.) sorted() is only for tidy display, since sets have no order. Real uses: common components in two circuits, students registered for both electives, IDs missing from a second list."}, {"id": "l4-lab", "notes": "This is syllabus program 29 with an attendance story. Expected output (set order may vary on screen): Both days {102, 104}; Any day {101, 102, 103, 104, 107, 108}; Only Monday {101, 107}. Twist solution: class_set = set(range(101, 111)); absent = class_set - (mon | tue). Stretch: let users type roll numbers with set(map(int, input().split())), or with a loop if map is too new. Exit check answers: {} is a dict, and (7) is an int."}, {"id": "l5", "notes": "Warm-up (5 min): show a product as a list, [\"Multimeter\", 1450, 12], and ask \"what does 12 mean?\" Nobody can tell without a label. A dictionary attaches a label (key) to every value. Timing: basics (8 min), add, update, delete (8 min), methods and the inventory case study (10 min), word frequency and sorting (9 min), lab in pairs (15 min), module wrap-up and exit check (5 min plus)."}, {"id": "l5-dict", "notes": "The syllabus case study is \"storing product details\". Compare with the warm-up list: product[\"stock\"] is self-explaining, while p[2] is not. Show the KeyError and read it: Python tells us exactly which key was missing. get() with a default is the safe way to read optional fields, like a brand that some products do not have. Ask: could we use a list as a key? (No, lists are mutable; a tuple like (x, y) works, which is handy for grid coordinates.) Since Python 3.7 dictionaries remember insertion order."}, {"id": "l5-update", "notes": "The same syntax, d[key] = value, either updates or adds, depending on whether the key already exists. Ask students to predict the printed dictionary before you reveal it; many expect stock to still be there. The in operator on a dictionary checks KEYS only: 1399 in product is False even though 1399 is a value. To check values use 1399 in product.values(). Deleting a missing key raises KeyError, so check with in first or use pop(key, None)."}, {"id": "l5-methods", "notes": "A lab-store inventory is a dictionary of dictionaries: the outer key is the product, the inner dictionary holds its details. items() hands us each (key, value) pair, which we unpack into item and info, the same unpacking as tuples in Lecture 3.4. Show list(inventory.keys()) and list(inventory.values()) quickly in Jupyter. The f-string pads the name to 15 characters so the rupee column lines up. Extension questions: which item has the lowest stock? How would you add a new product? (inventory[\"Oscilloscope\"] = {\"price\": 18000, \"qty\": 2})."}, {"id": "l5-freq", "notes": "This covers syllabus programs 26 (word frequency) and 30 (sort a dictionary by values). The counting pattern freq[w] = freq.get(w, 0) + 1 is worth memorising; it appears in log analysis, survey results and machine learning. Print freq first in Jupyter so students see {'the': 3, 'motor': 1, 'and': 2, 'gear': 1, 'shaft': 1}. sorted with key=freq.get means \"sort the keys using each key's value\". reverse=True gives highest first. Ties keep their original order. For strong students: sorted(freq.items(), key=lambda kv: kv[1]) does the same with pairs; lambda arrives properly in Module 4."}, {"id": "l5-lab", "notes": "Expected last line: Topper: Ravi 92. max(marks, key=marks.get) uses the same trick as sorting by value on the previous slide. Ask pairs to also find the topper with a plain loop (keep best_name and best_mark variables), which is good exam practice. For the lab 28 twist: students = {\"Asha\": {\"age\": 19, \"marks\": 88}, ...}; then compare students[name][\"marks\"]. Unique twist ideas for the 20% originality mark: class average, students above average, or grade letters."}, {"id": "wrap", "notes": "Use this as a 5-minute recap and the \"Which structure?\" activity. Read out scenarios and let pairs answer with the structure name: marks of 60 students (list), a GPS point (tuple), unique registration numbers (set), a phone book (dict), a component's datasheet values (dict), hourly temperature log (list), the days of the week (tuple), common students in two electives (set). Ordered for dict means insertion order is kept (Python 3.7 and later). Suggested module quiz for the 10% component: 10 predict-the-output MCQs drawn from the exit checks. Mini project step 1: students store their experiment readings in lists and dictionaries; they will add functions in Module 4."}]</script>
+<footer class="site-foot"><p>CSE1037 Programming in Python · Amity University · Modules 3 to 6</p></footer>
+<script src="assets/site.js"></script><script src="assets/present.js"></script>
+</body></html>

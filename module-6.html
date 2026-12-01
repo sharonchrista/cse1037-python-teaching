@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: NumPy and Matplotlib · CSE1037</title>
+<meta name="description" content="Lecture slides, live code examples and lab programs for CSE1037 Programming in Python, Modules 3 to 6.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23F2B544'%3Epy%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/site.css">
+</head><body class="page-m6">
+<header class="top"><a class="brand" href="index.html"><span class="logo">py</span><span>CSE1037 <b>Python</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))">☰</button>
+<nav><a href="index.html">Home</a><a href="module-3.html">Module 3</a><a href="module-4.html">Module 4</a><a href="module-5.html">Module 5</a><a href="module-6.html" aria-current=page>Module 6</a><a href="labs.html">Labs</a><a href="index.html#downloads">Downloads</a></nav></header>
+<main class="present">
+<div class="bar wrap-wide">
+<div class="bar-title"><p class="kicker">Module 6</p><h1>NumPy and Matplotlib</h1></div>
+<div class="bar-ctrl">
+<label class="sr" for="jump">Jump to lecture</label>
+<select id="jump"><option value="cover">Overview</option><option value="l1">6.1 NumPy arrays</option><option value="l2">6.2 Array maths and statistics</option><option value="l3">6.3 Line plots with Matplotlib</option><option value="l4">6.4 Bar, histogram, scatter and pie</option><option value="l5">6.5 Case studies: data to insight</option></select>
+<a class="btn small" href="downloads/CSE1037_Module6_NumPy_and_Matplotlib.pptx" download>PowerPoint</a>
+</div></div>
+<div class="stage-wrap wrap-wide"><div class="stage" id="stage" tabindex="0" aria-label="Slides" aria-roledescription="slide deck">
+<div class="slide deck" data-i="0" hidden><section class="dark" id="cover">
+<p class="eyebrow">CSE1037 · Programming in Python</p>
+<p class="num">Module 6</p>
+<h1>NumPy and Matplotlib</h1>
+<p class="sub" style="margin-top:40px">arrays · vector maths · statistics · line, bar, histogram, scatter, pie<br/>5 lectures · 5 contact hours</p>
+<div class="foot"><p>Amity University · Engineering</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="1" hidden><section id="roadmap">
+<p class="eyebrow">Module roadmap</p>
+<h2>Five lectures: compute with arrays, then show the data</h2>
+<div class="row" style="gap:24px">
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 1</p><h3>Arrays</h3><p>array, arange, linspace, masks.</p><p style="margin-top:16px;font-size:24px">Labs 51, 56</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 2</p><h3>Array maths</h3><p>Operations, dot, statistics.</p><p style="margin-top:16px;font-size:24px">Labs 52, 57</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 3</p><h3>Line plots</h3><p>Labels, legends, styles, save.</p><p style="margin-top:16px;font-size:24px">Labs 53, 59</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 4</p><h3>More charts</h3><p>Bar, histogram, scatter, pie.</p><p style="margin-top:16px;font-size:24px">Labs 54, 55, 58, 60</p></div>
+<div class="card" style="padding:28px"><p class="eyebrow">Hour 5</p><h3>Case studies</h3><p>Marks, sales, segments.</p><p style="margin-top:16px;font-size:24px">Mini project</p></div>
+</div>
+<div class="tip"><p><b>Convention:</b> import numpy as np and import matplotlib.pyplot as plt, at the top of every program.</p></div>
+<div class="foot"><p>CSE1037 · Module 6 · Overview</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="2" hidden><section class="dark lec" id="l1">
+<p class="num">6.1</p>
+<h2>NumPy arrays</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Explain why engineers use NumPy arrays instead of lists</li>
+<li>Create arrays with array, arange, linspace and zeros</li>
+<li>Index and slice 1D and 2D arrays</li>
+<li>Filter an array with a boolean mask</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="3" hidden><section id="l1-why">
+<p class="eyebrow">Lecture 6.1 · Why NumPy</p>
+<h2>An array does maths on every element at once</h2>
+<div class="cols">
+<div class="txt">
+<p>A list repeats itself with * 2. An array doubles each value.</p>
+<p>Arrays hold one type, are stored compactly and run in fast C code: often 10 to 100 times faster than loops.</p>
+</div>
+<div>
+<div class="code" data-code="import numpy as np
+marks = [70, 85, 90]
+print(marks * 2)
+
+arr = np.array(marks)
+print(arr * 2)
+print(arr + 5)"><p>import numpy as np<br/>marks = [70, 85, 90]<br/>print(marks * 2)<br/><br/>arr = np.array(marks)<br/>print(arr * 2)<br/>print(arr + 5)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>[70, 85, 90, 70, 85, 90]<br/>[140 170 180]<br/>[75 90 95]</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="4" hidden><section id="l1-create">
+<p class="eyebrow">Lecture 6.1 · Creating arrays</p>
+<h2>array, arange, linspace and zeros</h2>
+<div class="cols">
+<div class="txt">
+<p><b>array(list)</b> from your data<br/><b>arange(start, stop, step)</b> like range<br/><b>linspace(a, b, n)</b> n evenly spaced points, b included<br/><b>zeros(n), ones(n)</b> filled arrays</p>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>[2.5 3.  4.5] float64<br/>[0 2 4 6 8]<br/>[0.   0.25 0.5  0.75 1.  ]<br/>[0. 0. 0.] (5,)</p></div></div>
+</div>
+<div class="code" data-code="import numpy as np
+a = np.array([2.5, 3.0, 4.5])
+b = np.arange(0, 10, 2)
+c = np.linspace(0, 1, 5)
+z = np.zeros(3)
+print(a, a.dtype)
+print(b)
+print(c)
+print(z, b.shape)"><p>import numpy as np<br/>a = np.array([2.5, 3.0, 4.5])<br/>b = np.arange(0, 10, 2)<br/>c = np.linspace(0, 1, 5)<br/>z = np.zeros(3)<br/>print(a, a.dtype)<br/>print(b)<br/>print(c)<br/>print(z, b.shape)</p></div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="5" hidden><section id="l1-index">
+<p class="eyebrow">Lecture 6.1 · Indexing and slicing</p>
+<h2>Same rules as lists, plus [row, col] for 2D</h2>
+<div class="cols">
+<div class="txt">
+<p>1D: <b>v[0]</b>, <b>v[-1]</b>, <b>v[1:4]</b> as before.</p>
+<p>2D: <b>m[row, col]</b>, one pair of brackets.</p>
+<p><b>m[:, 0]</b> means every row, column 0: a whole column.</p>
+</div>
+<div>
+<div class="code" data-code="v = np.array([12, 15, 11, 18, 20, 14])
+print(v[0], v[-1], v[1:4])
+
+m = np.array([[78, 85, 90],
+              [65, 70, 72]])
+print(m.shape, m[1, 2], m[:, 0])"><p>v = np.array([12, 15, 11, 18, 20, 14])<br/>print(v[0], v[-1], v[1:4])<br/><br/>m = np.array([[78, 85, 90],<br/>              [65, 70, 72]])<br/>print(m.shape, m[1, 2], m[:, 0])</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>12 14 [15 11 18]<br/>(2, 3) 72 [78 65]</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="6" hidden><section id="l1-mask">
+<p class="eyebrow">Lecture 6.1 · Lab 56: boolean masks</p>
+<h2>Filter with a condition instead of a loop</h2>
+<div class="cols">
+<div class="txt">
+<p>A comparison gives an array of True and False.</p>
+<p>Putting it inside [ ] keeps only the True elements.</p>
+<p><b>.sum()</b> counts the Trues.</p>
+</div>
+<div>
+<div class="code" data-code='nums = np.arange(1, 11)
+print(nums[nums % 2 == 0])
+
+temps = np.array([31, 36, 29, 38, 33])
+print(temps &gt; 35)
+print(temps[temps &gt; 35])
+print((temps &gt; 35).sum(), "readings too hot")'><p>nums = np.arange(1, 11)<br/>print(nums[nums % 2 == 0])<br/><br/>temps = np.array([31, 36, 29, 38, 33])<br/>print(temps &gt; 35)<br/>print(temps[temps &gt; 35])<br/>print((temps &gt; 35).sum(), "readings too hot")</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>[ 2  4  6  8 10]<br/>[False  True False  True False]<br/>[36 38]<br/>2 readings too hot</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="7" hidden><section class="alt" id="l1-lab">
+<p class="pill">Labs 51 and 56 · Pairs · 15 min</p>
+<h2>Element-wise arithmetic and filtering</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Create two arrays of 4 numbers. Print their element-wise sum and product. Then make an array of 10 numbers and print only the even ones.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> use your own lab readings (voltage and current) and print power P = V × I for each.</p>
+</div>
+<div>
+<div class="code" data-code="import numpy as np
+a = np.array([1, 2, 3, 4])
+b = np.array([10, 20, 30, 40])
+print(a + b)
+print(a * b)"><p>import numpy as np<br/>a = np.array([1, 2, 3, 4])<br/>b = np.array([10, 20, 30, 40])<br/>print(a + b)<br/>print(a * b)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>[11 22 33 44]<br/>[ 10  40  90 160]</p></div></div>
+<div class="tip"><p><b>Exit check:</b> what does np.linspace(0, 10, 3) give?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.1</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="8" hidden><section class="dark lec" id="l2">
+<p class="num">6.2</p>
+<h2>Array maths and statistics</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Do arithmetic between arrays and with single numbers</li>
+<li>Compute a dot product and explain what it means</li>
+<li>Find mean, median, standard deviation, min and max</li>
+<li>Summarise a 2D table along rows or columns with axis</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="9" hidden><section id="l2-ops">
+<p class="eyebrow">Lecture 6.2 · Array operations</p>
+<h2>Operators and maths functions work element-wise</h2>
+<div class="cols">
+<div class="txt"><p><b>+ - * / **</b> act position by position.</p><p>A single number is applied to every element (broadcasting).</p><p><b>np.sqrt, np.sin, np.round</b> also work on whole arrays.</p></div>
+<div>
+<div class="code" data-code="import numpy as np
+mm = np.array([25.4, 50.8, 127.0])
+print(mm / 25.4)  # to inches
+v = np.array([2.0, 3.3, 6.0])
+i = np.array([0.5, 0.5, 3.0])
+print(v * i)  # power P = V*I
+print(np.sqrt(np.array([4, 9, 16])))"><p>import numpy as np<br/>mm = np.array([25.4, 50.8, 127.0])<br/>print(mm / 25.4)  <span class="c"># to inches</span><br/>v = np.array([2.0, 3.3, 6.0])<br/>i = np.array([0.5, 0.5, 3.0])<br/>print(v * i)  <span class="c"># power P = V*I</span><br/>print(np.sqrt(np.array([4, 9, 16])))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>[1. 2. 5.]<br/>[ 1.    1.65 18.  ]<br/>[2. 3. 4.]</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="10" hidden><section id="l2-dot">
+<p class="eyebrow">Lecture 6.2 · Dot product</p>
+<h2>Multiply matching pairs, then add them up</h2>
+<div class="cols">
+<div class="txt"><p><b>np.dot(a, b)</b>, or the shortcut <b>a @ b</b></p><p>3×2 + 4×1 + 0×5 = 10</p><p>Work done = force · displacement, a single number.</p></div>
+<div>
+<div class="code" data-code='force = np.array([3, 4, 0])  # N
+disp = np.array([2, 1, 5])  # m
+work = np.dot(force, disp)
+print(work, "J")
+price = np.array([4, 8, 15, 16])
+qty = np.array([1, 0, 2, 3])
+print("Bill:", price @ qty)'><p>force = np.array([3, 4, 0])  <span class="c"># N</span><br/>disp = np.array([2, 1, 5])  <span class="c"># m</span><br/>work = np.dot(force, disp)<br/>print(work, "J")<br/>price = np.array([4, 8, 15, 16])<br/>qty = np.array([1, 0, 2, 3])<br/>print("Bill:", price @ qty)</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>10 J<br/>Bill: 82</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="11" hidden><section id="l2-stats">
+<p class="eyebrow">Lecture 6.2 · Statistical functions</p>
+<h2>Six functions summarise any set of readings</h2>
+<div class="cols">
+<div class="txt"><p><b>mean</b> is pulled up by the bad 30.0 reading.</p><p><b>median</b> (middle value) is not, so it is safer with outliers.</p><p><b>std</b> measures spread. <b>argmax</b> gives the position of the largest.</p></div>
+<div>
+<div class="code" data-code="r = np.array([12.1, 12.4, 11.9,
+              12.6, 30.0, 12.2])
+print(round(r.mean(), 2))
+print(np.median(r))
+print(round(r.std(), 2))
+print(r.min(), r.max(), r.argmax())"><p>r = np.array([12.1, 12.4, 11.9,<br/>              12.6, 30.0, 12.2])<br/>print(round(r.mean(), 2))<br/>print(np.median(r))<br/>print(round(r.std(), 2))<br/>print(r.min(), r.max(), r.argmax())</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>15.2<br/>12.3<br/>6.62<br/>11.9 30.0 4</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="12" hidden><section id="l2-2d">
+<p class="eyebrow">Lecture 6.2 · 2D arrays and axis</p>
+<h2>axis=0 goes down columns, axis=1 goes across rows</h2>
+<div class="cols">
+<div>
+<table>
+<tr><th>Student</th><th>Maths</th><th>Physics</th><th>Python</th></tr>
+<tr><td>Asha</td><td>78</td><td>85</td><td>90</td></tr>
+<tr><td>Ravi</td><td>65</td><td>70</td><td>72</td></tr>
+<tr><td>Meena</td><td>88</td><td>92</td><td>95</td></tr>
+</table>
+<div class="tip"><p><b>axis=0</b> → one answer per subject<br/><b>axis=1</b> → one answer per student</p></div>
+</div>
+<div>
+<div class="code" data-code="m = np.array([[78, 85, 90],
+              [65, 70, 72],
+              [88, 92, 95]])
+print(m.mean(axis=0).round(1))
+print(m.mean(axis=1).round(1))
+print(m.max())"><p>m = np.array([[78, 85, 90],<br/>              [65, 70, 72],<br/>              [88, 92, 95]])<br/>print(m.mean(axis=0).round(1))<br/>print(m.mean(axis=1).round(1))<br/>print(m.max())</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>[77.  82.3 85.7]<br/>[84.3 69.  91.7]<br/>95</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="13" hidden><section class="alt" id="l2-lab">
+<p class="pill">Labs 52 and 57 · Pairs · 15 min</p>
+<h2>Statistics and dot product</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Store 8 readings in an array and print the mean, median and standard deviation. Then make two arrays of 3 numbers and print their dot product.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> use a real dataset of your own (cricket scores, daily step counts, phone battery %) and say in one sentence whether mean or median describes it better.</p>
+</div>
+<div>
+<div class="code" data-code="data = np.array([45, 52, 48, 50,
+                 47, 95, 49, 51])
+print(data.mean(), np.median(data))
+print(round(data.std(), 2))
+print(np.dot([1, 2, 3], [4, 5, 6]))"><p>data = np.array([45, 52, 48, 50,<br/>                 47, 95, 49, 51])<br/>print(data.mean(), np.median(data))<br/>print(round(data.std(), 2))<br/>print(np.dot([1, 2, 3], [4, 5, 6]))</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>54.625 49.5<br/>15.4<br/>32</p></div></div>
+<div class="tip"><p><b>Exit check:</b> which is the safer summary if one reading is a glitch, mean or median?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.2</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="14" hidden><section class="dark lec" id="l3">
+<p class="num">6.3</p>
+<h2>Line plots with Matplotlib</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Draw a line plot from two arrays</li>
+<li>Add a title, axis labels, a legend and a grid</li>
+<li>Change colour, line style and markers</li>
+<li>Save a plot as a PNG file for a report</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="15" hidden><section id="l3-first">
+<p class="eyebrow">Lecture 6.3 · First plot</p>
+<h2>Three lines of code: data, plot, show</h2>
+<div class="cols">
+<div class="txt"><p><b>plt.plot(x, y)</b> joins the points with a line.</p><p><b>linspace</b> or <b>arange</b> make the x values.</p><p><b>plt.show()</b> displays the figure.</p><img alt="Matplotlib output: y = x²" class="chart-img" src="assets/charts/m6-l3-first.svg"/></div>
+<div>
+<div class="code" data-code="import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.arange(-10, 11)
+y = x ** 2
+plt.plot(x, y)
+plt.show()"><p>import numpy as np<br/>import matplotlib.pyplot as plt<br/><br/>x = np.arange(-10, 11)<br/>y = x ** 2<br/>plt.plot(x, y)<br/>plt.show()</p></div>
+
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="16" hidden><section id="l3-labels">
+<p class="eyebrow">Lecture 6.3 · Labels, title, legend</p>
+<h2>A chart without labels is not finished</h2>
+<div class="cols">
+<div class="txt"><p><b>title, xlabel, ylabel</b> say what is shown, with units.</p><p><b>label=</b> on each plot, then <b>plt.legend()</b>.</p><p><b>plt.grid(True)</b> helps read values.</p></div>
+<div>
+<div class="code" data-code='t = np.linspace(0, 2 * np.pi, 100)
+plt.plot(t, np.sin(t), label="sin")
+plt.plot(t, np.cos(t), label="cos")
+plt.title("AC signals")
+plt.xlabel("Angle (rad)")
+plt.ylabel("Amplitude")
+plt.legend()
+plt.grid(True)
+plt.show()'><p>t = np.linspace(0, 2 * np.pi, 100)<br/>plt.plot(t, np.sin(t), label="sin")<br/>plt.plot(t, np.cos(t), label="cos")<br/>plt.title("AC signals")<br/>plt.xlabel("Angle (rad)")<br/>plt.ylabel("Amplitude")<br/>plt.legend()<br/>plt.grid(True)<br/>plt.show()</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="17" hidden><section id="l3-style">
+<p class="eyebrow">Lecture 6.3 · Customising</p>
+<h2>Colour, line style and markers in one call</h2>
+<div class="cols">
+<div class="txt"><p><b>color=</b> "red", "green" or hex "#2B5F9E"</p><p><b>linestyle=</b> "-", "--", ":"</p><p><b>marker=</b> "o", "s", "^"   <b>linewidth=</b> 2</p></div>
+<div>
+<div class="code" data-code='days = np.arange(1, 8)
+temp = np.array([31, 33, 32, 35,
+                 36, 34, 33])
+plt.plot(days, temp, color="red",
+         linestyle="--", marker="o",
+         linewidth=2, label="Max temp")
+plt.axhline(35, color="gray",
+            linestyle=":", label="Limit")
+plt.legend()
+plt.show()'><p>days = np.arange(1, 8)<br/>temp = np.array([31, 33, 32, 35,<br/>                 36, 34, 33])<br/>plt.plot(days, temp, color="red",<br/>         linestyle="--", marker="o",<br/>         linewidth=2, label="Max temp")<br/>plt.axhline(35, color="gray",<br/>            linestyle=":", label="Limit")<br/>plt.legend()<br/>plt.show()</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="18" hidden><section id="l3-save">
+<p class="eyebrow">Lecture 6.3 · Saving plots</p>
+<h2>savefig writes the picture to a file</h2>
+<div class="cols">
+<div class="txt"><p>Call <b>savefig</b> before <b>show</b>, or the saved file can be blank.</p><p><b>dpi=150</b> gives a sharp image for reports.</p><p>PNG for documents, PDF or SVG for print.</p></div>
+<div>
+<div class="code" data-code='plt.figure(figsize=(8, 4))
+plt.plot(days, temp, marker="o")
+plt.title("Weekly temperature")
+plt.xlabel("Day")
+plt.ylabel("°C")
+plt.savefig("temp.png", dpi=150)
+plt.show()
+print("Saved temp.png")'><p>plt.figure(figsize=(8, 4))<br/>plt.plot(days, temp, marker="o")<br/>plt.title("Weekly temperature")<br/>plt.xlabel("Day")<br/>plt.ylabel("°C")<br/>plt.savefig("temp.png", dpi=150)<br/>plt.show()<br/>print("Saved temp.png")</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Saved temp.png</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="19" hidden><section class="alt" id="l3-lab">
+<p class="pill">Labs 53 and 59 · Pairs · 15 min</p>
+<h2>y = x² and 12 months of sales</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Plot y = x² for x from -10 to 10. Then plot a company's sales for 12 months as a line chart with markers, a title, axis labels and a grid, and save it as sales.png.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> use the months as x labels (Jan to Dec) and mark the best month with plt.annotate or a different colour marker.</p>
+</div>
+<div>
+<div class="code" data-code='months = ["Jan", "Feb", "Mar", "Apr",
+          "May", "Jun", "Jul", "Aug",
+          "Sep", "Oct", "Nov", "Dec"]
+sales = np.array([120, 135, 150, 145,
+    160, 180, 175, 190, 210, 205, 230, 250])
+plt.plot(months, sales, marker="o")
+plt.savefig("sales.png", dpi=150)'><p>months = ["Jan", "Feb", "Mar", "Apr",<br/>          "May", "Jun", "Jul", "Aug",<br/>          "Sep", "Oct", "Nov", "Dec"]<br/>sales = np.array([120, 135, 150, 145,<br/>    160, 180, 175, 190, 210, 205, 230, 250])<br/>plt.plot(months, sales, marker="o")<br/>plt.savefig("sales.png", dpi=150)</p></div>
+<div class="tip"><p><b>Exit check:</b> why can the saved image be blank if you call show() first?</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.3</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="20" hidden><section class="dark lec" id="l4">
+<p class="num">6.4</p>
+<h2>Bar, histogram, scatter and pie</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Choose the right chart for a question</li>
+<li>Draw bar and pie charts for categories</li>
+<li>Draw a histogram to see a distribution</li>
+<li>Draw a scatter plot to see a relationship</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="21" hidden><section id="l4-bar">
+<p class="eyebrow">Lecture 6.4 · Bar chart</p>
+<h2>Bars compare values across categories</h2>
+<div class="cols">
+<div class="txt"><p><b>plt.bar(names, values)</b></p><p><b>plt.barh</b> for horizontal bars when names are long.</p><p>Start the value axis at 0 so bar lengths are honest.</p><img alt="Matplotlib output: Python marks" class="chart-img" src="assets/charts/m6-l4-bar.svg"/></div>
+<div>
+<div class="code" data-code='names = ["Asha", "Ravi", "Meena",
+         "Kiran", "Dev"]
+marks = [88, 92, 79, 85, 90]
+plt.bar(names, marks, color="#2B5F9E")
+plt.title("Python marks")
+plt.ylabel("Marks")
+plt.ylim(0, 100)
+plt.show()'><p>names = ["Asha", "Ravi", "Meena",<br/>         "Kiran", "Dev"]<br/>marks = [88, 92, 79, 85, 90]<br/>plt.bar(names, marks, color="#2B5F9E")<br/>plt.title("Python marks")<br/>plt.ylabel("Marks")<br/>plt.ylim(0, 100)<br/>plt.show()</p></div>
+
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="22" hidden><section id="l4-hist">
+<p class="eyebrow">Lecture 6.4 · Histogram</p>
+<h2>A histogram counts how many values fall in each range</h2>
+<div class="cols">
+<div class="txt"><p><b>plt.hist(data, bins=10)</b></p><p>Bars touch: the x axis is a number line, not categories.</p><p>Use it to see spread, centre and skew.</p><img alt="Matplotlib output: Counts per bin of 10" class="chart-img" src="assets/charts/m6-l4-hist.svg"/></div>
+<div>
+<div class="code" data-code='np.random.seed(5)
+nums = np.random.randint(1, 101, 50)
+plt.hist(nums, bins=10, range=(1, 101),
+         edgecolor="black")
+plt.title("50 random numbers")
+plt.xlabel("Value")
+plt.ylabel("Count")
+plt.show()'><p>np.random.seed(5)<br/>nums = np.random.randint(1, 101, 50)<br/>plt.hist(nums, bins=10, range=(1, 101),<br/>         edgecolor="black")<br/>plt.title("50 random numbers")<br/>plt.xlabel("Value")<br/>plt.ylabel("Count")<br/>plt.show()</p></div>
+
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="23" hidden><section id="l4-scatter">
+<p class="eyebrow">Lecture 6.4 · Scatter plot</p>
+<h2>Each dot is one person: look for a trend</h2>
+<div class="cols">
+<div class="txt"><p><b>plt.scatter(x, y)</b> draws dots, no line.</p><p>Rising cloud: positive relation. Falling: negative.</p><p><b>np.corrcoef</b> puts a number on it, from -1 to 1.</p><img alt="Matplotlib output: Age vs score" class="chart-img" src="assets/charts/m6-l4-scatter.svg"/></div>
+<div>
+<div class="code" data-code='age = [18, 19, 18, 20, 21, 19, 22, 20]
+score = [65, 72, 60, 80, 85, 70, 90, 78]
+plt.scatter(age, score, color="#A9530A")
+plt.title("Age vs test score")
+plt.xlabel("Age")
+plt.ylabel("Score")
+plt.show()
+print(np.corrcoef(age, score)[0, 1].round(2))'><p>age = [18, 19, 18, 20, 21, 19, 22, 20]<br/>score = [65, 72, 60, 80, 85, 70, 90, 78]<br/>plt.scatter(age, score, color="#A9530A")<br/>plt.title("Age vs test score")<br/>plt.xlabel("Age")<br/>plt.ylabel("Score")<br/>plt.show()<br/>print(np.corrcoef(age, score)[0, 1].round(2))</p></div>
+
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="24" hidden><section id="l4-pie">
+<p class="eyebrow">Lecture 6.4 · Pie chart</p>
+<h2>Slices show parts of one whole</h2>
+<div class="cols">
+<div class="txt"><p><b>plt.pie(values, labels=...)</b></p><p><b>autopct="%1.0f%%"</b> prints each percentage.</p><p>Keep it to about six slices; beyond that, use a bar chart.</p><img alt="Matplotlib output: Monthly expenses" class="chart-img" src="assets/charts/m6-l4-pie.svg"/></div>
+<div>
+<div class="code" data-code='items = ["Rent", "Food", "Travel",
+         "Books", "Other"]
+spend = [8000, 4500, 1500, 1000, 2000]
+plt.pie(spend, labels=items,
+        autopct="%1.0f%%", startangle=90)
+plt.title("Monthly expenses")
+plt.axis("equal")
+plt.show()'><p>items = ["Rent", "Food", "Travel",<br/>         "Books", "Other"]<br/>spend = [8000, 4500, 1500, 1000, 2000]<br/>plt.pie(spend, labels=items,<br/>        autopct="%1.0f%%", startangle=90)<br/>plt.title("Monthly expenses")<br/>plt.axis("equal")<br/>plt.show()</p></div>
+
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="25" hidden><section class="alt" id="l4-lab">
+<p class="pill">Labs 54, 55, 58 and 60 · Groups of four · 15 min</p>
+<h2>One chart each, then explain it to your group</h2>
+<div class="row">
+<div class="card"><h3>54 · Bar</h3><p>Marks of 5 students, axis from 0 to 100.</p></div>
+<div class="card"><h3>55 · Histogram</h3><p>50 random numbers from 1 to 100, 10 bins.</p></div>
+<div class="card"><h3>58 · Scatter</h3><p>Student age against test score, with labels.</p></div>
+<div class="card"><h3>60 · Pie</h3><p>Your own monthly expenses, with percentages.</p></div>
+</div>
+<div class="tip"><p><b>Every chart:</b> title, axis labels, savefig as PNG. <b>Unique twist:</b> use your own data, not the slide's. <b>Exit check:</b> which chart shows how values are spread?</p></div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.4</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="26" hidden><section class="dark lec" id="l5">
+<p class="num">6.5</p>
+<h2>Case studies: data to insight</h2>
+<p class="eyebrow">By the end of this hour you can</p>
+<ul>
+<li>Analyse a marks distribution and describe it</li>
+<li>Find trends in monthly sales data</li>
+<li>Spot customer groups in a scatter plot</li>
+<li>Present one chart with one clear insight</li>
+</ul>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="27" hidden><section id="l5-marks">
+<p class="eyebrow">Lecture 6.5 · Case study 1: marks distribution</p>
+<h2>How did a class of 60 really do?</h2>
+<div class="cols">
+<div class="txt"><p>Mean 68.1, std 11.1, range 40 to 93.</p><p>Most marks sit between 60 and 79.</p><p><b>Insight:</b> two students below 50 need support.</p><img alt="Matplotlib output: Students per 10-mark band" class="chart-img" src="assets/charts/m6-l5-marks.svg"/></div>
+<div>
+<div class="code" data-code='np.random.seed(1)
+marks = np.random.normal(68, 12, 60)
+marks = marks.round().clip(0, 100)
+print(marks.mean().round(1),
+      marks.std().round(1))
+print(marks.min(), marks.max())
+plt.hist(marks, bins=range(0, 101, 10),
+         edgecolor="black")
+plt.axvline(marks.mean(), color="red")
+plt.show()'><p>np.random.seed(1)<br/>marks = np.random.normal(68, 12, 60)<br/>marks = marks.round().clip(0, 100)<br/>print(marks.mean().round(1),<br/>      marks.std().round(1))<br/>print(marks.min(), marks.max())<br/>plt.hist(marks, bins=range(0, 101, 10),<br/>         edgecolor="black")<br/>plt.axvline(marks.mean(), color="red")<br/>plt.show()</p></div>
+
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="28" hidden><section id="l5-sales">
+<p class="eyebrow">Lecture 6.5 · Case study 2: monthly sales</p>
+<h2>Is the business growing?</h2>
+<div class="cols">
+<div class="txt"><p>Total 2150, monthly mean 179.2, best month Dec.</p><p><b>np.diff</b> gives month-to-month change.</p><p><b>Insight:</b> steady growth, with a small dip every third month.</p><img alt="Matplotlib output: Sales (thousand ₹)" class="chart-img" src="assets/charts/m6-l5-sales.svg"/></div>
+<div>
+<div class="code" data-code='sales = np.array([120, 135, 150, 145,
+    160, 180, 175, 190, 210, 205, 230, 250])
+print(months[sales.argmax()], sales.sum(),
+      sales.mean().round(1))
+print(np.diff(sales))
+plt.plot(months, sales, marker="o")
+plt.show()'><p>sales = np.array([120, 135, 150, 145,<br/>    160, 180, 175, 190, 210, 205, 230, 250])<br/>print(months[sales.argmax()], sales.sum(),<br/>      sales.mean().round(1))<br/>print(np.diff(sales))<br/>plt.plot(months, sales, marker="o")<br/>plt.show()</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>Dec 2150 179.2<br/>[15 15 -5 15 20 -5 15 20 -5 25 20]</p></div></div>
+
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="29" hidden><section id="l5-segment">
+<p class="eyebrow">Lecture 6.5 · Case study 3: customer segmentation</p>
+<h2>Two groups of customers appear in the scatter</h2>
+<div class="cols">
+<div class="txt"><p>Under 35: mean spending score 78.75.</p><p>35 and over: mean 31.67. Correlation -0.99.</p><p><b>Insight:</b> target younger customers with offers; a mask splits the groups.</p></div>
+<div>
+<div class="code" data-code="age = np.array([22, 25, 47, 52, 46,
+                56, 23, 30, 35, 60])
+spend = np.array([80, 75, 30, 25, 40,
+                  20, 90, 70, 60, 15])
+young = age &lt; 35
+print(spend[young].mean(),
+      spend[~young].mean().round(2))
+plt.scatter(age[young], spend[young])
+plt.scatter(age[~young], spend[~young])
+plt.show()"><p>age = np.array([22, 25, 47, 52, 46,<br/>                56, 23, 30, 35, 60])<br/>spend = np.array([80, 75, 30, 25, 40,<br/>                  20, 90, 70, 60, 15])<br/>young = age &lt; 35<br/>print(spend[young].mean(),<br/>      spend[~young].mean().round(2))<br/>plt.scatter(age[young], spend[young])<br/>plt.scatter(age[~young], spend[~young])<br/>plt.show()</p></div>
+<div class="fragment"><p class="lbl">Output</p><div class="out"><p>78.75 31.67</p></div></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="30" hidden><section id="l5-project">
+<p class="eyebrow">Lecture 6.5 · Mini project</p>
+<h2>Lab Data Manager: the final step</h2>
+<div class="row">
+<div class="card"><p class="eyebrow">Module 3</p><h3>Store</h3><p>Readings in lists and dictionaries.</p></div>
+<div class="card"><p class="eyebrow">Module 4</p><h3>Organise</h3><p>Functions in your own module.</p></div>
+<div class="card"><p class="eyebrow">Module 5</p><h3>Save</h3><p>CSV files, safe loading with try.</p></div>
+<div class="card"><p class="eyebrow">Module 6</p><h3>Analyse</h3><p>NumPy statistics and two saved charts.</p></div>
+</div>
+<div class="tip"><p><b>Demo (5 min per group):</b> one chart, one insight sentence, one thing you would improve.</p></div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="31" hidden><section class="alt" id="l5-lab">
+<p class="pill">Case study lab · Groups of three · 15 min</p>
+<h2>Your own data, one chart, one insight</h2>
+<div class="cols">
+<div class="card">
+<h3>Task</h3>
+<p>Pick one dataset: class marks, monthly phone data use, or ages and spending of 10 people you know. Compute mean, median and std with NumPy, draw the most suitable chart and save it.</p>
+<p style="margin-top:20px"><b>Unique twist:</b> write one sentence of insight under the chart, starting with "The data shows that ...".</p>
+</div>
+<div>
+<div class="code" data-code='data = np.array([...])  # your data
+print(data.mean(), np.median(data),
+      data.std())
+plt.hist(data)  # or bar, plot, scatter
+plt.title("...")
+plt.savefig("insight.png", dpi=150)'><p>data = np.array([...])  <span class="c"># your data</span><br/>print(data.mean(), np.median(data),<br/>      data.std())<br/>plt.hist(data)  <span class="c"># or bar, plot, scatter</span><br/>plt.title("...")<br/>plt.savefig("insight.png", dpi=150)</p></div>
+<div class="tip"><p><b>Exit check:</b> name the chart you would use to compare five products' sales.</p></div>
+</div>
+</div>
+<div class="foot"><p>CSE1037 · Module 6 · Lecture 6.5</p><p class="pg"></p></div>
+
+</section></div>
+<div class="slide deck" data-i="32" hidden><section class="dark" id="wrap">
+<p class="eyebrow">Module 6 wrap-up</p>
+<h2>Pick the chart from the question</h2>
+<table style="color:#F7F5EF">
+<tr><th style="width:36%">Question</th><th style="width:22%">Chart</th><th>Matplotlib call</th></tr>
+<tr><td>How does it change over time?</td><td>Line</td><td>plt.plot(x, y)</td></tr>
+<tr><td>Which category is biggest?</td><td>Bar</td><td>plt.bar(names, values)</td></tr>
+<tr><td>How are values spread?</td><td>Histogram</td><td>plt.hist(data, bins=10)</td></tr>
+<tr><td>Are two things related?</td><td>Scatter</td><td>plt.scatter(x, y)</td></tr>
+<tr><td>How is a whole split?</td><td>Pie</td><td>plt.pie(values, labels=...)</td></tr>
+</table>
+<p class="sub" style="margin-top:48px">Course complete: from strings and lists to data insight</p>
+<div class="foot"><p>CSE1037 · Module 6 · Wrap-up</p><p class="pg"></p></div>
+
+</section></div>
+</div></div>
+<div class="ctrl wrap-wide">
+<button class="btn" id="prev">← Back</button>
+<span id="count" aria-live="polite"></span>
+<button class="btn primary" id="next">Next →</button>
+<span class="spacer"></span>
+<button class="btn ghost" id="notesBtn" aria-pressed="false">Teacher notes</button>
+<button class="btn ghost" id="fsBtn">Full screen</button>
+</div>
+<div class="progress wrap-wide"><div id="bar"></div></div>
+<aside class="notes wrap-wide" id="notes" hidden><h2>Teacher notes</h2><p id="notesText"></p></aside>
+</main>
+<script id="deck-data" type="application/json">[{"id": "cover", "notes": "The final module introduces the two libraries behind almost all engineering and data-science work in Python. NumPy does maths on whole arrays at once; Matplotlib turns numbers into pictures. This module connects to CO3 (data manipulation and visualisation), CO4 (AI, ML and data science) and CO5 (case studies). Lab programs are syllabus programs 51 to 60. Check before the first lecture: import numpy and import matplotlib work on every machine, or use Google Colab where both are preinstalled."}, {"id": "roadmap", "notes": "The short names np and plt are a worldwide convention; every tutorial and Stack Overflow answer uses them, so students should too. Jupyter is ideal for this module because plots appear right under the code. The final lecture is case-study based: groups analyse a small dataset and present one chart with one insight, which can serve as the CA-3 mini project demo."}, {"id": "l1", "notes": "Warm-up (5 min): \"Add 5 marks of grace to every student in a list of 60.\" Students write a loop. Then show arr + 5 does it in one step. That surprise is the hook for NumPy. Timing: why NumPy (8 min), creating arrays (10 min), indexing (8 min), masks (9 min), labs 51 and 56 in pairs (15 min), exit check (5 min)."}, {"id": "l1-why", "notes": "The first print is the surprise: list * 2 means \"repeat the list\". The array version does what an engineer expects mathematically. Notice arrays print without commas; that is how students can tell them apart. Grace marks: arr + 5 adds 5 to every element, no loop. NumPy is the base of pandas, scikit-learn, TensorFlow and OpenCV, which links to the AI and ML outcome (CO4). Install with pip install numpy if import fails; Anaconda and Colab already have it."}, {"id": "l1-create", "notes": "arange excludes the stop value, exactly like range from Module 2. linspace includes both ends and is what we use for smooth plots: np.linspace(0, 10, 100) gives 100 points for a graph. dtype tells the element type (float64 is a 64-bit decimal); shape tells the size along each dimension, (5,) meaning 5 elements in one dimension. NumPy prints 3. for 3.0 to save space. Quick question: how do you get the numbers 1 to 10? (np.arange(1, 11))."}, {"id": "l1-index", "notes": "Link back to the nested marks list in Lecture 3.3: marks[1][2] becomes m[1, 2]. The big new power is the column slice m[:, 0], which needed a loop with lists. Shape (2, 3) means 2 rows and 3 columns. Ask: how do you get the second row? (m[1] or m[1, :]). How do you get the last column? (m[:, -1]). Engineers meet the same idea in matrices for circuits (nodal analysis) and structures (stiffness matrices)."}, {"id": "l1-mask", "notes": "The first two lines solve syllabus program 56 (display only the even numbers of a 10-number array) in one line. The temperature example is the engineering version: find the readings above a 35 degree limit. Ask students to read temps[temps > 35] aloud as \"temps where temps is greater than 35\". Combine conditions with & (and) and | (or), each in brackets: temps[(temps > 30) & (temps < 37)]. Python's and/or do not work on arrays."}, {"id": "l1-lab", "notes": "Lab 51 is element-wise addition and multiplication; lab 56 is filtering even numbers. Element-wise means position by position: 1 x 10, 2 x 20, and so on. Arrays must be the same length, or NumPy raises a ValueError about shapes. Twist example: v = np.array([5, 9, 12]); i = np.array([0.5, 1.0, 2.0]); print(v * i). Exit check answer: [ 0.  5. 10.], three points including both ends."}, {"id": "l2", "notes": "Warm-up (5 min): ask for the average of the last lecture's temps array without a loop; most will guess temps.mean(). Timing: operations (10 min), dot product (8 min), statistics (10 min), 2D and axis (7 min), labs 52 and 57 in pairs (15 min), exit check (5 min). Keep Jupyter open and let students predict every output before you run it."}, {"id": "l2-ops", "notes": "Unit conversion is the everyday engineering use: one division converts every reading. v * i multiplies matching positions, giving power for each of three loads. Broadcasting is the name for stretching a single number across the array. Ask: what happens with arrays of length 3 and 4? (ValueError: operands could not be broadcast together.) np.sin expects radians, so np.sin(np.radians(30)) gives 0.5 (printed as 0.49999999999999994 because of floating point)."}, {"id": "l2-dot", "notes": "Syllabus program 57 is exactly this. Write the three products on the board: 6 + 4 + 0 = 10. Element-wise * gives an array [6 4 0]; the dot product sums it into one number, so np.dot(a, b) equals (a * b).sum(). The shopping bill shows the same idea outside physics: price times quantity, summed. For 2D arrays @ is matrix multiplication, which students will meet in linear algebra and in neural networks (each layer is a dot product), linking to CO4."}, {"id": "l2-stats", "notes": "Syllabus program 52. Story: six voltage readings, one of which is a glitch (30.0). The mean is 15.2, which matches none of the real readings; the median 12.3 is close to the truth. This is why engineers check both. median is a function np.median(r), not a method; the rest work both ways (r.mean() or np.mean(r)). std is the population standard deviation by default; statistics courses may use ddof=1 for a sample. Ask: which index holds the glitch? (4, from argmax)."}, {"id": "l2-2d", "notes": "axis is the part students find confusing. Memory aid: axis=0 collapses the rows, leaving one value per column (subject averages); axis=1 collapses the columns, leaving one value per row (student averages). With no axis, the function uses every element (overall max 95). Ask: which subject is hardest? (Maths, lowest mean 77.0). Which student needs help? (Ravi, 69.0). This is the same table the Module 3 nested-list lab built with loops."}, {"id": "l2-lab", "notes": "Lab 52 is mean, median and std; lab 57 is the dot product. In the sample, 95 is the outlier: mean 54.6 against median 49.5. The dot product works with plain lists too because np.dot converts them: 1×4 + 2×5 + 3×6 = 32. For uniqueness marks, students should explain the outlier in their own data in the report. Exit check answer: median, because one extreme value barely moves it."}, {"id": "l3", "notes": "Warm-up (5 min): show a table of 12 monthly numbers and ask which month was best. Then show the same numbers as a line chart; the answer is instant. That is why we plot. Timing: first plot (10 min), labels and legend (8 min), styles (8 min), saving (7 min), labs 53 and 59 (15 min), exit check (5 min). In plain Python scripts plt.show() opens a window; in Jupyter the plot appears below the cell."}, {"id": "l3-first", "notes": "This is syllabus program 53 in full. x ** 2 squares every element thanks to NumPy, so no loop is needed. With arange(-10, 11) we get 21 points; the curve looks slightly angular. Swap to np.linspace(-10, 10, 200) and it becomes smooth: more points, smoother line. Common errors: ModuleNotFoundError (install matplotlib), x and y of different lengths (ValueError: x and y must have same first dimension)."}, {"id": "l3-labels", "notes": "Two plot calls before show draw on the same axes. Matplotlib picks blue then orange automatically. Rule for the lab report: every chart needs a title, both axis labels with units, and a legend when there is more than one line. sin and cos are 90 degrees out of phase, which electrical students will recognise from AC circuits and three-phase supply. Ask: what does 2 * np.pi represent? (one full cycle, 360 degrees)."}, {"id": "l3-style", "notes": "Markers show where the real data points are, which matters when there are few points. axhline draws a horizontal reference line, useful for limits, thresholds and targets. Shorthand exists: plt.plot(days, temp, \"r--o\") means red, dashed, circle markers, but the keyword form is easier to read for beginners. Ask students to change the style to green dotted squares as a 1-minute check."}, {"id": "l3-save", "notes": "The order matters: show() hands the figure to the screen and then clears it, so savefig after show often saves an empty white image. figsize is width and height in inches; 8 by 4 suits a report page. The file appears in the same folder as the program (in Colab, use the Files panel to download it). This links to the digital report component (10% of each lab): every plot lab should upload its PNG. bbox_inches=\"tight\" trims extra white margins."}, {"id": "l3-lab", "notes": "Lab 53 is the parabola from the first-plot slide; lab 59 is the monthly sales line. Matplotlib accepts strings as x values, so month names work directly. Add title, xlabel, ylabel and grid as practised. Annotate example: plt.annotate(\"Best\", (11, 250)) uses the position index 11 for Dec. Exit check answer: show() displays then clears the current figure, so savefig afterwards saves an empty canvas."}, {"id": "l4", "notes": "Warm-up (5 min): show four questions and four chart types and ask pairs to match them: compare five students (bar), how marks are spread (histogram), does age affect score (scatter), how a budget is split (pie). Timing: bar (8 min), histogram (9 min), scatter (9 min), pie (7 min), labs 54, 55, 58 and 60 (15 min, groups of four take one each), exit check (5 min)."}, {"id": "l4-bar", "notes": "Syllabus program 54. The chart beside the code is what students should see. ylim(0, 100) keeps the axis honest: if the axis started at 75, Meena's bar would look a fraction of Ravi's when the real gap is 13 marks. Ask: who scored highest? (Ravi, 92.) Extension: colour the bars below 80 differently by passing a list of colours."}, {"id": "l4-hist", "notes": "Syllabus program 55. randint(1, 101, 50) gives 50 whole numbers from 1 to 100 (the stop value is excluded, as always). seed(5) makes everyone's numbers the same so the class can compare; remove it and every run differs. With truly random numbers the bars are roughly level, around 5 each. Bar versus histogram: a bar chart compares named categories; a histogram groups numbers into ranges. Ask: what would 1000 numbers look like? (much flatter)."}, {"id": "l4-scatter", "notes": "Syllabus program 58. The dots rise from left to right, so older students in this sample scored higher. The correlation printed is 0.98, very close to 1. Warn the class: correlation is not causation. Here the older students may simply be in a later semester with more practice. Scatter is the base of the customer-segmentation case study in the next lecture."}, {"id": "l4-pie", "notes": "Syllabus program 60. The total is 17,000, so Rent is 47%, Food 26%, Other 12%, Travel 9% and Books 6%. autopct is a format string: %1.0f means no decimals, and %% prints a literal percent sign. axis(\"equal\") keeps the pie round. startangle=90 starts the first slice at the top. Use pies only for parts of a whole; never for values that do not add up to a total."}, {"id": "l4-lab", "notes": "Each member of a group of four takes one program, finishes it in about 8 minutes, then spends 1 to 2 minutes explaining their chart to the group. All four programs are then completed at home for the lab file. Uniqueness marks (20%) come from using their own data: their friends' marks, their own expenses, ages and scores collected in class. Exit check answer: a histogram."}, {"id": "l5", "notes": "This hour follows the syllabus case studies. Pattern for every case: question, NumPy numbers, one chart, one sentence of insight. Timing: marks distribution (10 min), monthly sales (10 min), customer segmentation (10 min), mini project brief (5 min), group work (15 min), exit check (5 min). It maps to CO5: evaluate case studies by combining logic, data and visualisation."}, {"id": "l5-marks", "notes": "normal(68, 12, 60) simulates 60 marks with average 68 and spread 12, like a real class; seed(1) fixes them. clip keeps marks between 0 and 100. The histogram is bell-shaped, centred in the 60s. axvline draws the mean as a red vertical line. Insight to write: most students scored 60 to 79, two scored in the 40s and should be invited to remedial sessions. With real data, students can load marks from the CSV files they made in Module 5 using np.loadtxt(\"marks.csv\", delimiter=\",\")."}, {"id": "l5-sales", "notes": "Same data as lab 59, now with analysis. argmax gives position 11, and months[11] is Dec. np.diff subtracts each month from the next; the -5 values in Apr, Jul and Oct show a small dip at the start of each quarter, a pattern you only notice once you compute it. Sales doubled from 120 to 250 across the year. Ask: what would you tell the manager in one sentence? Extension: plot a bar chart of np.diff to show growth per month."}, {"id": "l5-segment", "notes": "Spending score is a 1 to 100 rating shops give customers based on how much they buy. The boolean mask from Lecture 6.1 does the segmentation: young is True for ages under 35, and ~young flips it. Two scatter calls give the two groups different colours automatically. np.corrcoef(age, spend)[0, 1] is -0.99: a very strong negative relation in this small sample. Real segmentation uses clustering algorithms such as k-means (scikit-learn), which students may meet in AI and ML courses (CO4); this is the hand-made version."}, {"id": "l5-project", "notes": "The mini project has grown through four modules; this is the final layer. Add a function analyse(filename) that loads the CSV into a NumPy array, prints mean, median, std, min and max, and saves a line plot and a histogram. Assessment idea for CA-3 (a guess, adjust to your scheme): working program 50%, charts with labels 20%, insight and demo 20%, code style and comments 10%. Groups present in the next lab slot."}, {"id": "l5-lab", "notes": "Walk round and ask each group two questions: why that chart, and what is the one thing someone should remember from it. Good insights are specific and use numbers (\"Average use is 1.6 GB a day, but weekends are twice as high\"). Weak ones just describe the chart. Exit check answer: a bar chart, because the products are categories."}, {"id": "wrap", "notes": "Five-minute recap: read out scenarios and let pairs call the chart type (rainfall per month: line or bar; heights of 100 students: histogram; study hours against marks: scatter; time spent per day: pie). Module quiz for the 10% component: predict NumPy outputs (element-wise, dot, mean and median) and match questions to charts. Remind students that NumPy and Matplotlib lead directly into pandas, scikit-learn and the AI and ML electives. End-semester revision tip: every lab program from 1 to 60 is a likely practical exam question."}]</script>
+<footer class="site-foot"><p>CSE1037 Programming in Python · Amity University · Modules 3 to 6</p></footer>
+<script src="assets/site.js"></script><script src="assets/present.js"></script>
+</body></html>
