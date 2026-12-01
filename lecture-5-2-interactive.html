@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lecture 5.2 · Interactive File Pointers and Line Processing | CSE1037</title><link rel="stylesheet" href="assets/site.css"><style>
 body{margin:0;background:#f4f7fb;color:#1b2a43;font:16px/1.55 system-ui,sans-serif}header{padding:22px max(20px,5vw);background:#14213d;color:white}header a{color:#ffe09c}main{max-width:1100px;margin:auto;padding:22px}h1{font-size:clamp(1.55rem,4vw,2.6rem);margin:8px 0}.card{padding:22px;margin:20px 0;background:white;border:1px solid #d9e2ef;border-radius:15px}h2{margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}.panel{background:#f7f9fd;border:1px solid #d6e1ee;padding:13px;border-radius:9px}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}label{display:inline-grid;gap:4px;margin:5px 7px}button,input,select,textarea{font:inherit;border-radius:7px;padding:9px}button{border:0;background:#1b3d71;color:white;cursor:pointer;margin:3px}button.alt{background:#e5edf7;color:#183251}button:disabled{opacity:.4;cursor:default}input,select{border:1px solid #a7b9cf;max-width:270px}pre,code,textarea{font-family:ui-monospace,Consolas,monospace}pre,textarea{background:#14213d;color:#eef5ff;padding:15px;border:0;border-radius:8px;white-space:pre-wrap;overflow:auto}textarea{box-sizing:border-box;width:100%;min-height:180px}.hint{background:#ecf4ff;border-left:4px solid #407bbd;border-radius:5px;padding:12px}.small{font-size:.89rem;color:#546a81}.metric{font-size:1.5rem;font-weight:700}.chr{display:inline-flex;flex-direction:column;align-items:center;min-width:37px;margin:3px 1px}.chr small{font-size:.7rem;color:#566b84}.chr b{padding:8px;border:1px solid #bdcee1;border-radius:5px;background:#e9f1fb;min-width:18px;text-align:center}.chr.past b{background:#c6f5d6;border-color:#15803d}.chr.current b{outline:3px solid #db9e26}.step{padding:10px;margin:5px 0;border:1px solid #cad8e9;background:#edf3fb;border-radius:7px}.step.on{background:#c5f5d3;border-color:#19904d}table{width:100%;border-collapse:collapse}th,td{padding:9px;border:1px solid #d9e3ed;text-align:left}
-</style></head><body><header><a href="module-5.html#l2">← Return to Module 5 slides</a><h1>Lecture 5.2 · File Pointers, Lines, Append and Copy</h1><p>CSE1037 · read(n) · readline() · readlines() · tell() · Labs 43, 44 and 46</p></header><main>
+</style></head><body><header><a href="module-5.html#l2">← Return to Module 5 slides</a><h1>Lecture 5.2 · File Pointers, Lines, Append and Copy</h1><p>CSE1037 · read(n) · readline() · readlines() · tell() · Labs 43, 44 and 46</p></header><main><div class="card" id="pageHealth" role="status" style="padding:12px 18px;margin:8px 0;background:#f0f7ff"><b>Interactive page:</b> <span id="pageReady">Loading controls…</span> · <span class="small">If only “Run Python” fails, check the connection; the file visualizers run without Python downloads.</span></div>
 <section class="card"><h2>1. Visualize the file pointer</h2><p>Original slide: <code>students.txt</code> contains two records. In a text file, <code>read(n)</code> requests characters, while <code>tell()</code> returns a stream position cookie that may not equal the number of characters read in all encodings. This teaching example uses ASCII, so the positions coincide.</p><div id="pointerChars" class="row" aria-live="polite"></div><div class="row"><button id="readFour">read(4)</button><button id="readLine">readline()</button><button id="readLines">readlines()</button><button id="readRemaining" class="alt">read()</button><button id="seekStart" class="alt">seek(0)</button></div><div class="grid"><div class="panel"><b>Current position</b><p id="position" class="metric"></p></div><div class="panel"><b>Most recent result</b><pre id="pointerResult"></pre></div></div><pre id="pointerCode"></pre><p id="pointerInfo" class="hint"></p><p class="small">In <code>readlines()</code>, the returned list contains the remaining lines, with newline characters retained. A read operation at end-of-file returns an empty string or empty list.</p></section>
 <section class="card"><h2>2. Replay the original example</h2><div class="row"><button id="tracePrev" class="alt">← Previous</button><button id="traceNext">Next statement →</button><button id="traceReset" class="alt">Reset</button></div><pre>with open("students.txt") as f:
     print(f.read(4))
@@ -79,5 +79,33 @@ const exercises=[
 ['L5 · Numbered backup','Design a numbered copy with enumerate.','with open("report.txt") as src:\n    # complete','with open("report.txt") as src:\n    with open("backup.txt","w") as dst:\n        for i,line in enumerate(src,1):\n            dst.write(f"{i}. {line}")'],
 ['L5 · Robust record parsing','Handle invalid student marks during summation.','rows=["Asha,19,88","Ravi,18,wrong"]\n# skip invalid rows','total=0\nfor row in rows:\n    try: total+=int(row.split(",")[2])\n    except (IndexError,ValueError): continue\nprint(total)']
 ];$('exercise').replaceChildren();exercises.forEach((e,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+e[0];$('exercise').append(o)});function exerciseRender(){let x=exercises[Number($('exercise').value)];set('exercisePrompt',x[0]);set('exerciseStarter',x[1]);set('exerciseSolution',x[2]);$('exerciseSolution').hidden=true}$('exercise').onchange=exerciseRender;$('exerciseReveal').onclick=()=>{$('exerciseSolution').hidden=!$('exerciseSolution').hidden};$('exerciseLoad').onclick=()=>{$('code').value=exercises[Number($('exercise').value)][1];$('code').scrollIntoView({behavior:'smooth',block:'center'})};exerciseRender();
-let worker=null;function stop(){if(worker){worker.terminate();worker=null}set('status','Stopped');$('run').disabled=false}$('stop').onclick=stop;$('run').onclick=()=>{stop();set('status','Loading Python / running…');set('output','');$('run').disabled=true;worker=new Worker('assets/python-worker.js');worker.onmessage=e=>{let m=e.data;if(m.kind==='output')$('output').textContent+=m.text;if(m.kind==='error'){$('output').textContent+=m.text;stop()}if(m.kind==='done'){set('status','Completed');$('run').disabled=false}};worker.onerror=e=>{set('output','Worker error: '+e.message);stop()};worker.postMessage({code:$('code').value})};
+let worker=null, runTimeout=null;
+function endRun(message){if(runTimeout){clearTimeout(runTimeout);runTimeout=null}if(worker){worker.terminate();worker=null}if(message)set('status',message);$('run').disabled=false}
+function stop(){endRun('Stopped')}
+$('stop').onclick=stop;
+$('run').onclick=()=>{
+  endRun();
+  set('output','');
+  if(typeof Worker==='undefined'){set('status','Unavailable');set('output','This browser does not support Web Workers. Try a current Chrome, Edge, or Firefox browser.');return}
+  set('status','Starting Python…');$('run').disabled=true;
+  try { worker=new Worker('assets/python-worker-file-labs.js'); }
+  catch(e){set('output','Unable to create Python worker: '+e.message);endRun('Error');return}
+  const current=worker;
+  runTimeout=setTimeout(()=>{
+    if(worker!==current)return;
+    set('output',$('output').textContent+'\nPython runtime did not respond. Check that you are online, that jsDelivr is reachable, and try again.');
+    endRun('Timed out');
+  },75000);
+  current.onmessage=e=>{
+    if(worker!==current)return;
+    const m=e.data||{};
+    if(m.kind==='status')set('status',m.text);
+    if(m.kind==='output')$('output').textContent+=m.text;
+    if(m.kind==='error'){set('output',$('output').textContent+'\n'+m.text);endRun('Python error')}
+    if(m.kind==='done')endRun('Completed');
+  };
+  current.onerror=e=>{set('output','Python worker failed: '+(e.message||'Unknown error')+'. Check your connection and browser console.');endRun('Worker error')};
+  current.postMessage({code:$('code').value});
+};
+set('pageReady','Controls ready. You can click the step-by-step examples above.');
 </script></body></html>
