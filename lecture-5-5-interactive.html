@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lecture 5.5 · else, finally, raise and Error Logs | CSE1037</title><link rel="stylesheet" href="assets/site.css"><style>
+body{margin:0;background:#f4f7fb;color:#1c2b43;font:16px/1.55 system-ui,sans-serif}header{background:#14213d;color:white;padding:22px max(20px,5vw)}header a{color:#ffe1a0}main{max-width:1100px;margin:auto;padding:22px}h1{margin:7px 0;font-size:clamp(1.5rem,4vw,2.6rem)}.card{background:white;border:1px solid #d7e2ee;border-radius:15px;padding:22px;margin:20px 0}h2{margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.panel{background:#f7f9fd;border:1px solid #d7e2ee;border-radius:9px;padding:13px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}button,input,select,textarea{font:inherit;border-radius:7px;padding:9px}button{background:#193b70;color:white;border:0;cursor:pointer;margin:3px}button.alt{background:#e7eef7;color:#173351}button:disabled{opacity:.45;cursor:default}label{display:inline-grid;gap:4px;margin:5px 7px}input,select{border:1px solid #a7b9d2;max-width:290px}pre,code,textarea{font-family:ui-monospace,Consolas,monospace}pre,textarea{background:#14213d;color:#eff5ff;border:0;border-radius:8px;padding:15px;white-space:pre-wrap;overflow:auto}textarea{box-sizing:border-box;width:100%;min-height:180px}.hint{background:#edf4ff;border-left:4px solid #417aba;border-radius:5px;padding:12px}.small{font-size:.89rem;color:#526880}.metric{font-size:1.45rem;font-weight:700}.step{padding:9px;border-radius:7px;border:1px solid #bbcee4;background:#eef4fc;margin:5px 0}.step.on{background:#c8f5d6;border-color:#168a46}.step.skip{opacity:.5}table{width:100%;border-collapse:collapse}th,td{padding:9px;border:1px solid #d5dfed;text-align:left}.tag{border:1px solid #b8cde2;border-radius:7px;background:#eaf2fc;padding:8px 11px;display:inline-block;margin:4px}.tag.bad{background:#fff1e5;border-color:#d49f58}
+</style></head><body><header><a href="module-5.html#l5">← Return to Module 5 slides</a><h1>Lecture 5.5 · else, finally, raise and Error Logging</h1><p>CSE1037 · Labs 48 and 50 · Timestamped logs · Save/load mini-project · Robust inventory report</p></header><main><div class="card" role="status" style="padding:12px 18px;margin:8px 0;background:#eff7ff"><b>Interactive page:</b> <span id="pageReady">Loading controls…</span></div>
+<section class="card"><h2>1. Four blocks, four different execution rules</h2><p>The source slide demonstrates <code>try</code>, <code>except</code>, <code>else</code> and <code>finally</code> when opening <code>students.txt</code>. Compare a successful read with a missing-file error.</p><label>Scenario <select id="flowScenario"><option value="exists">students.txt exists (34 characters)</option><option value="missing">students.txt is missing</option></select></label><div class="row"><button id="flowPrev" class="alt">← Previous</button><button id="flowNext">Next step →</button><button id="flowReset" class="alt">Reset</button></div><div class="grid"><div class="panel"><b>Execution blocks</b><div id="flowSteps"></div></div><div class="panel"><b>Console output</b><pre id="flowOutput"></pre></div></div><p id="flowInfo" class="hint"></p><pre>try:
+    f = open("students.txt")
+except FileNotFoundError:
+    print("File missing")
+else:
+    data = f.read()
+    f.close()
+    print("Read", len(data), "characters")
+finally:
+    print("Done checking file")</pre><p class="small">For this exact slide, <code>else</code> executes when opening the file succeeds. The <code>finally</code> block runs whether an exception was caught or not, assuming Python reaches normal exception unwinding. For production code, a <code>with</code> statement is safer for closing open files if reading itself fails.</p></section>
+<section class="card"><h2>2. Lab 48: raise a validation exception</h2><p>Raise <code>ValueError("Age below 18")</code> from a function when input violates its rule. The caller catches it with <code>except ValueError as e</code>.</p><label>Age <input id="age" type="number" value="16" min="-5" max="130"></label><div class="row"><button id="agePrev" class="alt">← Previous</button><button id="ageNext">Next step →</button><button id="ageReset" class="alt">Reset</button></div><div class="grid"><div class="panel"><b>Function and handler</b><div id="ageSteps"></div></div><div class="panel"><b>Output</b><pre id="ageOutput"></pre></div></div><p id="ageInfo" class="hint"></p><pre>def check_age(age):
+    if age < 18:
+        raise ValueError("Age below 18")
+    return "Eligible"
+
+try:
+    print(check_age(21))
+    print(check_age(16))
+except ValueError as e:
+    print("Error:", e)</pre><p class="small">Source-slide output: <code>Eligible</code>, then <code>Error: Age below 18</code>. Changing the selected age lets students investigate either branch independently.</p></section>
+<section class="card"><h2>3. Lab 50: process values and write errors.log</h2><p>The source program converts <code>"42"</code>, <code>"abc"</code> and <code>"0"</code>, then computes <code>100 / int(value)</code>. Exceptions are appended to a timestamped log rather than crashing the loop.</p><div class="row"><button id="logPrev" class="alt">← Previous</button><button id="logNext">Process next value →</button><button id="logReset" class="alt">Reset</button></div><div class="grid"><div class="panel"><b>Console</b><pre id="logConsole"></pre></div><div class="panel"><b>errors.log (simulated)</b><pre id="logFile"></pre></div></div><p id="logInfo" class="hint"></p><pre>from datetime import datetime
+
+def log_error(err):
+    with open("errors.log", "a") as log:
+        log.write(f"{datetime.now():%d-%m %H:%M} "
+                  f"{type(err).__name__}: {err}\n")
+
+for value in ["42", "abc", "0"]:
+    try:
+        print(100 / int(value))
+    except (ValueError, ZeroDivisionError) as e:
+        log_error(e)</pre><p class="small">The simulated log uses a fixed classroom timestamp. Running Python below uses the actual runtime date and time. In a real application, avoid recording confidential input or personal information in error logs.</p></section>
+<section class="card"><h2>4. Mini-project step 3: save and load student marks</h2><p>Source slide: move reusable functions into <code>labdata.py</code>. Save a dictionary to CSV, then load it again, or recover when no file exists yet.</p><div class="row"><button id="saveData">Save marks.csv</button><button id="loadData">Load marks.csv</button><button id="deleteData" class="alt">Simulate missing file</button></div><div class="grid"><div class="panel"><b>Working dictionary</b><pre id="dataDict"></pre></div><div class="panel"><b>marks.csv</b><pre id="dataFile"></pre></div><div class="panel"><b>Operation result</b><pre id="dataInfo"></pre></div></div><pre>import csv
+
+def save(fn, marks):
+    with open(fn, "w", newline="") as f:
+        w = csv.writer(f)
+        for name, m in marks.items():
+            w.writerow([name, m])
+
+def load(fn):
+    marks = {}
+    try:
+        with open(fn) as f:
+            for n, m in csv.reader(f):
+                marks[n] = int(m)
+    except FileNotFoundError:
+        print("No saved data yet")
+    return marks</pre><p class="small">The virtual demonstration does not persist data outside this page. A failed conversion in the source load function, for example an invalid marks string, raises <code>ValueError</code>; it is not caught by the missing-file handler.</p></section>
+<section class="card"><h2>5. Final project: robust inventory report</h2><p>Combine <code>DictReader</code>, validation, <code>raise</code>, exception logging, stock valuation and a <code>finally</code> message. The source lab requires testing negative quantities and nonnumeric prices.</p><div class="row"><label>Input case <select id="inventoryCase"><option value="valid">Valid inventory</option><option value="badQty">Add quantity -5</option><option value="badPrice">Add price abc</option><option value="missing">inventory.csv missing</option><option value="both">Both invalid rows</option></select></label><button id="inventoryRun">Generate report</button></div><div class="grid"><div class="panel"><b>Stock value</b><p id="inventoryTotal" class="metric"></p></div><div class="panel"><b>Reorder</b><p id="inventoryAlerts"></p></div><div class="panel"><b>Errors logged</b><pre id="inventoryErrors"></pre></div></div><p id="inventoryInfo" class="hint"></p><pre id="inventoryCode"></pre><button id="inventoryLoad">Load complete robust inventory example into Python playground</button><p class="small">This extension distinguishes invalid fields (<code>ValueError</code>) from a missing input file (<code>FileNotFoundError</code>). Invalid rows are skipped, and <code>Report finished</code> is printed from <code>finally</code>.</p></section>
+<section class="card"><h2>6. Module 5 wrap-up: the robust file pattern</h2><pre>import csv
+
+try:
+    with open("data.csv", newline="") as f:
+        rows = list(csv.reader(f))
+except FileNotFoundError:
+    rows = []
+    print("Starting fresh")
+else:
+    print(len(rows), "rows loaded")
+finally:
+    print("Load step finished")</pre><table><thead><tr><th>Rule</th><th>Why it matters</th></tr></thead><tbody><tr><td>Use <code>with</code></td><td>Close files when leaving the block.</td></tr><tr><td>Choose <code>w</code> or <code>a</code> carefully</td><td>Write mode truncates; append preserves existing lines.</td></tr><tr><td>Convert CSV field types</td><td>CSV readers return strings.</td></tr><tr><td>Catch named exceptions</td><td>Recover from expected errors without hiding unrelated failures.</td></tr><tr><td><code>raise</code> on invalid data</td><td>Keep validation rules explicit and testable.</td></tr></tbody></table></section>
+<section class="card"><h2>7. Practice studio: 15 exercises across Bloom's L2–L5</h2><label>Level <select id="level"><option value="all">All levels</option><option value="L2">L2</option><option value="L3">L3</option><option value="L4">L4</option><option value="L5">L5</option></select></label><label>Exercise <select id="exercise"></select></label><p id="exercisePrompt" class="hint"></p><pre id="exerciseStarter"></pre><p id="exerciseHint" class="small"></p><div class="row"><button id="exerciseLoad">Load starter into playground</button><button id="exerciseReveal" class="alt">Reveal reference answer</button></div><pre id="exerciseSolution" hidden></pre></section>
+<section class="card"><h2>8. Editable Python playground</h2><p>Uses the improved browser Python worker from the earlier Module 5 lectures, with loading and error messages. The first execution downloads Pyodide. Files in the worker are temporary, and interactive <code>input()</code> is unsupported.</p><textarea id="code" spellcheck="false">def check_age(age):
+    if age < 18:
+        raise ValueError("Age below 18")
+    return "Eligible"
+
+try:
+    print(check_age(21))
+    print(check_age(16))
+except ValueError as e:
+    print("Error:", e)</textarea><div class="row"><button id="run">Run Python</button><button id="stop" class="alt">Stop / Reset</button><span id="status" role="status">Ready</span></div><pre id="output" aria-live="polite">Output appears here.</pre></section></main>
+<script>
+const $=id=>document.getElementById(id),set=(id,value)=>$(id).textContent=String(value);
+let flowStep=0;
+function flowScenario(){return $("flowScenario").value==="exists"?[
+["try","open students.txt succeeds",""],
+["except","skipped because opening succeeds",""],
+["else","Read 34 characters","Read 34 characters\n"],
+["finally","Done checking file","Read 34 characters\nDone checking file\n"]
+]:[
+["try","open raises FileNotFoundError",""],
+["except","File missing","File missing\n"],
+["else","skipped because opening failed","File missing\n"],
+["finally","Done checking file","File missing\nDone checking file\n"]]}
+function flowRender(){const rows=flowScenario();$("flowSteps").replaceChildren();rows.forEach((r,i)=>{let d=document.createElement("div");d.className="step"+(i===flowStep?" on":"")+(r[1].startsWith("skipped")?" skip":"");d.textContent=r[0]+": "+r[1];$("flowSteps").append(d)});set("flowOutput",rows[flowStep][2]||"(no output yet)");set("flowInfo","Step "+(flowStep+1)+"/4: "+rows[flowStep][1]+". Note that finally executes in either scenario.");$("flowPrev").disabled=flowStep===0;$("flowNext").disabled=flowStep===3}
+$("flowPrev").onclick=()=>{flowStep--;flowRender()};$("flowNext").onclick=()=>{flowStep++;flowRender()};$("flowReset").onclick=()=>{flowStep=0;flowRender()};$("flowScenario").onchange=()=>{flowStep=0;flowRender()};flowRender();
+let ageStep=0;
+function ageRender(){let age=Number($("age").value),valid=Number.isInteger(age)&&age>=0&&age<=130,under=valid&&age<18,steps=["Call check_age("+$("age").value+")","Evaluate age < 18",under?'raise ValueError("Age below 18")':"return Eligible",under?"except ValueError as e matches":"No exception: handler skipped"];$("ageSteps").replaceChildren();steps.forEach((v,i)=>{let d=document.createElement("div");d.className="step"+(i===ageStep?" on":"");d.textContent=v;$("ageSteps").append(d)});set("ageOutput",!valid?"Enter an integer from 0 through 130.":ageStep<3?"(no output yet)":under?"Error: Age below 18":"Eligible");set("ageInfo",!valid?"The teaching visualizer requires a valid nonnegative integer.":"Step "+(ageStep+1)+"/4. "+(under?"The function signals invalid age to the caller.":"The function returns without an exception."));$("agePrev").disabled=ageStep===0;$("ageNext").disabled=ageStep===3||!valid}
+$("agePrev").onclick=()=>{ageStep--;ageRender()};$("ageNext").onclick=()=>{ageStep++;ageRender()};$("ageReset").onclick=()=>{ageStep=0;ageRender()};$("age").oninput=()=>{ageStep=0;ageRender()};ageRender();
+const logActions=[
+{console:"",errors:[],info:"Ready: process three input strings."},
+{console:"2.380952380952381\n",errors:[],info:'"42" converts to integer 42; division succeeds.'},
+{console:"2.380952380952381\n",errors:["ValueError: invalid literal for int() with base 10: 'abc'"],info:'"abc" raises ValueError and appends one entry to errors.log.'},
+{console:"2.380952380952381\n",errors:["ValueError: invalid literal for int() with base 10: 'abc'","ZeroDivisionError: division by zero"],info:'"0" converts, but division raises ZeroDivisionError. The loop completes.'}
+];let logStep=0;function logRender(){let s=logActions[logStep];set("logConsole",s.console||"(empty)");set("logFile",s.errors.map(x=>"01-12 10:15 "+x).join("\n")||"(empty)");set("logInfo",s.info);$("logPrev").disabled=logStep===0;$("logNext").disabled=logStep===3}
+$("logPrev").onclick=()=>{logStep--;logRender()};$("logNext").onclick=()=>{logStep++;logRender()};$("logReset").onclick=()=>{logStep=0;logRender()};logRender();
+const initialMarks={Asha:88,Ravi:92};let saved=null;function dataRender(message){set("dataDict",JSON.stringify(initialMarks,null,2));set("dataFile",saved===null?"(missing)":saved);set("dataInfo",message)}
+$("saveData").onclick=()=>{saved=Object.entries(initialMarks).map(([k,v])=>k+","+v).join("\n")+"\n";dataRender("Saved two student records to marks.csv.")};$("loadData").onclick=()=>{if(saved===null){dataRender("No saved data yet\nLoaded marks: {}");return}let loaded={};for(const line of saved.trimEnd().split("\n")){let [name,mark]=line.split(",");loaded[name]=Number(mark)}dataRender("Loaded marks: "+JSON.stringify(loaded))};$("deleteData").onclick=()=>{saved=null;dataRender("marks.csv deleted from the virtual file system.")};dataRender("The working dictionary is initialized. Save to create marks.csv.");
+const inventoryRows=[{item:"Multimeter",price:"1450",qty:"12"},{item:"Solder kit",price:"650",qty:"30"},{item:"Breadboard",price:"120",qty:"4"}];
+function reportProgram(){return 'import csv\nfrom datetime import datetime\n\nrows = '+JSON.stringify(inventoryRows)+'\ncase = '+JSON.stringify($("inventoryCase").value)+'\nif case in ("badQty", "both"): rows.append({"item":"Probe","price":"100","qty":"-5"})\nif case in ("badPrice", "both"): rows.append({"item":"Cable","price":"abc","qty":"2"})\nif case != "missing":\n    with open("inventory.csv","w",newline="",encoding="utf-8") as f:\n        w=csv.DictWriter(f,fieldnames=["item","price","qty"])\n        w.writeheader()\n        w.writerows(rows)\n\ndef log_error(err):\n    with open("errors.log","a",encoding="utf-8") as f:\n        f.write(f"{datetime.now():%d-%m %H:%M} {type(err).__name__}: {err}\\n")\n\ntotal=0\nreorder=[]\ntry:\n    with open("inventory.csv",newline="",encoding="utf-8") as f:\n        for row in csv.DictReader(f):\n            try:\n                price=int(row["price"])\n                qty=int(row["qty"])\n                if price<0 or qty<0:\n                    raise ValueError("Negative price or quantity for "+row["item"])\n            except (ValueError,KeyError) as e:\n                log_error(e)\n                continue\n            total+=price*qty\n            if qty<10: reorder.append(row["item"])\nexcept FileNotFoundError:\n    print("inventory.csv missing")\nfinally:\n    print("Stock value: Rs",total)\n    print("Reorder:",", ".join(reorder) if reorder else "None")\n    print("Report finished")\ntry:\n    with open("errors.log",encoding="utf-8") as f:\n        print("Error log:\\n"+f.read())\nexcept FileNotFoundError:\n    print("No errors logged.")'};
+function inventoryRender(){let type=$("inventoryCase").value,extra=[],err=[];if(type==="badQty"||type==="both"){extra.push({item:"Probe",price:"100",qty:"-5"})}if(type==="badPrice"||type==="both"){extra.push({item:"Cable",price:"abc",qty:"2"})}let rows=type==="missing"?[]:inventoryRows.concat(extra),total=0,reorder=[];for(let row of rows){let price=Number(row.price),qty=Number(row.qty);if(!Number.isInteger(price)||!Number.isInteger(qty)){err.push("ValueError: invalid integer in row "+row.item);continue}if(price<0||qty<0){err.push("ValueError: Negative price or quantity for "+row.item);continue}total+=price*qty;if(qty<10)reorder.push(row.item)}set("inventoryTotal","₹"+total.toLocaleString("en-IN"));set("inventoryAlerts",reorder.join(", ")||"None");set("inventoryErrors",err.join("\n")||"(none)");set("inventoryInfo",type==="missing"?"inventory.csv missing. Report finished.":rows.length+" input rows considered, "+err.length+" invalid row(s) skipped. Report finished.");set("inventoryCode",reportProgram())}
+$("inventoryRun").onclick=inventoryRender;$("inventoryCase").onchange=inventoryRender;$("inventoryLoad").onclick=()=>{$("code").value=reportProgram();$("code").scrollIntoView({behavior:"smooth",block:"center"})};inventoryRender();
+const exercises=[
+["L2","When does else run?","Identify when the else block executes.","try:\n print(10/2)\nexcept ZeroDivisionError:\n print('error')\nelse:\n print('ok')","else runs when the try suite finishes without an exception; output is 5.0 then ok.","A matching except is not required for else."],
+["L2","What does finally do?","Predict finally output after a handled exception.","try:\n 1/0\nexcept ZeroDivisionError:\n print('handled')\nfinally:\n print('finished')","handled\nfinished","finally runs after the handler."],
+["L2","Raise errors","Identify the exception raised for age 16.","def check_age(age):\n if age<18: raise ValueError('Age below 18')\n return 'Eligible'","ValueError: Age below 18","The function explicitly raises ValueError."],
+["L3","Validate a quantity","Raise ValueError on negative quantity.","def check_qty(qty):\n # complete\n pass","def check_qty(qty):\n if qty<0: raise ValueError('Negative quantity')\n return qty","Use the raise keyword."],
+["L3","Catch and report","Catch the age validation failure.","def check_age(age):\n if age<18: raise ValueError('Age below 18')\n return 'Eligible'\n# test 16","try:\n print(check_age(16))\nexcept ValueError as e:\n print('Error:',e)","Capture as e to report the message."],
+["L3","Append error log","Write a timestamped error to errors.log.","from datetime import datetime\nerr=ValueError('invalid')\n# complete","with open('errors.log','a') as f:\n f.write(f'{datetime.now():%d-%m %H:%M} {type(err).__name__}: {err}\\n')","Append uses a mode."],
+["L3","Save dictionary","Write name and mark CSV rows.","import csv\nmarks={'Asha':88,'Ravi':92}\n# complete","with open('marks.csv','w',newline='') as f:\n csv.writer(f).writerows(marks.items())","Use CSV writer, not manual splitting."],
+["L3","Handle missing file","Recover with empty records when file absent.","import csv\n# read missing.csv","try:\n with open('missing.csv') as f: rows=list(csv.reader(f))\nexcept FileNotFoundError:\n rows=[]\nprint(rows)","Catch FileNotFoundError."],
+["L4","Check exception ordering","Explain which blocks execute when open fails.","try:\n open('absent.txt')\nexcept FileNotFoundError:\n print('missing')\nelse:\n print('loaded')\nfinally:\n print('done')","The handler prints missing, else is skipped, finally prints done.","else only runs without exception."],
+["L4","Bad stock input","Explain failure of int('abc') and how to skip row.","price='abc'\n# implement validation","try:\n price=int('abc')\nexcept ValueError:\n print('Skipped invalid price')","A conversion error raises ValueError."],
+["L4","Resource safety","Explain risk of reading and closing only in an else block.","# consider f.read() raising an exception","If f.read() raises inside else, f.close() below it may not run. Prefer with open(...) as f so file is closed on exit.","A successful open does not guarantee a successful read."],
+["L4","Selective logging","Explain why catching Exception and silently passing can hide data errors.","try:\n run_report()\nexcept Exception:\n pass","It can hide unanticipated failures. Catch expected types and record or propagate useful details.","Do not swallow every exception."],
+["L5","Robust inventory","Design a report that logs invalid rows and continues.","rows=[{'item':'Probe','price':'100','qty':'-5'}]\n# validate","total=0\nfor row in rows:\n try:\n  price=int(row['price']);qty=int(row['qty'])\n  if price<0 or qty<0: raise ValueError('Negative value')\n  total+=price*qty\n except ValueError as e:\n  print('Skipped:',e)","Separate per-row validation from file-level exceptions."],
+["L5","Malformed marks CSV","Improve save/load to handle a noninteger mark.","rows=[['Asha','88'],['Ravi','abc']]\n# validate","marks={}\nfor name,value in rows:\n try: marks[name]=int(value)\n except ValueError: print('Invalid mark for',name)","Convert and validate each row."],
+["L5","Test cases","Propose tests for a robust report, including finally.","# write expected scenarios","Test: valid inventory total 37380; negative quantity skipped and logged; price abc skipped and logged; file missing gives clear message; finally always prints Report finished.","Cover normal, malformed and missing-file paths."]
+];let filtered=[];function exerciseOptions(){let lvl=$("level").value;filtered=exercises.map((e,i)=>({e,i})).filter(x=>lvl==="all"||x.e[0]===lvl);$("exercise").replaceChildren();filtered.forEach((x,j)=>{let o=document.createElement("option");o.value=j;o.textContent=(x.i+1)+". "+x.e[1]+" ("+x.e[0]+")";$("exercise").append(o)});renderExercise()}function renderExercise(){let e=filtered[Number($("exercise").value)||0]?.e;if(!e)return;set("exercisePrompt",e[2]);set("exerciseStarter",e[3]);set("exerciseSolution",e[4]);set("exerciseHint","Hint: "+e[5]);$("exerciseSolution").hidden=true}$("level").onchange=exerciseOptions;$("exercise").onchange=renderExercise;$("exerciseReveal").onclick=()=>{$("exerciseSolution").hidden=!$("exerciseSolution").hidden};$("exerciseLoad").onclick=()=>{$("code").value=filtered[Number($("exercise").value)||0].e[3];$("code").scrollIntoView({behavior:"smooth",block:"center"})};exerciseOptions();
+let worker=null,runTimeout=null;function finish(msg){if(runTimeout){clearTimeout(runTimeout);runTimeout=null}if(worker){worker.terminate();worker=null}if(msg)set("status",msg);$("run").disabled=false}
+$("stop").onclick=()=>finish("Stopped");$("run").onclick=()=>{finish();set("output","");if(typeof Worker==="undefined"){set("status","Unavailable");set("output","Web Workers are unavailable in this browser.");return}set("status","Starting Python…");$("run").disabled=true;try{worker=new Worker("assets/python-worker-file-labs.js")}catch(e){set("output","Could not load Python worker: "+e.message);finish("Error");return}const current=worker;runTimeout=setTimeout(()=>{if(worker!==current)return;set("output",$("output").textContent+"\nPython runtime did not respond. Check internet/CDN access.");finish("Timed out")},75000);current.onmessage=e=>{if(worker!==current)return;let m=e.data||{};if(m.kind==="status")set("status",m.text);if(m.kind==="output")$("output").textContent+=m.text;if(m.kind==="error"){set("output",$("output").textContent+"\n"+m.text);finish("Python error")}if(m.kind==="done")finish("Completed")};current.onerror=e=>{set("output","Python worker failed: "+(e.message||"Unknown error"));finish("Worker error")};current.postMessage({code:$("code").value})};
+set("pageReady","Controls ready. The diagrams work without Python downloads.");
+</script></body></html>
