@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 3.2 Interactive · CSE1037</title><link rel="stylesheet" href="assets/site.css">
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:#f4f7fb;color:#1c2842;margin:0}main{max-width:1100px;margin:auto;padding:24px}header{background:#14213d;color:white;padding:20px 4vw}header a{color:#ffd57a}
+h1{font-size:clamp(1.6rem,4vw,2.6rem);margin:.3em 0}.card{background:white;padding:22px;border-radius:15px;margin:20px 0;border:1px solid #dce4f0;box-shadow:0 2px 10px #17233308}h2{margin-top:0}
+button,select,input,textarea{font:inherit;border:1px solid #aab8cd;border-radius:7px;padding:10px}button{cursor:pointer;background:#142d57;color:white;border:0;margin:3px}button.secondary{background:#e5ebf5;color:#14213d}button:disabled{opacity:.4;cursor:default}label{display:inline-grid;gap:4px;margin:7px 9px 7px 0;font-size:.9rem}input{max-width:min(360px,80vw)}
+pre,code,textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:#14213d;color:#e8eefb;padding:16px;border-radius:9px;overflow:auto;white-space:pre-wrap}textarea{box-sizing:border-box;width:100%;min-height:170px;background:#111e34;color:#e2edff}
+.tiles{display:flex;gap:5px;flex-wrap:wrap;margin:18px 0}.tile{min-width:45px;text-align:center}.tile small{display:block;color:#64748b}.tile strong{display:block;padding:12px 8px;background:#e6ecf5;border:1px solid #b8c7da;border-radius:7px}.tile.on strong{background:#bbf7d0;border-color:#15803d;color:#166534}
+.explain{background:#edf4ff;border-left:4px solid #3975ce;padding:12px;border-radius:4px}.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.mini{border:1px solid #cad6e6;border-radius:9px;padding:12px;background:#f8faff}.mini .value{font-size:1.3rem;font-weight:700;color:#12346a} .token{border-radius:7px;background:#e8edf8;padding:9px}.token.active{background:#c7f3d3;border:2px solid #159447}.bar{height:10px;background:#d4dfee;border-radius:5px;overflow:hidden}.fill{height:100%;background:#25834b;transition:width .2s}
+@media(prefers-reduced-motion:no-preference){.tile strong,.token{transition:background .2s,transform .2s}.tile.on strong{transform:translateY(-3px)}}
+</style></head><body><header><a href="module-3.html#l2">← Back to Module 3 slides</a><h1>Lecture 3.2 · Interactive String Processing</h1><p>CSE1037 · String methods · split/join · f-strings · text cleaning · Lab 22</p></header><main>
+<section class="card"><h2>1. String methods explorer</h2><p>Based on the slide example <code>s = "Ohm's Law"</code>. Compare the method result and its Python type. Strings remain unchanged.</p><label>String <input id="methodText" value="Ohm's Law"></label><label>Operation <select id="methodOp"><option value="len">len(s)</option><option value="upper">s.upper()</option><option value="lower">s.lower()</option><option value="findLaw">s.find("Law")</option><option value="findVolt">s.find("Volt")</option><option value="replace">s.replace("Law", "Rule")</option><option value="starts">s.startswith("Ohm")</option><option value="strip">s.strip()</option><option value="count">s.count("a")</option></select></label>
+<div class="grid"><div class="mini"><b>Original string</b><p class="value" id="orig"></p></div><div class="mini"><b>Result</b><p class="value" id="methodResult"></p><small id="typeResult"></small></div></div><pre id="methodCode"></pre><p id="methodExplain" class="explain"></p></section>
+<section class="card"><h2>2. Sensor readings: split → convert → average → join</h2><p>Lecture example: <code>"23.5,24.1,22.8,25.0"</code>. Step through the transformations. The split values are strings; arithmetic needs <code>float()</code>.</p><label>Comma-separated readings <input id="sensorText" value="23.5,24.1,22.8,25.0"></label><div class="flex"><button id="sensorPrev">← Previous</button><button id="sensorNext">Next step →</button><button id="sensorReset" class="secondary">Reset</button></div><p id="sensorStage" class="explain" aria-live="polite"></p><div id="sensorTokens" class="flex"></div><pre id="sensorCode"></pre><p id="sensorStats"></p></section>
+<section class="card"><h2>3. f-strings: substitute and format values</h2><p>Use the resistor example from your slides. Change resistance or current to see the computed voltage.</p><label>Component <input id="component" value="R1" maxlength="15"></label><label>Resistance (Ω) <input id="resistance" type="number" value="220"></label><label>Current (A) <input id="current" type="number" step="0.0001" value="0.0456"></label><pre id="formatCode"></pre><div class="mini"><b>Formatted report</b><pre id="formatOutput"></pre></div><p class="explain">The notation <code>:.2f</code> displays two decimal places; <code>:&lt;6</code> left-aligns to width 6, and <code>:&gt;6</code> right-aligns to width 6.</p></section>
+<section class="card"><h2>4. Text cleaning: step-by-step pipeline</h2><p>Original slide: split the component names by comma, remove outer whitespace, then convert to title case.</p><label>Raw input <input id="rawText" value=" resistor, CAPACITOR ,inductor "></label><div class="flex"><button id="cleanPrev">← Previous</button><button id="cleanNext">Next step →</button><button id="cleanReset" class="secondary">Reset</button></div><p id="cleanStage" class="explain"></p><div id="cleanTokens" class="tiles"></div><pre id="cleanCode"></pre><p>Related slide example: <code>text = "Python is easy and Python is fun"</code> gives <b>7 words</b> and <b>2 occurrences</b> of <code>"Python"</code>.</p></section>
+<section class="card"><h2>5. Lab 22: live character classification</h2><p>Classify each character as vowel, consonant, digit, space or other. This visualization follows the original <code>if/elif</code> structure and adds a special-character category as the optional extension.</p><label>Test input <input id="labText" value="Room 204 has 3 PCs" maxlength="60"></label><div class="flex"><button id="labPrev">← Previous</button><button id="labNext">Next character →</button><button id="labReset" class="secondary">Reset</button></div><div id="labTiles" class="tiles" aria-live="polite"></div><p id="labExplain" class="explain"></p><div id="labCounts" class="grid"></div><pre>v = c = d = sp = 0
+for ch in s:
+    if ch.lower() in "aeiou":
+        v += 1
+    elif ch.isalpha():
+        c += 1
+    elif ch.isdigit():
+        d += 1
+    elif ch == " ":
+        sp += 1
+print(v, c, d, sp)</pre><p>Expected for <code>"Room 204 has 3 PCs"</code>: <b>3 vowels, 7 consonants, 4 digits, 4 spaces</b>.</p></section>
+<section class="card"><h2>6. Try Python yourself</h2><p>Editable browser-based Python, using the same isolated worker as Lecture 3.1. Python is downloaded on first use. Use ordinary <code>print()</code> programs; interactive <code>input()</code> is not supported in this console.</p><textarea id="code" spellcheck="false">raw = " resistor, CAPACITOR ,inductor "
+for item in raw.split(","):
+    print(item.strip().title())
+text = "Python is easy and Python is fun"
+print(len(text.split()), "words")
+print(text.count("Python"), "x Python")</textarea><div class="flex"><button id="run">Run Python</button><button id="stop" class="secondary">Stop / Reset</button><span id="status" role="status">Ready</span></div><pre id="out" aria-live="polite">Output appears here.</pre></section>
+<section class="card"><h2>7. Predict the output</h2><pre>s = "  Ohm's Law  "
+print(s.strip().find("Law"))
+print("-".join(["R", "L", "C"]))</pre><button id="reveal">Reveal answer</button><pre id="answer" hidden>6
+R-L-C</pre><p class="explain">Teaching note: <code>find()</code> returns an integer, while <code>join()</code> returns a string.</p></section>
+</main><script>
+const $=id=>document.getElementById(id),listen=(ids,fn)=>ids.forEach(id=>$(id).addEventListener('input',fn));
+const repr=x=>typeof x==='string'?JSON.stringify(x):String(x),set=(id,x)=>$(id).textContent=x;
+function renderMethods(){let s=$('methodText').value,op=$('methodOp').value,code='',value,explain='';
+switch(op){case 'len':code='len(s)';value=s.length;explain='len() returns the number of characters as an integer.';break;
+case 'upper':code='s.upper()';value=s.toUpperCase();explain='upper() creates a new upper-case string.';break;
+case 'lower':code='s.lower()';value=s.toLowerCase();explain='lower() creates a new lower-case string.';break;
+case 'findLaw':code='s.find("Law")';value=s.indexOf('Law');explain='find() returns the starting index, or -1 if absent.';break;
+case 'findVolt':code='s.find("Volt")';value=s.indexOf('Volt');explain='find() returns -1 when no match is found.';break;
+case 'replace':code='s.replace("Law", "Rule")';value=s.split('Law').join('Rule');explain='replace() creates a new string with substitutions.';break;
+case 'starts':code='s.startswith("Ohm")';value=s.startsWith('Ohm');explain='startswith() returns a Boolean.';break;
+case 'strip':code='s.strip()';value=s.trim();explain='strip() removes outer whitespace and returns a new string.';break;
+case 'count':code='s.count("a")';value=s.split('a').length-1;explain='count() returns an integer count.';break;}
+set('orig',repr(s));set('methodResult',repr(value));set('typeResult','Python type: '+(typeof value==='string'?'str':typeof value==='boolean'?'bool':'int'));set('methodCode','s = '+repr(s)+'\n'+code);set('methodExplain',explain)}
+listen(['methodText','methodOp'],renderMethods);renderMethods();
+let sensorStep=0;
+function renderSensor(){let raw=$('sensorText').value,parts=raw.split(','),numbers=parts.map(x=>Number(x.trim())),valid=parts.every(x=>x.trim()!==''&&Number.isFinite(Number(x))),max=parts.length+3;
+sensorStep=Math.min(sensorStep,max);$('sensorPrev').disabled=sensorStep===0;$('sensorNext').disabled=sensorStep>=max||!valid;
+let phase=sensorStep===0?'Original raw string':sensorStep===1?'split(",") produces a list of strings':sensorStep<=parts.length+1?'Convert each item to float and accumulate a total':sensorStep===parts.length+2?'Compute the mean = total / number of readings':'Join the original text tokens with " | "';
+set('sensorStage','Step '+sensorStep+'/'+max+': '+phase);
+$('sensorTokens').replaceChildren();parts.forEach((x,i)=>{const t=document.createElement('span');t.className='token'+(sensorStep>=2&&i===sensorStep-2?' active':'');t.textContent=repr(x);$('sensorTokens').append(t)});
+let processed=Math.max(0,Math.min(parts.length,sensorStep-1)),total=numbers.slice(0,processed).reduce((a,b)=>a+b,0);
+set('sensorStats',valid?'Converted: '+processed+'/'+parts.length+' · Running total: '+total.toFixed(2)+(sensorStep>=parts.length+2?' · Average: '+(numbers.reduce((a,b)=>a+b,0)/parts.length).toFixed(2):'')+(sensorStep===max?' · Joined: '+parts.join(' | '):''):'Enter valid comma-separated numbers; non-numeric readings cannot be averaged.');
+set('sensorCode','line = '+repr(raw)+'\nparts = line.split(",")\ntotal = 0\nfor p in parts:\n    total += float(p)\nprint("Average:", total / len(parts))\nprint(" | ".join(parts))')}
+$('sensorPrev').onclick=()=>{sensorStep--;renderSensor()};$('sensorNext').onclick=()=>{sensorStep++;renderSensor()};$('sensorReset').onclick=()=>{sensorStep=0;renderSensor()};$('sensorText').oninput=()=>{sensorStep=0;renderSensor()};renderSensor();
+function renderFormat(){let name=$('component').value,r=Number($('resistance').value),i=Number($('current').value),v=r*i;
+set('formatCode','name, r, i = '+repr(name)+', '+r+', '+i+'\nv = r * i\nprint(f"{name}: V = {v:.2f} volts")\nprint(f"{name:<6}|{r:>6}|{i:>8.3f}")\nprint("I = {:.1f} mA".format(i * 1000))');
+set('formatOutput',name+': V = '+v.toFixed(2)+' volts\n'+name.padEnd(6)+'|'+String(r).padStart(6)+'|'+i.toFixed(3).padStart(8)+'\nI = '+(i*1000).toFixed(1)+' mA')}
+listen(['component','resistance','current'],renderFormat);renderFormat();
+let cleanStep=0;function renderClean(){let raw=$('rawText').value,parts=raw.split(','),phase=['Raw input','Split at comma','Remove outer whitespace','Convert each word to title case'][cleanStep];
+set('cleanStage','Step '+cleanStep+'/3: '+phase);let vals=cleanStep<2?parts:cleanStep===2?parts.map(x=>x.trim()):parts.map(x=>x.trim().toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()));
+$('cleanTokens').replaceChildren();vals.forEach(v=>{let a=document.createElement('span');a.className='token';a.textContent=repr(v);$('cleanTokens').append(a)});set('cleanCode','raw = '+repr(raw)+'\nfor item in raw.split(","):\n    print(item.strip().title())');$('cleanPrev').disabled=cleanStep===0;$('cleanNext').disabled=cleanStep===3}
+$('cleanPrev').onclick=()=>{cleanStep--;renderClean()};$('cleanNext').onclick=()=>{cleanStep++;renderClean()};$('cleanReset').onclick=()=>{cleanStep=0;renderClean()};$('rawText').oninput=()=>{cleanStep=0;renderClean()};renderClean();
+let labStep=0;function classify(ch){if('aeiou'.includes(ch.toLowerCase())&&/[a-z]/i.test(ch))return 'Vowels';if(/[a-z]/i.test(ch))return 'Consonants';if(/[0-9]/.test(ch))return 'Digits';if(ch===' ')return 'Spaces';return 'Other'}
+function renderLab(){let s=$('labText').value,arr=[...s],counts={Vowels:0,Consonants:0,Digits:0,Spaces:0,Other:0};labStep=Math.min(labStep,arr.length);$('labTiles').replaceChildren();
+arr.forEach((ch,i)=>{if(i<labStep)counts[classify(ch)]++;const t=document.createElement('div');t.className='tile'+(i===labStep-1?' on':'');const small=document.createElement('small');small.textContent=i;const big=document.createElement('strong');big.textContent=ch===' '?'␣':ch;t.append(small,big);$('labTiles').append(t)});
+$('labCounts').replaceChildren();Object.entries(counts).forEach(([key,val])=>{let d=document.createElement('div');d.className='mini';let title=document.createElement('b');title.textContent=key;let count=document.createElement('p');count.className='value';count.textContent=val;d.append(title,count);$('labCounts').append(d)});
+set('labExplain',labStep===0?'Press Next to process the first character.':labStep===arr.length?'Complete: all '+arr.length+' characters classified.':'Character '+labStep+': '+repr(arr[labStep-1])+' → '+classify(arr[labStep-1]));
+$('labPrev').disabled=labStep===0;$('labNext').disabled=labStep===arr.length}
+$('labPrev').onclick=()=>{labStep--;renderLab()};$('labNext').onclick=()=>{labStep++;renderLab()};$('labReset').onclick=()=>{labStep=0;renderLab()};$('labText').oninput=()=>{labStep=0;renderLab()};renderLab();
+$('reveal').onclick=()=>{$('answer').hidden=!$('answer').hidden};
+let worker=null;function stop(){if(worker){worker.terminate();worker=null}set('status','Stopped');$('run').disabled=false}
+$('stop').onclick=stop;$('run').onclick=()=>{stop();set('status','Loading Python / running…');set('out','');$('run').disabled=true;worker=new Worker('assets/python-worker.js');worker.onmessage=e=>{let m=e.data;if(m.kind==='output')$('out').textContent+=m.text;if(m.kind==='error'){$('out').textContent+=m.text;stop()}if(m.kind==='done'){set('status','Completed');$('run').disabled=false}};worker.onerror=e=>{set('out','Worker error: '+e.message);stop()};worker.postMessage({code:$('code').value})};
+</script></body></html>
